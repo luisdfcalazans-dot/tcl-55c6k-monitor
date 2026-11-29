@@ -1,6 +1,6 @@
 {
  "modo": "cloud",
- "atualizado": "2026-11-29T12:13:22-03:00",
+ "atualizado": "2026-11-29T18:54:38-03:00",
  "tvs_desligadas": true,
  "produtos": {
   "PS5_DIGITAL": {
@@ -910,7 +910,7 @@
      "razao_social": "KABUM S.A.",
      "vendedor_desde": "2021-06-30",
      "vendas_vendedor": 2000000,
-     "nota_vendedor": 2.7
+     "nota_vendedor": 3
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -1097,66 +1097,6 @@
    "modelo": "GTA6_CODE_IN_BOX",
    "chave": "americanas:Americanas-8408515-magazineluiza",
    "melhor_preco": 458.66
-  },
-  {
-   "fonte": "magalu.produtos",
-   "tipo": "loja",
-   "loja": "Magazine Luiza",
-   "titulo": "Jogo Grand Theft Auto GTA VI PlayStation 5, ROCKSTAR GAMES",
-   "url": "https://www.magazineluiza.com.br/jogo-grand-theft-auto-gta-vi-playstation-5-rockstar-games/p/fdh7c6a5ed/ga/jgta/",
-   "id": "fdh7c6a5ed-mirandacomputacao",
-   "preco": 553.36,
-   "preco_pix": 470.36,
-   "parcelado": "7x R$ 79,05 sem juros",
-   "cupom": null,
-   "publicado": null,
-   "ativo": true,
-   "vendedor": "Miranda Computação",
-   "extra": {
-    "preco_de": 553.36,
-    "1p": false,
-    "anuncio": "fdh7c6a5ed",
-    "vendedor_id": "mirandacomputacao",
-    "ficha": {
-     "avaliacoes": 754,
-     "peso_kg": 0.15,
-     "razao_social": "MIRANDA COMPUTAÇÃO E COMERCIO LTDA",
-     "vendedor_desde": "2020-01-20",
-     "vendas_vendedor": 100000,
-     "nota_vendedor": 5
-    },
-    "anuncio_exclusivo": false,
-    "produto": {
-     "plataforma_incerta": false
-    },
-    "confianca": {
-     "veredito": "sem_risco_aparente",
-     "checagens": [
-      "preço",
-      "avaliações",
-      "razão social",
-      "idade da conta",
-      "vendas"
-     ],
-     "sinais": [],
-     "codigos": []
-    },
-    "alvo": {
-     "pix": 300.0,
-     "parcelado": 320.0,
-     "nota": "chega depois de 18/11"
-    },
-    "entrega": {
-     "classe": "desconhecida",
-     "data": null,
-     "origem": "",
-     "cep_referencia": false,
-     "texto": "📦 Entrega: prazo desconhecido: confira antes de comprar (precisa chegar até 18/11)"
-    }
-   },
-   "modelo": "GTA6_CODE_IN_BOX",
-   "chave": "magalu.produtos:fdh7c6a5ed-mirandacomputacao",
-   "melhor_preco": 470.36
   },
   {
    "fonte": "psstore",
@@ -1467,7 +1407,7 @@
      "razao_social": "Bigu Azul Ecommerce",
      "vendedor_desde": "2024-09-05",
      "vendas_vendedor": 400,
-     "nota_vendedor": 5
+     "nota_vendedor": 4.4
     },
     "anuncio_exclusivo": false,
     "confianca": {
@@ -1577,7 +1517,7 @@
      "razao_social": "Regia Comércio de Informática LTDA",
      "vendedor_desde": "2020-04-09",
      "vendas_vendedor": 20000,
-     "nota_vendedor": 4.1
+     "nota_vendedor": 4.4
     },
     "anuncio_exclusivo": false,
     "confianca": {
@@ -1609,42 +1549,6 @@
    "melhor_preco": 941.9
   },
   {
-   "fonte": "kabum.produtos",
-   "tipo": "loja",
-   "loja": "KaBuM!",
-   "titulo": "SSD Kingston NV3, 1TB, M.2 2280, PCIe 4.0 x4, NVMe, Leitura: 6000 MB/s, Gravação: 4000 MB/s, Azul - SNV3S/1000G",
-   "url": "https://www.kabum.com.br/produto/621162",
-   "id": "621162",
-   "preco": 1176.46,
-   "preco_pix": 999.99,
-   "parcelado": "10x de R$ 117,64 sem juros",
-   "cupom": null,
-   "publicado": null,
-   "ativo": true,
-   "vendedor": "KaBuM!",
-   "extra": {
-    "preco_tabela": 1352.93,
-    "openbox": false,
-    "oferta": "BLACK DAS BLACKS KABUM!",
-    "kabum_seller_id": "0",
-    "kabum_oferta_id": 0,
-    "produto": {
-     "geracao": "4"
-    },
-    "confianca": {
-     "veredito": "confiavel"
-    },
-    "alvo": {
-     "pix": 700.0,
-     "parcelado": 750.0,
-     "nota": ""
-    }
-   },
-   "modelo": "SSD_NVME_1TB",
-   "chave": "kabum.produtos:621162",
-   "melhor_preco": 999.99
-  },
-  {
    "fonte": "magalu.produtos",
    "tipo": "loja",
    "loja": "Magazine Luiza",
@@ -1669,7 +1573,7 @@
      "razao_social": "KABUM S.A.",
      "vendedor_desde": "2021-06-30",
      "vendas_vendedor": 2000000,
-     "nota_vendedor": 2.7
+     "nota_vendedor": 3
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -1778,10 +1682,16 @@
       "avaliações",
       "razão social",
       "idade da conta",
-      "vendas"
+      "vendas",
+      "catálogo da loja"
      ],
      "sinais": [],
-     "codigos": []
+     "codigos": [],
+     "catalogo": {
+      "total": 133,
+      "tv": 1,
+      "games": 0
+     }
     },
     "alvo": {
      "pix": 700.0,
@@ -1792,6 +1702,41 @@
    "modelo": "SSD_NVME_1TB",
    "chave": "magalu.produtos:bjee87a573-bminfobeto",
    "melhor_preco": 1147.6
+  },
+  {
+   "fonte": "kabum.produtos",
+   "tipo": "loja",
+   "loja": "KaBuM!",
+   "titulo": "SSD Kingston NV3, 1TB, M.2 2280, PCIe 4.0 x4, NVMe, Leitura: 6000 MB/s, Gravação: 4000 MB/s, Azul - SNV3S/1000G",
+   "url": "https://www.kabum.com.br/produto/621162",
+   "id": "621162",
+   "preco": 1352.93,
+   "preco_pix": 1149.99,
+   "parcelado": "10x de R$ 135,29 sem juros",
+   "cupom": null,
+   "publicado": null,
+   "ativo": true,
+   "vendedor": "KaBuM!",
+   "extra": {
+    "preco_tabela": 1352.93,
+    "openbox": false,
+    "kabum_seller_id": "0",
+    "kabum_oferta_id": 0,
+    "produto": {
+     "geracao": "4"
+    },
+    "confianca": {
+     "veredito": "confiavel"
+    },
+    "alvo": {
+     "pix": 700.0,
+     "parcelado": 750.0,
+     "nota": ""
+    }
+   },
+   "modelo": "SSD_NVME_1TB",
+   "chave": "kabum.produtos:621162",
+   "melhor_preco": 1149.99
   },
   {
    "fonte": "kabum.produtos",
@@ -1948,7 +1893,7 @@
      "razao_social": "Enter Tecnologia E Eletro Ltda",
      "vendedor_desde": "2022-10-28",
      "vendas_vendedor": 1000,
-     "nota_vendedor": 2.8
+     "nota_vendedor": 2.7
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -2776,7 +2721,7 @@
      "razao_social": "Corenza",
      "vendedor_desde": "2026-03-23",
      "vendas_vendedor": 20,
-     "nota_vendedor": 4.14
+     "nota_vendedor": 3.8
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -2833,7 +2778,7 @@
      "razao_social": "KABUM S.A.",
      "vendedor_desde": "2021-06-30",
      "vendas_vendedor": 2000000,
-     "nota_vendedor": 2.7
+     "nota_vendedor": 3
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -2982,7 +2927,7 @@
      "razao_social": "KABUM S.A.",
      "vendedor_desde": "2021-06-30",
      "vendas_vendedor": 2000000,
-     "nota_vendedor": 2.7
+     "nota_vendedor": 3
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -3041,7 +2986,7 @@
      "razao_social": "Nadiel Comercio De Eletronicos Ltda",
      "vendedor_desde": "2022-07-05",
      "vendas_vendedor": 400,
-     "nota_vendedor": 3
+     "nota_vendedor": 3.4
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -3869,10 +3814,16 @@
       "avaliações",
       "razão social",
       "idade da conta",
-      "vendas"
+      "vendas",
+      "catálogo da loja"
      ],
      "sinais": [],
-     "codigos": []
+     "codigos": [],
+     "catalogo": {
+      "total": 133,
+      "tv": 1,
+      "games": 0
+     }
     },
     "alvo": {
      "pix": 700.0,
@@ -4425,7 +4376,7 @@
      "razao_social": "KABUM S.A.",
      "vendedor_desde": "2021-06-30",
      "vendas_vendedor": 2000000,
-     "nota_vendedor": 2.7
+     "nota_vendedor": 3
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -4547,10 +4498,16 @@
       "avaliações",
       "razão social",
       "idade da conta",
-      "vendas"
+      "vendas",
+      "catálogo da loja"
      ],
      "sinais": [],
-     "codigos": []
+     "codigos": [],
+     "catalogo": {
+      "total": 133,
+      "tv": 1,
+      "games": 0
+     }
     },
     "alvo": {
      "pix": 700.0,
@@ -5155,7 +5112,7 @@
      "razao_social": "KABUM S.A.",
      "vendedor_desde": "2021-06-30",
      "vendas_vendedor": 2000000,
-     "nota_vendedor": 2.7
+     "nota_vendedor": 3
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -5838,7 +5795,7 @@
      "razao_social": "KABUM S.A.",
      "vendedor_desde": "2021-06-30",
      "vendas_vendedor": 2000000,
-     "nota_vendedor": 2.7
+     "nota_vendedor": 3
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -6084,7 +6041,7 @@
      "razao_social": "KABUM S.A.",
      "vendedor_desde": "2021-06-30",
      "vendas_vendedor": 2000000,
-     "nota_vendedor": 2.7
+     "nota_vendedor": 3
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -6282,9 +6239,9 @@
    "titulo": "Console Sony PlayStation 5, SSD 825GB, Controle Sem Fio DualSense + 2 Jogos Digitais, Edição Digital",
    "url": "https://www.magazineluiza.com.br/console-sony-playstation-5-ssd-825gb-controle-sem-fio-dualsense-2-jogos-digitais-edicao-digital/p/aebh5a7a94/ga/gap5/",
    "id": "aebh5a7a94-kabum",
-   "preco": 4838.89,
-   "preco_pix": 4258.22,
-   "parcelado": "10x R$ 483,89 sem juros",
+   "preco": 4728.89,
+   "preco_pix": 4161.42,
+   "parcelado": "10x R$ 472,89 sem juros",
    "cupom": null,
    "publicado": null,
    "ativo": true,
@@ -6300,7 +6257,7 @@
      "razao_social": "KABUM S.A.",
      "vendedor_desde": "2021-06-30",
      "vendas_vendedor": 2000000,
-     "nota_vendedor": 2.7
+     "nota_vendedor": 3
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -6333,7 +6290,7 @@
    },
    "modelo": "PS5_DIGITAL",
    "chave": "magalu.produtos:aebh5a7a94-kabum",
-   "melhor_preco": 4258.22
+   "melhor_preco": 4161.42
   },
   {
    "fonte": "kabum.produtos",
@@ -6407,6 +6364,78 @@
    "melhor_preco": 4370.07
   },
   {
+   "fonte": "americanas",
+   "tipo": "loja",
+   "loja": "Americanas",
+   "titulo": "Console PlayStation 5 Edição Digital 825GB 1 Controle Branco Sony com 2 Jogos",
+   "url": "https://www.americanas.com.br/playstation-5-edicao-digital-825gb-1-controle-branco-sony-com-2-jogos-8299907/p",
+   "id": "Americanas-8299907-magazineluiza",
+   "preco": 4741.23,
+   "preco_pix": 4504.17,
+   "parcelado": "8x R$ 592,65 sem juros",
+   "cupom": null,
+   "publicado": null,
+   "ativo": true,
+   "vendedor": "Magazine Luiza",
+   "extra": {
+    "preco_de": 4999.9,
+    "ref": "0711719023876",
+    "ean": "0711719023876",
+    "sku": "8779186",
+    "seller_id": "magazineluiza",
+    "produto": {
+     "versao_incerta": false
+    },
+    "confianca": {
+     "veredito": "confiavel"
+    },
+    "alvo": {
+     "pix": 3550.0,
+     "parcelado": 3700.0,
+     "nota": ""
+    }
+   },
+   "modelo": "PS5_DIGITAL",
+   "chave": "americanas:Americanas-8299907-magazineluiza",
+   "melhor_preco": 4504.17
+  },
+  {
+   "fonte": "americanas",
+   "tipo": "loja",
+   "loja": "Americanas",
+   "titulo": "Console PlayStation 5 Edição Digital 825GB 1 Controle Branco Sony",
+   "url": "https://www.americanas.com.br/playstation-5-edicao-digital-825gb-1-controle-branco-sony-8299917/p",
+   "id": "Americanas-8299917-magazineluiza",
+   "preco": 4741.23,
+   "preco_pix": 4504.17,
+   "parcelado": "8x R$ 592,65 sem juros",
+   "cupom": null,
+   "publicado": null,
+   "ativo": true,
+   "vendedor": "Magazine Luiza",
+   "extra": {
+    "preco_de": 4999.0,
+    "ref": "0711719021490",
+    "ean": "0711719021490",
+    "sku": "8779196",
+    "seller_id": "magazineluiza",
+    "produto": {
+     "versao_incerta": false
+    },
+    "confianca": {
+     "veredito": "confiavel"
+    },
+    "alvo": {
+     "pix": 3550.0,
+     "parcelado": 3700.0,
+     "nota": ""
+    }
+   },
+   "modelo": "PS5_DIGITAL",
+   "chave": "americanas:Americanas-8299917-magazineluiza",
+   "melhor_preco": 4504.17
+  },
+  {
    "fonte": "kabum.produtos",
    "tipo": "loja",
    "loja": "KaBuM!",
@@ -6443,25 +6472,33 @@
    "melhor_preco": 4558.03
   },
   {
-   "fonte": "americanas",
+   "fonte": "magalu.produtos",
    "tipo": "loja",
-   "loja": "Americanas",
-   "titulo": "Console PlayStation 5 Edição Digital 825GB 1 Controle Branco Sony com 2 Jogos",
-   "url": "https://www.americanas.com.br/playstation-5-edicao-digital-825gb-1-controle-branco-sony-com-2-jogos-8299907/p",
-   "id": "Americanas-8299907-magazineluiza",
-   "preco": 4899.0,
-   "preco_pix": 4654.05,
-   "parcelado": "8x R$ 612,37 sem juros",
+   "loja": "Magazine Luiza",
+   "titulo": "PlayStation 5 Edição Digital 825GB 1 Controle Branco Sony",
+   "url": "https://www.magazineluiza.com.br/playstation-5-edicao-digital-825gb-1-controle-branco-sony/p/240590700/ga/gap5/",
+   "id": "240590700-magazineluiza",
+   "preco": 4741.23,
+   "preco_pix": 4598.99,
+   "parcelado": "10x R$ 474,12 sem juros",
    "cupom": null,
    "publicado": null,
    "ativo": true,
-   "vendedor": "Magazine Luiza",
+   "vendedor": "Magalu",
    "extra": {
     "preco_de": 4999.9,
-    "ref": "0711719023876",
-    "ean": "0711719023876",
-    "sku": "8779186",
-    "seller_id": "magazineluiza",
+    "1p": true,
+    "anuncio": "240590700",
+    "vendedor_id": "magazineluiza",
+    "ficha": {
+     "avaliacoes": 3984,
+     "peso_kg": 4.9,
+     "razao_social": "Magazine Luiza SA",
+     "vendedor_desde": "2016-06-01",
+     "vendas_vendedor": 200000000,
+     "nota_vendedor": 5
+    },
+    "anuncio_exclusivo": false,
     "produto": {
      "versao_incerta": false
     },
@@ -6475,44 +6512,8 @@
     }
    },
    "modelo": "PS5_DIGITAL",
-   "chave": "americanas:Americanas-8299907-magazineluiza",
-   "melhor_preco": 4654.05
-  },
-  {
-   "fonte": "americanas",
-   "tipo": "loja",
-   "loja": "Americanas",
-   "titulo": "Console PlayStation 5 Edição Digital 825GB 1 Controle Branco Sony",
-   "url": "https://www.americanas.com.br/playstation-5-edicao-digital-825gb-1-controle-branco-sony-8299917/p",
-   "id": "Americanas-8299917-magazineluiza",
-   "preco": 4899.0,
-   "preco_pix": 4654.05,
-   "parcelado": "8x R$ 612,37 sem juros",
-   "cupom": null,
-   "publicado": null,
-   "ativo": true,
-   "vendedor": "Magazine Luiza",
-   "extra": {
-    "preco_de": 4999.0,
-    "ref": "0711719021490",
-    "ean": "0711719021490",
-    "sku": "8779196",
-    "seller_id": "magazineluiza",
-    "produto": {
-     "versao_incerta": false
-    },
-    "confianca": {
-     "veredito": "confiavel"
-    },
-    "alvo": {
-     "pix": 3550.0,
-     "parcelado": 3700.0,
-     "nota": ""
-    }
-   },
-   "modelo": "PS5_DIGITAL",
-   "chave": "americanas:Americanas-8299917-magazineluiza",
-   "melhor_preco": 4654.05
+   "chave": "magalu.produtos:240590700-magazineluiza",
+   "melhor_preco": 4598.99
   },
   {
    "fonte": "kabum.produtos",
@@ -6720,94 +6721,6 @@
    "fonte": "magalu.produtos",
    "tipo": "loja",
    "loja": "Magazine Luiza",
-   "titulo": "PlayStation 5 Edição Digital 825GB 1 Controle Branco Sony",
-   "url": "https://www.magazineluiza.com.br/playstation-5-edicao-digital-825gb-1-controle-branco-sony/p/240590700/ga/gap5/",
-   "id": "240590700-magazineluiza",
-   "preco": 4899.0,
-   "preco_pix": 4752.03,
-   "parcelado": "10x R$ 489,90 sem juros",
-   "cupom": null,
-   "publicado": null,
-   "ativo": true,
-   "vendedor": "Magalu",
-   "extra": {
-    "preco_de": 4999.9,
-    "1p": true,
-    "anuncio": "240590700",
-    "vendedor_id": "magazineluiza",
-    "ficha": {
-     "avaliacoes": 3984,
-     "peso_kg": 4.9,
-     "razao_social": "Magazine Luiza SA",
-     "vendedor_desde": "2016-06-01",
-     "vendas_vendedor": 200000000,
-     "nota_vendedor": 5
-    },
-    "anuncio_exclusivo": false,
-    "produto": {
-     "versao_incerta": false
-    },
-    "confianca": {
-     "veredito": "confiavel"
-    },
-    "alvo": {
-     "pix": 3550.0,
-     "parcelado": 3700.0,
-     "nota": ""
-    }
-   },
-   "modelo": "PS5_DIGITAL",
-   "chave": "magalu.produtos:240590700-magazineluiza",
-   "melhor_preco": 4752.03
-  },
-  {
-   "fonte": "magalu.produtos",
-   "tipo": "loja",
-   "loja": "Magazine Luiza",
-   "titulo": "PlayStation 5 Edição Digital 825GB 1 Controle Branco Sony",
-   "url": "https://www.magazineluiza.com.br/playstation-5-edicao-digital-825gb-1-controle-branco-sony/p/240604800/ga/gap5/",
-   "id": "240604800-magazineluiza",
-   "preco": 4899.0,
-   "preco_pix": 4752.03,
-   "parcelado": "10x R$ 489,90 sem juros",
-   "cupom": null,
-   "publicado": null,
-   "ativo": true,
-   "vendedor": "Magalu",
-   "extra": {
-    "preco_de": 4999.0,
-    "1p": true,
-    "anuncio": "240604800",
-    "vendedor_id": "magazineluiza",
-    "ficha": {
-     "avaliacoes": 1218,
-     "peso_kg": 4.9,
-     "razao_social": "Magazine Luiza SA",
-     "vendedor_desde": "2016-06-01",
-     "vendas_vendedor": 200000000,
-     "nota_vendedor": 5
-    },
-    "anuncio_exclusivo": false,
-    "produto": {
-     "versao_incerta": false
-    },
-    "confianca": {
-     "veredito": "confiavel"
-    },
-    "alvo": {
-     "pix": 3550.0,
-     "parcelado": 3700.0,
-     "nota": ""
-    }
-   },
-   "modelo": "PS5_DIGITAL",
-   "chave": "magalu.produtos:240604800-magazineluiza",
-   "melhor_preco": 4752.03
-  },
-  {
-   "fonte": "magalu.produtos",
-   "tipo": "loja",
-   "loja": "Magazine Luiza",
    "titulo": "Console PlayStation 5 Edição Digital 825GB ASTRO BOT 4 e Gran Turismo 7 Sony",
    "url": "https://www.magazineluiza.com.br/console-playstation-5-edicao-digital-825gb-astro-bot-4-e-gran-turismo-7-sony/p/ac70gdd6je/ga/gap5/",
    "id": "ac70gdd6je-oficialamericanas",
@@ -6849,6 +6762,42 @@
    "melhor_preco": 4799.99
   },
   {
+   "fonte": "americanas",
+   "tipo": "loja",
+   "loja": "Americanas",
+   "titulo": "Console PlayStation 5 Slim Disk 1TB 1 Controle Branco Sony com 2 Jogos",
+   "url": "https://www.americanas.com.br/playstation-5-slim-disk-1tb-1-controle-branco-sony-com-2-jogos-8299908/p",
+   "id": "Americanas-8299908-magazineluiza",
+   "preco": 5099.0,
+   "preco_pix": 4844.05,
+   "parcelado": "8x R$ 637,37 sem juros",
+   "cupom": null,
+   "publicado": null,
+   "ativo": true,
+   "vendedor": "Magazine Luiza",
+   "extra": {
+    "preco_de": 5399.9,
+    "ref": "0711719023630",
+    "ean": "0711719023630",
+    "sku": "8779187",
+    "seller_id": "magazineluiza",
+    "produto": {
+     "versao_incerta": false
+    },
+    "confianca": {
+     "veredito": "confiavel"
+    },
+    "alvo": {
+     "pix": 3950.0,
+     "parcelado": 4150.0,
+     "nota": ""
+    }
+   },
+   "modelo": "PS5_DISCO",
+   "chave": "americanas:Americanas-8299908-magazineluiza",
+   "melhor_preco": 4844.05
+  },
+  {
    "fonte": "kabum.produtos",
    "tipo": "loja",
    "loja": "KaBuM!",
@@ -6882,25 +6831,33 @@
    "melhor_preco": 4931.52
   },
   {
-   "fonte": "americanas",
+   "fonte": "magalu.produtos",
    "tipo": "loja",
-   "loja": "Americanas",
-   "titulo": "Console PlayStation 5 Slim Disk 1TB 1 Controle Branco Sony com 2 Jogos",
-   "url": "https://www.americanas.com.br/playstation-5-slim-disk-1tb-1-controle-branco-sony-com-2-jogos-8299908/p",
-   "id": "Americanas-8299908-magazineluiza",
-   "preco": 5299.0,
-   "preco_pix": 5034.05,
-   "parcelado": "8x R$ 662,37 sem juros",
+   "loja": "Magazine Luiza",
+   "titulo": "PlayStation 5 Slim Disk 1TB 1 Controle Branco Sony",
+   "url": "https://www.magazineluiza.com.br/playstation-5-slim-disk-1tb-1-controle-branco-sony/p/240590800/ga/gap5/",
+   "id": "240590800-magazineluiza",
+   "preco": 5099.0,
+   "preco_pix": 4946.03,
+   "parcelado": "10x R$ 509,90 sem juros",
    "cupom": null,
    "publicado": null,
    "ativo": true,
-   "vendedor": "Magazine Luiza",
+   "vendedor": "Magalu",
    "extra": {
     "preco_de": 5399.9,
-    "ref": "0711719023630",
-    "ean": "0711719023630",
-    "sku": "8779187",
-    "seller_id": "magazineluiza",
+    "1p": true,
+    "anuncio": "240590800",
+    "vendedor_id": "magazineluiza",
+    "ficha": {
+     "avaliacoes": 5211,
+     "peso_kg": 4.9,
+     "razao_social": "Magazine Luiza SA",
+     "vendedor_desde": "2016-06-01",
+     "vendas_vendedor": 200000000,
+     "nota_vendedor": 5
+    },
+    "anuncio_exclusivo": false,
     "produto": {
      "versao_incerta": false
     },
@@ -6914,29 +6871,28 @@
     }
    },
    "modelo": "PS5_DISCO",
-   "chave": "americanas:Americanas-8299908-magazineluiza",
-   "melhor_preco": 5034.05
+   "chave": "magalu.produtos:240590800-magazineluiza",
+   "melhor_preco": 4946.03
   },
   {
-   "fonte": "vtex.fastshop.ps5",
+   "fonte": "kabum.produtos",
    "tipo": "loja",
-   "loja": "Fast Shop",
-   "titulo": "Console Playstation 5 Slim Edição Digital 825GB com 2 Jogos Branco",
-   "url": "https://site.fastshop.com.br/console-playstation-5-slim-edicao-digital-825gb-com-2-jogos-branco-181030/p",
-   "id": "Fast Shop-181030-cnl253",
-   "preco": 5651.0,
-   "preco_pix": 5085.9,
-   "parcelado": "8x R$ 706,37 sem juros",
+   "loja": "KaBuM!",
+   "titulo": "Console Playstation 5 1TB – Astro Bot E Gran Turismo 7",
+   "url": "https://www.kabum.com.br/produto/953109",
+   "id": "953109",
+   "preco": 5099.0,
+   "preco_pix": 4946.03,
+   "parcelado": "10x de R$ 509,90 sem juros",
    "cupom": null,
    "publicado": null,
    "ativo": true,
-   "vendedor": "Webcontinental Marketplace",
+   "vendedor": "Magalu",
    "extra": {
-    "preco_de": 7221.9,
-    "ref": "243290_Fastshopbr",
-    "ean": "711719023876",
-    "sku": "191243",
-    "seller_id": "cnl253",
+    "preco_tabela": 5099.0,
+    "openbox": false,
+    "kabum_seller_id": "1000",
+    "kabum_oferta_id": 30376348,
     "produto": {
      "versao_incerta": false
     },
@@ -6944,14 +6900,14 @@
      "veredito": "confiavel"
     },
     "alvo": {
-     "pix": 3550.0,
-     "parcelado": 3700.0,
+     "pix": 3950.0,
+     "parcelado": 4150.0,
      "nota": ""
     }
    },
-   "modelo": "PS5_DIGITAL",
-   "chave": "vtex.fastshop.ps5:Fast Shop-181030-cnl253",
-   "melhor_preco": 5085.9
+   "modelo": "PS5_DISCO",
+   "chave": "kabum.produtos:953109",
+   "melhor_preco": 4946.03
   },
   {
    "fonte": "maiscorreios",
@@ -7014,7 +6970,7 @@
      "razao_social": "KABUM S.A.",
      "vendedor_desde": "2021-06-30",
      "vendas_vendedor": 2000000,
-     "nota_vendedor": 2.7
+     "nota_vendedor": 3
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -7074,7 +7030,7 @@
      "razao_social": "KABUM S.A.",
      "vendedor_desde": "2021-06-30",
      "vendas_vendedor": 2000000,
-     "nota_vendedor": 2.7
+     "nota_vendedor": 3
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -7207,7 +7163,7 @@
      "razao_social": "KABUM S.A.",
      "vendedor_desde": "2021-06-30",
      "vendas_vendedor": 2000000,
-     "nota_vendedor": 2.7
+     "nota_vendedor": 3
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -7392,7 +7348,7 @@
      "razao_social": "KABUM S.A.",
      "vendedor_desde": "2021-06-30",
      "vendas_vendedor": 2000000,
-     "nota_vendedor": 2.7
+     "nota_vendedor": 3
     },
     "anuncio_exclusivo": false,
     "produto": {
@@ -7429,6 +7385,144 @@
   }
  ],
  "posts": [
+  {
+   "primeira_vez": "2026-11-29T18:54:36-03:00",
+   "preco_alertado": null,
+   "fonte": "promobit",
+   "tipo": "post",
+   "loja": "AliExpress",
+   "titulo": "PlayStation 5 Slim Disk 1TB 1 Controle Branco Sony",
+   "url": "https://www.promobit.com.br/oferta/playstation-5-slim-disk-1tb-1-controle-branco-sony-3277264/",
+   "id": "3277264",
+   "preco": 4253.76,
+   "preco_pix": null,
+   "parcelado": null,
+   "cupom": "BLACK800",
+   "publicado": "2026-11-29T17:04:02-03:00",
+   "ativo": true,
+   "vendedor": null,
+   "extra": {
+    "preco_antigo": 5399.9,
+    "status": "APPROVED",
+    "produto": {
+     "versao_incerta": false
+    },
+    "alvo": {
+     "pix": 3950.0,
+     "parcelado": 4150.0,
+     "nota": ""
+    }
+   },
+   "modelo": "PS5_DISCO",
+   "chave": "promobit:3277264",
+   "melhor_preco": 4253.76,
+   "ultima_vez": "2026-11-29T18:54:36-03:00",
+   "ultimo_preco": 4253.76,
+   "menor_preco": 4253.76
+  },
+  {
+   "primeira_vez": "2026-11-29T18:54:36-03:00",
+   "preco_alertado": null,
+   "fonte": "promobit",
+   "tipo": "post",
+   "loja": "AliExpress",
+   "titulo": "PlayStation 5 Slim Disk 1TB 1 Controle Branco Sony",
+   "url": "https://www.promobit.com.br/oferta/playstation-5-slim-disk-1tb-1-controle-branco-sony-3277262/",
+   "id": "3277262",
+   "preco": 4303.0,
+   "preco_pix": null,
+   "parcelado": null,
+   "cupom": "BLACKAE9",
+   "publicado": "2026-11-29T17:03:34-03:00",
+   "ativo": true,
+   "vendedor": null,
+   "extra": {
+    "preco_antigo": null,
+    "status": "APPROVED",
+    "produto": {
+     "versao_incerta": false
+    },
+    "alvo": {
+     "pix": 3950.0,
+     "parcelado": 4150.0,
+     "nota": ""
+    }
+   },
+   "modelo": "PS5_DISCO",
+   "chave": "promobit:3277262",
+   "melhor_preco": 4303.0,
+   "ultima_vez": "2026-11-29T18:54:36-03:00",
+   "ultimo_preco": 4303.0,
+   "menor_preco": 4303.0
+  },
+  {
+   "primeira_vez": "2026-11-29T18:54:36-03:00",
+   "preco_alertado": null,
+   "fonte": "promobit",
+   "tipo": "post",
+   "loja": "Amazon",
+   "titulo": "PlayStation5 Slim Digital 825GB Pacote ASTRO BOT e Gran Turismo 7",
+   "url": "https://www.promobit.com.br/oferta/playstation5-slim-digital-825gb-pacote-astro-bot-e-gran-turismo-7-3276934/",
+   "id": "3276934",
+   "preco": 4299.0,
+   "preco_pix": null,
+   "parcelado": null,
+   "cupom": null,
+   "publicado": "2026-11-29T15:18:15-03:00",
+   "ativo": true,
+   "vendedor": null,
+   "extra": {
+    "preco_antigo": 4599.9,
+    "status": "APPROVED",
+    "produto": {
+     "versao_incerta": false
+    },
+    "alvo": {
+     "pix": 3550.0,
+     "parcelado": 3700.0,
+     "nota": ""
+    }
+   },
+   "modelo": "PS5_DIGITAL",
+   "chave": "promobit:3276934",
+   "melhor_preco": 4299.0,
+   "ultima_vez": "2026-11-29T18:54:36-03:00",
+   "ultimo_preco": 4299.0,
+   "menor_preco": 4299.0
+  },
+  {
+   "primeira_vez": "2026-11-29T18:54:36-03:00",
+   "preco_alertado": null,
+   "fonte": "promobit",
+   "tipo": "post",
+   "loja": "AliExpress",
+   "titulo": "SSD NVMe M2 1TB Huadisk PCIe 3.0 3000MBs",
+   "url": "https://www.promobit.com.br/oferta/ssd-nvme-m2-1tb-huadisk-pcie-30-3000mbs-3276905/",
+   "id": "3276905",
+   "preco": 139.53,
+   "preco_pix": null,
+   "parcelado": null,
+   "cupom": "BLACKAE1",
+   "publicado": "2026-11-29T15:05:03-03:00",
+   "ativo": false,
+   "vendedor": null,
+   "extra": {
+    "preco_antigo": 436.96,
+    "status": "FINISHED",
+    "produto": {
+     "geracao": "3"
+    },
+    "alvo": {
+     "pix": 700.0,
+     "parcelado": 750.0,
+     "nota": ""
+    }
+   },
+   "modelo": "SSD_NVME_1TB",
+   "chave": "promobit:3276905",
+   "melhor_preco": 139.53,
+   "ultima_vez": "2026-11-29T18:54:36-03:00"
+  },
   {
    "primeira_vez": "2026-11-29T12:13:20-03:00",
    "preco_alertado": null,
@@ -7495,7 +7589,7 @@
    "modelo": "PS5_DISCO",
    "chave": "promobit:3275676",
    "melhor_preco": 5000.0,
-   "ultima_vez": "2026-11-29T12:13:20-03:00"
+   "ultima_vez": "2026-11-29T18:54:36-03:00"
   },
   {
    "primeira_vez": "2026-11-29T02:18:03-03:00",
@@ -7528,7 +7622,7 @@
    "modelo": "PS5_DIGITAL",
    "chave": "promobit:3275649",
    "melhor_preco": 4369.9,
-   "ultima_vez": "2026-11-29T12:13:20-03:00",
+   "ultima_vez": "2026-11-29T18:54:36-03:00",
    "ultimo_preco": 4369.9,
    "menor_preco": 4369.9
   },
@@ -7718,7 +7812,7 @@
    "modelo": "PS5_DIGITAL",
    "chave": "promobit:3275608",
    "melhor_preco": 3999.0,
-   "ultima_vez": "2026-11-29T12:13:20-03:00",
+   "ultima_vez": "2026-11-29T18:54:36-03:00",
    "ultimo_preco": 3999.0,
    "menor_preco": 3999.0
   },
@@ -8472,7 +8566,7 @@
    "modelo": "GTA6_CODE_IN_BOX",
    "chave": "promobit:3273242",
    "melhor_preco": 146.0,
-   "ultima_vez": "2026-11-29T12:13:20-03:00"
+   "ultima_vez": "2026-11-29T18:54:36-03:00"
   },
   {
    "primeira_vez": "2026-11-28T16:16:00-03:00",
@@ -8512,7 +8606,7 @@
    "modelo": "GTA6_CODE_IN_BOX",
    "chave": "promobit:3273226",
    "melhor_preco": 143.61,
-   "ultima_vez": "2026-11-29T12:13:20-03:00"
+   "ultima_vez": "2026-11-29T18:54:36-03:00"
   },
   {
    "primeira_vez": "2026-11-28T15:31:17-03:00",
@@ -8613,7 +8707,7 @@
    "modelo": "PS5_DIGITAL",
    "chave": "promobit:3272317",
    "melhor_preco": 4101.74,
-   "ultima_vez": "2026-11-29T12:13:20-03:00",
+   "ultima_vez": "2026-11-29T18:54:36-03:00",
    "ultimo_preco": 4101.74,
    "menor_preco": 4101.74
   },
@@ -8774,157 +8868,6 @@
    "ultima_vez": "2026-11-28T00:12:52-03:00",
    "ultimo_preco": 747.0,
    "menor_preco": 747.0
-  },
-  {
-   "primeira_vez": "2026-11-28T00:12:52-03:00",
-   "preco_alertado": null,
-   "fonte": "telegram",
-   "tipo": "post",
-   "loja": "Mercado Livre",
-   "titulo": "[tecnanofertas] 💥   😱  Ssd 1tb Western Digital Green Sn350 Nvme, Gen3, M.2 2280 Azul",
-   "url": "https://t.me/tecnanofertas/162430",
-   "id": "tecnanofertas/162430#SSD_NVME_1TB",
-   "preco": 599.0,
-   "preco_pix": null,
-   "parcelado": null,
-   "cupom": "BFMP200",
-   "publicado": "2026-11-27T23:58:04-03:00",
-   "ativo": true,
-   "vendedor": null,
-   "extra": {
-    "canal": "tecnanofertas",
-    "links": [
-     "https://meli.la/1Tb62ZT",
-     "https://tecnan.com.br/",
-     "https://eioferta.com.br/tecnan-so-cupons"
-    ],
-    "texto": "💥   😱  Ssd 1tb Western Digital Green Sn350 Nvme, Gen3, M.2 2280 Azul\n🤑  R$ 599\n🎟️  Cupom:  ULTIMACHANCE  +  BFMP200\n✅  LINK:  https://meli.la/1Tb62ZT\n‼️  Algumas ofertas exigem o cartão Mercado Pago para o preço e o parcelamento anunciados.\n⚠️  Preço e estoque sujeitos a alteração.\nParticipe também  👇\n🚀  Grupos de Ofertas:\nhttps://tecnan.com.br\n🎟️  Grupo Só de Cupons:\nhttps://eioferta.com.br/tecnan-so-cupons\n🤖  Bot de Alertas:\nhttps://eioferta.com.br/tecnan-bot-alertas\n💰  Bot de Moedas Ali e Cupons Shopee:\nhttps://eioferta.com.br/tecnan-super-bot\n📢  Anuncio\n➖ ➖ ➖ ➖ ➖ ➖ ➖ ➖ ➖ ➖\n🔥  PREÇO ABAIXO ",
-    "produto": {
-     "geracao": "3"
-    },
-    "alvo": {
-     "pix": 700.0,
-     "parcelado": 750.0,
-     "nota": ""
-    }
-   },
-   "modelo": "SSD_NVME_1TB",
-   "chave": "telegram:tecnanofertas/162430#SSD_NVME_1TB",
-   "melhor_preco": 599.0,
-   "ultima_vez": "2026-11-28T08:30:40-03:00",
-   "ultimo_preco": 599.0,
-   "menor_preco": 599.0
-  },
-  {
-   "primeira_vez": "2026-11-28T00:12:52-03:00",
-   "preco_alertado": null,
-   "fonte": "telegram",
-   "tipo": "post",
-   "loja": "Mercado Livre",
-   "titulo": "[xaviertechpromo] 🚨  Ssd 1tb Western Digital Green Sn350 Nvme, Gen3, M.2 2280 Azul",
-   "url": "https://t.me/xaviertechpromo/432024",
-   "id": "xaviertechpromo/432024#SSD_NVME_1TB",
-   "preco": 599.0,
-   "preco_pix": null,
-   "parcelado": null,
-   "cupom": "BFMP200",
-   "publicado": "2026-11-27T23:57:40-03:00",
-   "ativo": true,
-   "vendedor": null,
-   "extra": {
-    "canal": "xaviertechpromo",
-    "links": [
-     "https://meli.la/1hjwaQG"
-    ],
-    "texto": "🚨  Ssd 1tb Western Digital Green Sn350 Nvme, Gen3, M.2 2280 Azul\n💵  R$ 599\n🎟  Cupom:  ULTIMACHANCE  ou  BFMP200\nhttps://meli.la/1hjwaQG\n(Anúncio)",
-    "produto": {
-     "geracao": "3"
-    },
-    "alvo": {
-     "pix": 700.0,
-     "parcelado": 750.0,
-     "nota": ""
-    }
-   },
-   "modelo": "SSD_NVME_1TB",
-   "chave": "telegram:xaviertechpromo/432024#SSD_NVME_1TB",
-   "melhor_preco": 599.0,
-   "ultima_vez": "2026-11-28T00:12:52-03:00",
-   "ultimo_preco": 599.0,
-   "menor_preco": 599.0
-  },
-  {
-   "primeira_vez": "2026-11-28T00:12:52-03:00",
-   "preco_alertado": null,
-   "fonte": "telegram",
-   "tipo": "post",
-   "loja": "Mercado Livre",
-   "titulo": "[xaviertechpromo] 🚨  Ssd Kingston Nv3 1tb M.2 Nvme Pcie 4.0 6000mb/s Leitura 4000",
-   "url": "https://t.me/xaviertechpromo/432023",
-   "id": "xaviertechpromo/432023#SSD_NVME_1TB",
-   "preco": 699.0,
-   "preco_pix": null,
-   "parcelado": null,
-   "cupom": null,
-   "publicado": "2026-11-27T23:57:13-03:00",
-   "ativo": true,
-   "vendedor": null,
-   "extra": {
-    "canal": "xaviertechpromo",
-    "links": [
-     "https://meli.la/1QscEQz"
-    ],
-    "texto": "🚨  Ssd Kingston Nv3 1tb M.2 Nvme Pcie 4.0 6000mb/s Leitura 4000\n💵  R$ 699\nhttps://meli.la/1QscEQz\n(Anúncio)",
-    "produto": {
-     "geracao": "4"
-    },
-    "alvo": {
-     "pix": 700.0,
-     "parcelado": 750.0,
-     "nota": ""
-    }
-   },
-   "modelo": "SSD_NVME_1TB",
-   "chave": "telegram:xaviertechpromo/432023#SSD_NVME_1TB",
-   "melhor_preco": 699.0,
-   "ultima_vez": "2026-11-28T00:12:52-03:00",
-   "ultimo_preco": 699.0,
-   "menor_preco": 699.0
-  },
-  {
-   "primeira_vez": "2026-11-27T23:58:01-03:00",
-   "preco_alertado": null,
-   "fonte": "telegram",
-   "tipo": "post",
-   "loja": "Mercado Livre",
-   "titulo": "[linguicapromocoes] 👉 Gift Cards PSN/XBOX/NINTENDO:  https://meli.la/2LWUsqF",
-   "url": "https://t.me/linguicapromocoes/131084",
-   "id": "linguicapromocoes/131084#GIFT_CARD_PSN",
-   "preco": null,
-   "preco_pix": null,
-   "parcelado": null,
-   "cupom": null,
-   "publicado": "2026-11-27T23:49:40-03:00",
-   "ativo": true,
-   "vendedor": null,
-   "extra": {
-    "canal": "linguicapromocoes",
-    "links": [
-     "https://mercadolivre.com/sec/1H7uov1",
-     "https://meli.la/1LfaWVQ",
-     "https://meli.la/2Zf9LDB"
-    ],
-    "texto": "🥇  Cupom Mercado Livre\n💳  R$ 400 OFF a partir de R$ 1000, Limite de R$ 400:  ULTIMACHANCE\n💳  R$ 200 OFF a partir de R$ 500, Limite de R$ 200:  BFMP200\nNossa lista de sugestões\nhttps://mercadolivre.com/sec/1H7uov1\n⚠️  Clique em \"mostrar mais\" ao acessar os links\n👉 Jogos de PS5:  https://meli.la/1LfaWVQ\n👉 Jogos de PS4:  https://meli.la/2Zf9LDB\n👉 Jogos de Nintendo Switch:  https://meli.la/26ZqFQR\n👉 Gift Cards PSN/XBOX/NINTENDO:  https://meli.la/2LWUsqF\nanúncio\nEntre no meu grupo de ofertas 👇🏻 👇🏻\nhttps://linktr.ee/linguicapromo",
-    "alvo": {
-     "pix": null,
-     "parcelado": null,
-     "nota": "sem o valor de face"
-    }
-   },
-   "modelo": "GIFT_CARD_PSN",
-   "chave": "telegram:linguicapromocoes/131084#GIFT_CARD_PSN",
-   "melhor_preco": null,
-   "ultima_vez": "2026-11-27T23:58:01-03:00"
   }
  ],
  "gta6_custo_final": [
@@ -9639,6 +9582,21 @@
   {
    "fonte": "promobit",
    "loja": "Fast Shop",
+   "codigo": "5OFF",
+   "titulo": "Cupom de desconto Fast Shop oferece 5% OFF em suas compras",
+   "url": "https://www.promobit.com.br/cupons/loja/fastshop/",
+   "id": "70912",
+   "regra": "produtos Fast Shop",
+   "validade": "2026-11-30T23:59:59-03:00",
+   "publicado": "2026-10-20T13:40:16-03:00",
+   "especifico": false,
+   "modelo": null,
+   "extra": {},
+   "chave": "promobit:70912"
+  },
+  {
+   "fonte": "promobit",
+   "loja": "Fast Shop",
    "codigo": "PS5200",
    "titulo": "Os melhores itens do site com R$ 5.229.90 OFF aplicando cupom Fast Shop",
    "url": "https://www.promobit.com.br/cupons/loja/fastshop/",
@@ -10119,21 +10077,6 @@
   {
    "fonte": "promobit",
    "loja": "Nuuvem",
-   "codigo": "NUUESCURINHO5",
-   "titulo": "Obtenha 5% de economia utilizando o cupom Nuuvem",
-   "url": "https://www.promobit.com.br/cupons/loja/nuuvem/",
-   "id": "71560",
-   "regra": "produtos Nuuvem ATÉ 5% OFF EM PRODUTOS DE TECNOLOGIA SELECIONADOS",
-   "validade": "2026-11-30T20:59:59-03:00",
-   "publicado": "2026-11-05T15:31:05-03:00",
-   "especifico": false,
-   "modelo": null,
-   "extra": {},
-   "chave": "promobit:71560"
-  },
-  {
-   "fonte": "promobit",
-   "loja": "Nuuvem",
    "codigo": "CONSOLE5",
    "titulo": "HORA DO GAME: 5% OFF em Gift Cards na Nuuvem com cupom + PIX",
    "url": "https://www.promobit.com.br/cupons/loja/nuuvem/",
@@ -10149,21 +10092,6 @@
   {
    "fonte": "promobit",
    "loja": "Nuuvem",
-   "codigo": "CONSUUMIDOR",
-   "titulo": "Economize 15% OFF em games com o cupom Nuuvem",
-   "url": "https://www.promobit.com.br/cupons/loja/nuuvem/",
-   "id": "64917",
-   "regra": "produtos Nuuvem VÁLIDO PARA PRODUTOS SELECIONADOS, TESTE NO CARRINHO E APROVEITE!",
-   "validade": "2026-12-31T20:59:59-03:00",
-   "publicado": "2026-05-29T15:30:19-03:00",
-   "especifico": false,
-   "modelo": null,
-   "extra": {},
-   "chave": "promobit:64917"
-  },
-  {
-   "fonte": "promobit",
-   "loja": "Nuuvem",
    "codigo": "PS5NUU",
    "titulo": "Garanta 5% OFF em Gift Cards Playstation com cupom Nuuvem",
    "url": "https://www.promobit.com.br/cupons/loja/nuuvem/",
@@ -10175,21 +10103,6 @@
    "modelo": null,
    "extra": {},
    "chave": "promobit:63386"
-  },
-  {
-   "fonte": "promobit",
-   "loja": "Nuuvem",
-   "codigo": "PROMOBIT10",
-   "titulo": "Especial Gamer Festival 2026 10% OFF em jogos selecionados!",
-   "url": "https://www.promobit.com.br/cupons/loja/nuuvem/",
-   "id": "62241",
-   "regra": "produtos Nuuvem Válido até 20/02!",
-   "validade": null,
-   "publicado": "2026-02-16T14:07:14-03:00",
-   "especifico": false,
-   "modelo": null,
-   "extra": {},
-   "chave": "promobit:62241"
   },
   {
    "fonte": "promobit",
@@ -10285,72 +10198,72 @@
  "saude": {
   "promobit.busca": {
    "falhas": 0,
-   "ultimo_ok": "2026-11-29T12:12:25-03:00",
+   "ultimo_ok": "2026-11-29T18:53:21-03:00",
    "ultimo_erro": null
   },
   "promobit.cupons": {
    "falhas": 0,
-   "ultimo_ok": "2026-11-29T12:12:31-03:00",
+   "ultimo_ok": "2026-11-29T18:53:27-03:00",
    "ultimo_erro": null
   },
   "telegram.publico": {
    "falhas": 0,
-   "ultimo_ok": "2026-11-29T12:13:13-03:00",
+   "ultimo_ok": "2026-11-29T18:54:15-03:00",
    "ultimo_erro": null
   },
   "promobit.ps5": {
    "falhas": 0,
-   "ultimo_ok": "2026-11-29T12:12:27-03:00",
+   "ultimo_ok": "2026-11-29T18:53:23-03:00",
    "ultimo_erro": null
   },
   "magalu.produtos": {
    "falhas": 0,
-   "ultimo_ok": "2026-11-29T12:12:46-03:00",
+   "ultimo_ok": "2026-11-29T18:53:41-03:00",
    "ultimo_erro": null
   },
   "kabum.produtos": {
    "falhas": 0,
-   "ultimo_ok": "2026-11-29T12:12:49-03:00",
+   "ultimo_ok": "2026-11-29T18:53:47-03:00",
    "ultimo_erro": null
   },
   "maiscorreios": {
    "falhas": 0,
-   "ultimo_ok": "2026-11-29T12:12:50-03:00",
+   "ultimo_ok": "2026-11-29T18:53:47-03:00",
    "ultimo_erro": null
   },
   "americanas": {
    "falhas": 0,
-   "ultimo_ok": "2026-11-29T12:12:51-03:00",
+   "ultimo_ok": "2026-11-29T18:53:49-03:00",
    "ultimo_erro": null
   },
   "vtex.fastshop.ps5": {
    "falhas": 0,
-   "ultimo_ok": "2026-11-29T12:12:52-03:00",
+   "ultimo_ok": "2026-11-29T18:53:50-03:00",
    "ultimo_erro": null
   },
   "vtex.webcontinental.ps5": {
    "falhas": 0,
-   "ultimo_ok": "2026-11-29T12:12:53-03:00",
+   "ultimo_ok": "2026-11-29T18:53:51-03:00",
    "ultimo_erro": null
   },
   "carrefour": {
-   "falhas": 979,
+   "falhas": 980,
    "ultimo_ok": "2026-10-05T08:39:30-03:00",
-   "ultimo_erro": "2026-11-29T12:12:59-03:00 RuntimeError: busca: HTTPError: 403 Client Error: Forbidden for url: https://www.carrefour.com.br/busca/playstation%205"
+   "ultimo_erro": "2026-11-29T18:53:57-03:00 RuntimeError: busca: HTTPError: 403 Client Error: Forbidden for url: https://www.carrefour.com.br/busca/playstation%205"
   },
   "psstore": {
    "falhas": 0,
-   "ultimo_ok": "2026-11-29T12:13:00-03:00",
+   "ultimo_ok": "2026-11-29T18:53:59-03:00",
    "ultimo_erro": null
   },
   "mercadolivre.playstation": {
    "falhas": 0,
-   "ultimo_ok": "2026-11-29T12:13:01-03:00",
+   "ultimo_ok": "2026-11-29T18:54:00-03:00",
    "ultimo_erro": null
   },
   "hype": {
    "falhas": 0,
-   "ultimo_ok": "2026-11-29T12:13:03-03:00",
+   "ultimo_ok": "2026-11-29T18:54:03-03:00",
    "ultimo_erro": null
   }
  },
