@@ -10,7 +10,7 @@
     "numero": "G3 1724",
     "para": "VCP",
     "paradas": 0,
-    "preco": 995,
+    "preco": 1042,
     "saida": "09:05"
    },
    {
@@ -496,7 +496,7 @@
   ],
   "precos": {
    "ida|Azul|19:20|BSB|VCP": 1822,
-   "ida|GOL|09:05|BSB|VCP": 995,
+   "ida|GOL|09:05|BSB|VCP": 1042,
    "ida|GOL|19:25|BSB|CGH": 1381,
    "ida|GOL|20:35|BSB|CGH": 1598,
    "ida|GOL|21:35|BSB|GRU": 2399,
@@ -507,26 +507,15 @@
    "volta|Azul|18:00|VCP|BSB": 1091,
    "volta|Azul|22:10|VCP|BSB": 1091,
    "volta|Azul|23:15|VCP|BSB": 1091,
-   "volta|GOL|18:00|VCP|BSB": 994,
+   "volta|GOL|18:00|VCP|BSB": 1041,
    "volta|GOL|21:55|GRU|BSB": 1247,
+   "volta|LATAM|06:00|VCP|BSB": 1041,
    "volta|LATAM|18:25|CGH|BSB": 1409,
    "volta|LATAM|21:00|GRU|BSB": 1247,
    "volta|LATAM|23:40|GRU|BSB": 1247
   },
-  "quando": "2026-12-03T00:15:43-03:00",
+  "quando": "2026-12-03T00:35:53-03:00",
   "volta": [
-   {
-    "chegada": "19:35",
-    "cia": "GOL",
-    "data": "2026-12-20",
-    "de": "VCP",
-    "duracao": "1 h 35 min",
-    "numero": "G3 1725",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 994,
-    "saida": "18:00"
-   },
    {
     "chegada": "07:35",
     "cia": "LATAM",
@@ -562,6 +551,18 @@
     "paradas": 0,
     "preco": 1041,
     "saida": "17:45"
+   },
+   {
+    "chegada": "19:35",
+    "cia": "GOL",
+    "data": "2026-12-20",
+    "de": "VCP",
+    "duracao": "1 h 35 min",
+    "numero": "G3 1725",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1041,
+    "saida": "18:00"
    },
    {
     "chegada": "09:45",
@@ -972,25 +973,5 @@
    "quando": "02/12 21:23",
    "voo": "GOL 18:00"
   }
- },
- "pendente": {
-  "ida|Azul|19:20|BSB|VCP": 1822,
-  "ida|GOL|09:05|BSB|VCP": 1042,
-  "ida|GOL|19:25|BSB|CGH": 1381,
-  "ida|GOL|20:35|BSB|CGH": 1598,
-  "ida|GOL|21:35|BSB|GRU": 2399,
-  "ida|LATAM|18:40|BSB|CGH": 1381,
-  "ida|LATAM|19:30|BSB|CGH": 1381,
-  "ida|LATAM|20:30|BSB|GRU": 1292,
-  "ida|LATAM|20:45|BSB|VCP": 1042,
-  "volta|Azul|18:00|VCP|BSB": 1091,
-  "volta|Azul|22:10|VCP|BSB": 1091,
-  "volta|Azul|23:15|VCP|BSB": 1091,
-  "volta|GOL|18:00|VCP|BSB": 1041,
-  "volta|GOL|21:55|GRU|BSB": 1247,
-  "volta|LATAM|06:00|VCP|BSB": 1041,
-  "volta|LATAM|18:25|CGH|BSB": 1409,
-  "volta|LATAM|21:00|GRU|BSB": 1247,
-  "volta|LATAM|23:40|GRU|BSB": 1247
  }
 }
