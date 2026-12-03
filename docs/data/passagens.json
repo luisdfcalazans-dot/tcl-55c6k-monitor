@@ -170,18 +170,6 @@
     "saida": "06:45"
    },
    {
-    "chegada": "10:40",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "1 h 45 min",
-    "numero": "LA 4768",
-    "para": "GRU",
-    "paradas": 0,
-    "preco": 1246,
-    "saida": "08:55"
-   },
-   {
     "chegada": "18:55",
     "cia": "LATAM",
     "data": "2026-12-18",
@@ -190,8 +178,32 @@
     "numero": "LA 3585",
     "para": "GRU",
     "paradas": 0,
-    "preco": 1260,
+    "preco": 1246,
     "saida": "17:05"
+   },
+   {
+    "chegada": "22:25",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "1 h 55 min",
+    "numero": "LA 4622",
+    "para": "GRU",
+    "paradas": 0,
+    "preco": 1253,
+    "saida": "20:30"
+   },
+   {
+    "chegada": "10:40",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "1 h 45 min",
+    "numero": "LA 4768",
+    "para": "GRU",
+    "paradas": 0,
+    "preco": 1262,
+    "saida": "08:55"
    },
    {
     "chegada": "06:50",
@@ -300,18 +312,6 @@
     "paradas": 0,
     "preco": 1273,
     "saida": "19:30"
-   },
-   {
-    "chegada": "22:25",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "1 h 55 min",
-    "numero": "LA 4622",
-    "para": "GRU",
-    "paradas": 0,
-    "preco": 1292,
-    "saida": "20:30"
    },
    {
     "chegada": "12:05",
@@ -502,7 +502,7 @@
    "ida|GOL|21:35|BSB|GRU": 2301,
    "ida|LATAM|18:40|BSB|CGH": 1273,
    "ida|LATAM|19:30|BSB|CGH": 1273,
-   "ida|LATAM|20:30|BSB|GRU": 1292,
+   "ida|LATAM|20:30|BSB|GRU": 1253,
    "ida|LATAM|20:45|BSB|VCP": 1042,
    "volta|Azul|18:00|VCP|BSB": 862,
    "volta|Azul|20:20|CGH|BSB": 1174,
@@ -513,7 +513,7 @@
    "volta|LATAM|21:00|GRU|BSB": 1247,
    "volta|LATAM|23:40|GRU|BSB": 1247
   },
-  "quando": "2026-12-03T12:48:04-03:00",
+  "quando": "2026-12-03T12:58:03-03:00",
   "volta": [
    {
     "chegada": "19:35",
@@ -972,24 +972,5 @@
    "quando": "03/12 10:47",
    "voo": "GOL 18:00"
   }
- },
- "pendente": {
-  "ida|Azul|19:20|BSB|VCP": 1430,
-  "ida|GOL|09:05|BSB|VCP": 851,
-  "ida|GOL|19:25|BSB|CGH": 1139,
-  "ida|GOL|20:35|BSB|CGH": 1598,
-  "ida|GOL|21:35|BSB|GRU": 2301,
-  "ida|LATAM|18:40|BSB|CGH": 1273,
-  "ida|LATAM|19:30|BSB|CGH": 1273,
-  "ida|LATAM|20:30|BSB|GRU": 1253,
-  "ida|LATAM|20:45|BSB|VCP": 1042,
-  "volta|Azul|18:00|VCP|BSB": 862,
-  "volta|Azul|20:20|CGH|BSB": 1174,
-  "volta|Azul|22:10|VCP|BSB": 862,
-  "volta|Azul|23:15|VCP|BSB": 862,
-  "volta|GOL|18:00|VCP|BSB": 850,
-  "volta|GOL|21:55|GRU|BSB": 1062,
-  "volta|LATAM|21:00|GRU|BSB": 1247,
-  "volta|LATAM|23:40|GRU|BSB": 1247
  }
 }
