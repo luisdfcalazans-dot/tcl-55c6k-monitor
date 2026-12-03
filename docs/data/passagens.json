@@ -10,7 +10,7 @@
     "numero": "G3 1724",
     "para": "VCP",
     "paradas": 0,
-    "preco": 851,
+    "preco": 788,
     "saida": "09:05"
    },
    {
@@ -38,18 +38,6 @@
     "saida": "20:45"
    },
    {
-    "chegada": "06:40",
-    "cia": "Azul",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "1 h 40 min",
-    "numero": "AD 5046",
-    "para": "VCP",
-    "paradas": 0,
-    "preco": 863,
-    "saida": "05:00"
-   },
-   {
     "chegada": "10:05",
     "cia": "Azul",
     "data": "2026-12-18",
@@ -72,6 +60,18 @@
     "paradas": 0,
     "preco": 1042,
     "saida": "09:20"
+   },
+   {
+    "chegada": "21:15",
+    "cia": "GOL",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "1 h 50 min",
+    "numero": "G3 1417",
+    "para": "CGH",
+    "paradas": 0,
+    "preco": 1053,
+    "saida": "19:25"
    },
    {
     "chegada": "06:25",
@@ -132,18 +132,6 @@
     "paradas": 0,
     "preco": 1139,
     "saida": "05:10"
-   },
-   {
-    "chegada": "21:15",
-    "cia": "GOL",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "1 h 50 min",
-    "numero": "G3 1417",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 1139,
-    "saida": "19:25"
    },
    {
     "chegada": "13:25",
@@ -300,6 +288,18 @@
     "paradas": 0,
     "preco": 1381,
     "saida": "19:30"
+   },
+   {
+    "chegada": "06:40",
+    "cia": "Azul",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "1 h 40 min",
+    "numero": "AD 5046",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1430,
+    "saida": "05:00"
    },
    {
     "chegada": "07:45",
@@ -496,8 +496,8 @@
   ],
   "precos": {
    "ida|Azul|19:20|BSB|VCP": 1430,
-   "ida|GOL|09:05|BSB|VCP": 851,
-   "ida|GOL|19:25|BSB|CGH": 1139,
+   "ida|GOL|09:05|BSB|VCP": 788,
+   "ida|GOL|19:25|BSB|CGH": 1053,
    "ida|GOL|20:35|BSB|CGH": 1579,
    "ida|GOL|21:35|BSB|GRU": 2301,
    "ida|LATAM|18:40|BSB|CGH": 1381,
@@ -507,15 +507,26 @@
    "volta|Azul|18:00|VCP|BSB": 862,
    "volta|Azul|22:10|VCP|BSB": 862,
    "volta|Azul|23:15|VCP|BSB": 862,
-   "volta|GOL|18:00|VCP|BSB": 850,
+   "volta|GOL|18:00|VCP|BSB": 787,
    "volta|GOL|21:55|GRU|BSB": 1062,
-   "volta|LATAM|06:00|VCP|BSB": 850,
    "volta|LATAM|21:00|CGH|BSB": 1167,
    "volta|LATAM|21:00|GRU|BSB": 1062,
    "volta|LATAM|23:40|GRU|BSB": 1062
   },
-  "quando": "2026-12-03T17:43:18-03:00",
+  "quando": "2026-12-03T18:38:49-03:00",
   "volta": [
+   {
+    "chegada": "19:35",
+    "cia": "GOL",
+    "data": "2026-12-20",
+    "de": "VCP",
+    "duracao": "1 h 35 min",
+    "numero": "G3 1725",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 787,
+    "saida": "18:00"
+   },
    {
     "chegada": "07:35",
     "cia": "LATAM",
@@ -539,18 +550,6 @@
     "paradas": 0,
     "preco": 850,
     "saida": "17:45"
-   },
-   {
-    "chegada": "19:35",
-    "cia": "GOL",
-    "data": "2026-12-20",
-    "de": "VCP",
-    "duracao": "1 h 35 min",
-    "numero": "G3 1725",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 850,
-    "saida": "18:00"
    },
    {
     "chegada": "09:45",
@@ -697,18 +696,6 @@
     "saida": "23:40"
    },
    {
-    "chegada": "13:15",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "VCP",
-    "duracao": "1 h 35 min",
-    "numero": "LA 3281",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1142,
-    "saida": "11:40"
-   },
-   {
     "chegada": "07:55",
     "cia": "GOL",
     "data": "2026-12-20",
@@ -717,7 +704,7 @@
     "numero": "G3 1400",
     "para": "BSB",
     "paradas": 0,
-    "preco": 1166,
+    "preco": 1081,
     "saida": "06:10"
    },
    {
@@ -729,7 +716,7 @@
     "numero": "G3 1402",
     "para": "BSB",
     "paradas": 0,
-    "preco": 1166,
+    "preco": 1081,
     "saida": "06:40"
    },
    {
@@ -741,7 +728,7 @@
     "numero": "G3 1404",
     "para": "BSB",
     "paradas": 0,
-    "preco": 1166,
+    "preco": 1081,
     "saida": "08:05"
    },
    {
@@ -753,7 +740,7 @@
     "numero": "G3 1408",
     "para": "BSB",
     "paradas": 0,
-    "preco": 1166,
+    "preco": 1081,
     "saida": "11:50"
    },
    {
@@ -765,8 +752,20 @@
     "numero": "G3 1412",
     "para": "BSB",
     "paradas": 0,
-    "preco": 1166,
+    "preco": 1081,
     "saida": "15:55"
+   },
+   {
+    "chegada": "13:15",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "VCP",
+    "duracao": "1 h 35 min",
+    "numero": "LA 3281",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1142,
+    "saida": "11:40"
    },
    {
     "chegada": "08:45",
@@ -973,24 +972,5 @@
    "quando": "03/12 18:23",
    "voo": "GOL 18:00"
   }
- },
- "pendente": {
-  "ida|Azul|19:20|BSB|VCP": 1430,
-  "ida|GOL|09:05|BSB|VCP": 788,
-  "ida|GOL|19:25|BSB|CGH": 1053,
-  "ida|GOL|20:35|BSB|CGH": 1579,
-  "ida|GOL|21:35|BSB|GRU": 2301,
-  "ida|LATAM|18:40|BSB|CGH": 1381,
-  "ida|LATAM|19:30|BSB|CGH": 1381,
-  "ida|LATAM|20:30|BSB|GRU": 1061,
-  "ida|LATAM|20:45|BSB|VCP": 851,
-  "volta|Azul|18:00|VCP|BSB": 862,
-  "volta|Azul|22:10|VCP|BSB": 862,
-  "volta|Azul|23:15|VCP|BSB": 862,
-  "volta|GOL|18:00|VCP|BSB": 787,
-  "volta|GOL|21:55|GRU|BSB": 1062,
-  "volta|LATAM|21:00|CGH|BSB": 1167,
-  "volta|LATAM|21:00|GRU|BSB": 1062,
-  "volta|LATAM|23:40|GRU|BSB": 1062
  }
 }
