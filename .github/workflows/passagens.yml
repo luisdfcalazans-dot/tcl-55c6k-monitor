@@ -1,0 +1,93 @@
+name: passagens Brasília-São Paulo
+
+# Pedido de 02/12/2026: passagens BSB -> São Paulo, ida 18/12 e volta 20/12 (de preferência à noite), qualquer companhia,
+# lista organizada só pelo Telegram, no menor intervalo possível e só na nuvem (o PC fica desligado).
+# Cada execução fica em laço por ~5h40 conferindo a cada PASSAGENS_INTERVALO_MIN minutos (padrão 5) e, no fim, dispara a
+# próxima (workflow_dispatch com o GITHUB_TOKEN). O cron é só reserva, caso a corrente se quebre: com
+# cancel-in-progress desligado, um disparo que chega durante a execução fica na fila e começa quando ela termina.
+# O monitor para sozinho depois da data da ida (monitor/passagens.py sai com código 3 e não encadeia a próxima).
+on:
+  schedule:
+    - cron: "3,33 * * * *"
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: "Minutos em laço (0 = uma leitura só)"
+        default: "340"
+      forcar:
+        description: "Enviar a lista agora, mesmo sem mudança de preço"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: passagens
+  cancel-in-progress: false
+
+jobs:
+  passagens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PASSAGENS_IDA: ${{ vars.PASSAGENS_IDA }}
+      PASSAGENS_VOLTA: ${{ vars.PASSAGENS_VOLTA }}
+      PASSAGENS_HORA_NOITE: ${{ vars.PASSAGENS_HORA_NOITE }}
+      PASSAGENS_INTERVALO_MIN: ${{ vars.PASSAGENS_INTERVALO_MIN }}
+      MINUTOS: ${{ github.event.inputs.minutos || '340' }}
+      FORCAR: ${{ github.event.inputs.forcar }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Conferir passagens (em laço)
+        id: laco
+        run: |
+          git config user.name "monitor-bot"
+          git config user.email "monitor-bot@users.noreply.github.com"
+          intervalo=$(( ${PASSAGENS_INTERVALO_MIN:-5} * 60 ))
+          fim=$(( $(date +%s) + ${MINUTOS:-340} * 60 ))
+          extra=""
+          [ "$FORCAR" = "true" ] && extra="--forcar"
+          while : ; do
+            inicio=$(date +%s)
+            rc=0
+            python -m monitor.passagens $extra || rc=$?
+            extra=""
+            if [ -f docs/data/passagens.json ]; then
+              git add docs/data/passagens.json
+              if ! git diff --cached --quiet; then
+                git commit -q -m "passagens $(date -u +'%Y-%m-%d %H:%M')"
+                for i in 1 2 3 4; do
+                  git pull --rebase --autostash -q && git push -q && break
+                  sleep $(( i * 5 ))
+                done
+              fi
+            fi
+            if [ "$rc" = "3" ]; then
+              echo "encerrado=1" >> "$GITHUB_OUTPUT"
+              break
+            fi
+            agora=$(date +%s)
+            [ "$agora" -ge "$fim" ] && break
+            dormir=$(( intervalo - (agora - inicio) ))
+            [ "$dormir" -lt 20 ] && dormir=20
+            [ $(( agora + dormir )) -ge "$fim" ] && break
+            sleep "$dormir"
+          done
+
+      - name: Encadear a próxima execução
+        if: ${{ !cancelled() && steps.laco.outputs.encerrado != '1' && (github.event.inputs.minutos || '340') != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run passagens.yml --ref "$GITHUB_REF_NAME"
