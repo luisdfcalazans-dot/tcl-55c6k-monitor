@@ -39,7 +39,7 @@ DESTINO = _env("PASSAGENS_DESTINO", "SAO")          # SAO = Guarulhos, Congonhas
 DATA_IDA = _env("PASSAGENS_IDA", "2026-12-18")
 DATA_VOLTA = _env("PASSAGENS_VOLTA", "2026-12-20")
 HORA_NOITE = int(_env("PASSAGENS_HORA_NOITE", "18"))  # "à noite" = saída a partir desta hora
-MAX_LINHAS = int(_env("PASSAGENS_MAX_LINHAS", "10"))
+MAX_LINHAS = int(_env("PASSAGENS_MAX_LINHAS", "8"))
 MAX_COMBOS = int(_env("PASSAGENS_MAX_COMBOS", "5"))
 INTERVALO_MIN = _env("PASSAGENS_INTERVALO_MIN", "5")  # só para o texto da mensagem; quem espera é o workflow
 
@@ -69,6 +69,8 @@ class Voo:
     para: str
     paradas: int
     duracao: str
+    data: str = ""      # "2026-12-18"
+    numero: str = ""    # código da cia + número do voo, ex. "G3 1724" (para o link de compra)
 
     @property
     def chave(self) -> str:
@@ -94,8 +96,32 @@ _RE_VOO = re.compile(
 )
 
 
-def extrair_voos(pagina: str) -> list[Voo]:
+# Trecho de voo nos dados da página: [null,null,<operadora ou null>,"BSB","…","…","VCP",null,[9,5],null,[10,45],…
+# [2026,12,18],[2026,12,18],["G3","1724",null,"Gol"]  (hora cheia vem sem o minuto: [19]; meia-noite
+# vem como null: [null,50]; chegada no dia seguinte troca o null entre os horários por 1)
+_RE_TRECHO = re.compile(
+    r'\[null,null,(?:null|"[^"]*"),"([A-Z]{3})","[^"]*","[^"]*","([A-Z]{3})",null,\[(\d+|null)(?:,(\d+))?\],(?:null|\d+),'
+    r'\[(?:\d+|null)(?:,\d+)?\].{0,400}?\["([A-Z0-9]{2})","(\d{1,4})",null,"[^"]*"\]',
+    re.S,
+)
+
+
+CODIGO_CIA = {"GOL": "G3", "LATAM": "LA", "Azul": "AD"}
+
+
+def _numeros(pagina: str) -> dict[tuple[str, str, str, str], str]:
+    """(código da cia, de, para, saída) -> "G3 1724", lido dos dados da página (os aria-labels não trazem o número
+    do voo). Meia-noite vem como null: [null,30] = 00:30."""
+    out: dict[tuple[str, str, str, str], str] = {}
+    for m in _RE_TRECHO.finditer(pagina):
+        h = 0 if m[3] == "null" else int(m[3])
+        out.setdefault((m[5], m[1], m[2], f"{h:02d}:{int(m[4] or 0):02d}"), f"{m[5]} {m[6]}")
+    return out
+
+
+def extrair_voos(pagina: str, data: str = "") -> list[Voo]:
     """Lê os voos dos aria-labels da página do Google Flights; repetidos ficam com o menor preço."""
+    numeros = _numeros(pagina)
     voos: dict[str, Voo] = {}
     for m in re.finditer(r'aria-label="(A partir de [^"]+)"', pagina):
         texto = html.unescape(m.group(1))
@@ -107,7 +133,9 @@ def extrair_voos(pagina: str) -> list[Voo]:
         cia = {"Gol": "GOL"}.get(cia, cia)
         v = Voo(preco=preco, cia=cia, saida=r["saida"].zfill(5), chegada=r["chegada"].zfill(5),
                 de=_sigla(r["de"]), para=_sigla(r["para"]), paradas=int(r["n"] or 0),
-                duracao=r["dur"].strip())
+                duracao=r["dur"].strip(), data=data)
+        if v.paradas == 0:
+            v.numero = numeros.get((CODIGO_CIA.get(v.cia, ""), v.de, v.para, v.saida), "")
         if v.chave not in voos or v.preco < voos[v.chave].preco:
             voos[v.chave] = v
     return sorted(voos.values(), key=lambda v: (v.preco, v.saida))
@@ -118,13 +146,48 @@ def url_busca(origem: str, destino: str, data: str) -> str:
                                      "curr": "BRL", "hl": "pt-BR", "gl": "BR"})
 
 
+def _pb_varint(n: int) -> bytes:
+    out = b""
+    while True:
+        b, n = n & 0x7F, n >> 7
+        if not n:
+            return out + bytes([b])
+        out += bytes([b | 0x80])
+
+
+def _pb_num(campo: int, v: int) -> bytes:
+    return _pb_varint(campo << 3) + _pb_varint(v)
+
+
+def _pb_txt(campo: int, v: bytes | str) -> bytes:
+    v = v.encode() if isinstance(v, str) else v
+    return _pb_varint((campo << 3) | 2) + _pb_varint(len(v)) + v
+
+
+def url_compra(v: Voo) -> str:
+    """Página de reserva do voo no Google Flights (botões "Reserve com a GOL/LATAM/Azul" e agências, com o preço;
+    "Continuar" leva ao site de quem vende, com o voo já escolhido). É o mesmo parâmetro tfs que o Google gera ao
+    clicar no voo (conferido em 02/12/2026). Sem o número do voo (ou com escala), cai na busca do dia."""
+    if not v.numero or v.paradas or not v.data:
+        return url_busca(v.de, v.para, v.data or DATA_IDA)
+    import base64
+    cia, num = v.numero.split()
+    escolhido = _pb_txt(1, v.de) + _pb_txt(2, v.data) + _pb_txt(3, v.para) + _pb_txt(5, cia) + _pb_txt(6, num)
+    trecho = (_pb_txt(2, v.data) + _pb_txt(4, escolhido) + _pb_txt(13, _pb_num(1, 1) + _pb_txt(2, v.de))
+              + _pb_txt(14, _pb_num(1, 1) + _pb_txt(2, v.para)))
+    info = (_pb_num(1, 28) + _pb_num(2, 2) + _pb_txt(3, trecho) + _pb_num(8, 1) + _pb_num(9, 1) + _pb_num(14, 1)
+            + _pb_txt(16, _pb_num(1, 2**64 - 1)) + _pb_num(19, 2))
+    tfs = base64.urlsafe_b64encode(info).decode().rstrip("=")
+    return f"{URL_GF}/booking?tfs={tfs}&hl=pt-BR&gl=BR&curr=BRL"
+
+
 def buscar(origem: str, destino: str, data: str) -> list[Voo]:
     ultimo = ""
     for tentativa in range(3):
         try:
             r = requests.get(url_busca(origem, destino, data), headers=HEADERS, timeout=40)
             if r.status_code == 200 and "/sorry/" not in r.url:
-                voos = extrair_voos(r.content.decode("utf-8", "replace"))
+                voos = extrair_voos(r.content.decode("utf-8", "replace"), data)
                 if voos:
                     return voos
                 ultimo = "página sem voos"
@@ -151,6 +214,10 @@ def _aero(sigla: str) -> str:
     return "VCP*" if sigla == "VCP" else sigla
 
 
+def _link(v: Voo, rotulo: str = "🛒 comprar") -> str:
+    return f'<a href="{html.escape(url_compra(v))}">{rotulo}</a>'
+
+
 def _linha_voo(i: int, v: Voo, antes: dict[str, int]) -> str:
     parada = "" if v.paradas == 0 else f" · {v.paradas} parada{'s' if v.paradas > 1 else ''}"
     var = ""
@@ -160,7 +227,7 @@ def _linha_voo(i: int, v: Voo, antes: dict[str, int]) -> str:
     elif antes and p0 is None:
         var = " 🆕"
     return (f"{i}. <b>{_rs(v.preco)}</b> · {html.escape(v.cia)} · {v.saida}→{v.chegada} · "
-            f"{_aero(v.de)}→{_aero(v.para)}{parada}{var}")
+            f"{_aero(v.de)}→{_aero(v.para)}{parada}{var} · {_link(v)}")
 
 
 def _combos(ida: list[Voo], volta: list[Voo], so_sp: bool = False) -> list[tuple[int, Voo, Voo]]:
@@ -170,7 +237,15 @@ def _combos(ida: list[Voo], volta: list[Voo], so_sp: bool = False) -> list[tuple
     return sorted(cs, key=lambda c: (c[0], c[1].saida, c[2].saida))
 
 
-def montar_mensagem(ida: list[Voo], volta: list[Voo], estado: dict) -> str:
+def _cabe(linhas: list[str], fixas_no_fim: int = 0, limite: int = 3900) -> str:
+    """O notificar corta em 4000 caracteres (contando o HTML dos links): tira linhas da lista até caber."""
+    while len("\n".join(linhas)) > limite and len(linhas) > fixas_no_fim + 3:
+        del linhas[-fixas_no_fim - 1]
+    return "\n".join(linhas)
+
+
+def montar_mensagens(ida: list[Voo], volta: list[Voo], estado: dict) -> list[str]:
+    """Três mensagens (o resumo com as combinações, a ida e a volta), cada uma com os links de compra."""
     antes = estado.get("enviado", {}).get("precos", {})
     antes_ida = {k[4:]: p for k, p in antes.items() if k.startswith("ida|")}
     antes_volta = {k[6:]: p for k, p in antes.items() if k.startswith("volta|")}
@@ -180,41 +255,50 @@ def montar_mensagem(ida: list[Voo], volta: list[Voo], estado: dict) -> str:
          f"Ida {_data_curta(DATA_IDA)} · volta {_data_curta(DATA_VOLTA)} · voos saindo a partir das {HORA_NOITE}h",
          ""]
     c = _combos(ida_n, volta_n)
+    tail: list[str] = []
     if c:
         L.append("💰 <b>Ida + volta à noite (total por pessoa)</b>")
         for i, (tot, a, b) in enumerate(c[:MAX_COMBOS], 1):
-            L.append(f"{i}. <b>{_rs(tot)}</b> = {html.escape(a.cia)} {a.saida} ({_aero(a.para)}) + "
-                     f"{html.escape(b.cia)} {b.saida} ({_aero(b.de)})")
+            L.append(f"{i}. <b>{_rs(tot)}</b> = {html.escape(a.cia)} {a.saida} ({_aero(a.para)}) {_link(a, '🛒ida')}"
+                     f" + {html.escape(b.cia)} {b.saida} ({_aero(b.de)}) {_link(b, '🛒volta')}")
         sp = _combos(ida_n, volta_n, so_sp=True)
         if sp and sp[0] != c[0]:
             tot, a, b = sp[0]
-            L.append(f"Só Guarulhos/Congonhas: <b>{_rs(tot)}</b> = {html.escape(a.cia)} {a.saida} ({a.para}) + "
-                     f"{html.escape(b.cia)} {b.saida} ({b.de})")
-        L.append("")
-    for titulo, data, todos, noite, ant, url in (
-            ("🛫 <b>IDA", DATA_IDA, ida, ida_n, antes_ida, url_busca(ORIGEM, DESTINO, DATA_IDA)),
-            ("🛬 <b>VOLTA", DATA_VOLTA, volta, volta_n, antes_volta, url_busca(DESTINO, ORIGEM, DATA_VOLTA))):
-        L.append(f"{titulo} {_data_curta(data)} à noite</b> (do mais barato ao mais caro)")
-        if not noite:
-            L.append("nenhum voo a partir das %dh" % HORA_NOITE)
-        for i, v in enumerate(noite[:MAX_LINHAS], 1):
-            L.append(_linha_voo(i, v, ant))
-        if len(noite) > MAX_LINHAS:
-            L.append(f"… e mais {len(noite) - MAX_LINHAS} voos mais caros")
-        if todos and (not noite or todos[0].preco < noite[0].preco):
-            v = todos[0]
-            L.append(f"Mais barata do dia, qualquer horário: {_rs(v.preco)} · {html.escape(v.cia)} · "
-                     f"{v.saida}→{v.chegada} · {_aero(v.de)}→{_aero(v.para)}")
-        L.append(f'<a href="{html.escape(url)}">ver no Google Flights</a>')
-        L.append("")
+            tail.append(f"Só Guarulhos/Congonhas: <b>{_rs(tot)}</b> = {html.escape(a.cia)} {a.saida} ({a.para}) "
+                        f"{_link(a, '🛒ida')} + {html.escape(b.cia)} {b.saida} ({b.de}) {_link(b, '🛒volta')}")
+    else:
+        L.append("Sem combinação de ida e volta à noite agora.")
+    tail.append("")
     minimo = estado.get("minimo", {})
     if minimo:
         partes = [f"{k} {_rs(v['preco'])} ({v['quando']})" for k, v in minimo.items()]
-        L.append("📉 Menor já visto à noite: " + " · ".join(partes))
-    L.append("* VCP = Viracopos, em Campinas (cerca de 1h30 de SP). Preço da tarifa mais barata, 1 adulto, "
-             "geralmente sem mala despachada.")
-    L.append(f"Atualizado {agora():%d/%m %H:%M} · confere a cada {INTERVALO_MIN} min")
-    return "\n".join(L)
+        tail.append("📉 Menor já visto à noite: " + " · ".join(partes))
+    tail.append("🛒 abre a página de reserva do voo no Google com quem vende e o preço; em \"Continuar\" você vai "
+                "para o site da companhia (ou agência) com o voo já escolhido. Dá para comprar sem cadastro. Ida e "
+                "volta são compras separadas.")
+    tail.append("* VCP = Viracopos, em Campinas (cerca de 1h30 de SP). Preço da tarifa mais barata, 1 adulto, "
+                "geralmente sem mala despachada.")
+    tail.append(f"Atualizado {agora():%d/%m %H:%M} · confere a cada {INTERVALO_MIN} min")
+    msgs = [_cabe(L + tail, fixas_no_fim=len(tail))]
+
+    for titulo, data, todos, noite, ant, url in (
+            ("🛫 <b>IDA", DATA_IDA, ida, ida_n, antes_ida, url_busca(ORIGEM, DESTINO, DATA_IDA)),
+            ("🛬 <b>VOLTA", DATA_VOLTA, volta, volta_n, antes_volta, url_busca(DESTINO, ORIGEM, DATA_VOLTA))):
+        M = [f"{titulo} {_data_curta(data)} à noite</b> (do mais barato ao mais caro)"]
+        if not noite:
+            M.append("nenhum voo a partir das %dh" % HORA_NOITE)
+        for i, v in enumerate(noite[:MAX_LINHAS], 1):
+            M.append(_linha_voo(i, v, ant))
+        fim = []
+        if len(noite) > MAX_LINHAS:
+            fim.append(f"… e mais {len(noite) - MAX_LINHAS} voos mais caros")
+        if todos and (not noite or todos[0].preco < noite[0].preco):
+            v = todos[0]
+            fim.append(f"Mais barata do dia, qualquer horário: {_rs(v.preco)} · {html.escape(v.cia)} · "
+                       f"{v.saida}→{v.chegada} · {_aero(v.de)}→{_aero(v.para)} · {_link(v)}")
+        fim.append(f'<a href="{html.escape(url)}">ver todos os voos do dia no Google Flights</a>')
+        msgs.append(_cabe(M + fim, fixas_no_fim=len(fim)))
+    return msgs
 
 
 # ---------- estado ----------
@@ -287,8 +371,11 @@ def rodar(forcar: bool = False) -> int:
     mudou = sig != enviado
     confirmado = sig == estado.get("pendente")  # mesma mudança na leitura anterior
     if forcar or enviado is None or (mudou and confirmado):
-        texto = montar_mensagem(ida, volta, estado)
-        if notificar.enviar(texto) or not config.TELEGRAM_BOT_TOKEN:
+        msgs = montar_mensagens(ida, volta, estado)
+        ok = notificar.enviar(msgs[0])
+        for m in msgs[1:]:
+            ok = notificar.enviar(m, silencioso=True) and ok
+        if ok or not config.TELEGRAM_BOT_TOKEN:
             estado["enviado"] = {"precos": sig, "quando": agora().isoformat(timespec="seconds"),
                                  "ida": [asdict(v) for v in ida], "volta": [asdict(v) for v in volta]}
             estado.pop("pendente", None)
