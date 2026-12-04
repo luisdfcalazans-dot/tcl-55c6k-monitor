@@ -16,7 +16,7 @@
    "volta|GOL|18:00|VCP|BSB": "US15400",
    "volta|GOL|21:55|GRU|BSB": 1247,
    "volta|LATAM|06:00|VCP|BSB": 871,
-   "volta|LATAM|21:00|CGH|BSB": "US19600",
+   "volta|LATAM|18:25|CGH|BSB": 1409,
    "volta|LATAM|21:00|GRU|BSB": 1247,
    "volta|LATAM|23:40|GRU|BSB": 1247
   },
@@ -136,12 +136,12 @@
       "saida": "13:45"
      },
      {
-      "chegada": "17:25",
+      "chegada": "22:20",
       "data": "2026-12-18",
       "de": "GIG",
-      "numero": "G3 2082",
+      "numero": "G3 2030",
       "para": "CNF",
-      "saida": "16:15"
+      "saida": "21:10"
      }
     ]
    },
@@ -1096,11 +1096,11 @@
    "volta|GOL|18:00|VCP|BSB": 871,
    "volta|GOL|21:55|GRU|BSB": 1247,
    "volta|LATAM|06:00|VCP|BSB": 871,
-   "volta|LATAM|21:00|CGH|BSB": 1109,
+   "volta|LATAM|18:25|CGH|BSB": 1409,
    "volta|LATAM|21:00|GRU|BSB": 1247,
    "volta|LATAM|23:40|GRU|BSB": 1247
   },
-  "quando": "2026-12-04T04:08:42-03:00",
+  "quando": "2026-12-04T04:38:11-03:00",
   "volta": [
    {
     "bilhete_ate": "GYN",
@@ -1599,42 +1599,6 @@
     "trechos": []
    },
    {
-    "bilhete_ate": "PMW",
-    "bilhete_nome": "Palmas",
-    "chegada": "22:45",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "CGH",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "numero": "LA 4546",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1109,
-    "preco_direto": 1409,
-    "preco_usd": 19600,
-    "saida": "21:00",
-    "trechos": [
-     {
-      "chegada": "22:45",
-      "data": "2026-12-20",
-      "de": "CGH",
-      "numero": "LA 4546",
-      "para": "BSB",
-      "saida": "21:00"
-     },
-     {
-      "chegada": "14:00",
-      "data": "2026-12-21",
-      "de": "BSB",
-      "numero": "LA 9018",
-      "para": "PMW",
-      "saida": "12:40"
-     }
-    ]
-   },
-   {
     "bilhete_ate": "CGB",
     "bilhete_nome": "Cuiabá",
     "chegada": "18:45",
@@ -2019,6 +1983,25 @@
    {
     "bilhete_ate": "",
     "bilhete_nome": "",
+    "chegada": "22:45",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "CGH",
+    "duracao": "1 h 45 min",
+    "fonte": "",
+    "link": "",
+    "numero": "LA 4546",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1409,
+    "preco_direto": null,
+    "preco_usd": null,
+    "saida": "21:00",
+    "trechos": []
+   },
+   {
+    "bilhete_ate": "",
+    "bilhete_nome": "",
     "chegada": "14:50",
     "cia": "Azul",
     "data": "2026-12-20",
@@ -2111,9 +2094,9 @@
     "numero": "G3 1458",
     "para": "BSB",
     "paradas": 0,
-    "preco": 2342,
+    "preco": 2348,
     "preco_direto": 2619,
-    "preco_usd": 41400,
+    "preco_usd": 41500,
     "saida": "16:35",
     "trechos": [
      {
@@ -2125,20 +2108,12 @@
       "saida": "16:35"
      },
      {
-      "chegada": "22:45",
+      "chegada": "21:55",
       "data": "2026-12-20",
       "de": "BSB",
-      "numero": "G3 1756",
-      "para": "PVH",
-      "saida": "20:55"
-     },
-     {
-      "chegada": "03:25",
-      "data": "2026-12-21",
-      "de": "PVH",
-      "numero": "G3 2131",
+      "numero": "G3 1714",
       "para": "CGB",
-      "saida": "01:35"
+      "saida": "21:15"
      }
     ]
    }
