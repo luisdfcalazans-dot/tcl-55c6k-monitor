@@ -2,7 +2,7 @@
  "enviado": {
   "cmp": {
    "ida|Azul|09:10|BSB|CGH": 642,
-   "ida|Azul|19:20|BSB|VCP": 1232,
+   "ida|Azul|19:20|BSB|VCP": 1554,
    "ida|GOL|19:25|BSB|CGH": 1381,
    "ida|GOL|20:35|BSB|CGH": 1598,
    "ida|GOL|21:35|BSB|GRU": "US34700",
@@ -433,42 +433,6 @@
     ]
    },
    {
-    "bilhete_ate": "CWB",
-    "bilhete_nome": "",
-    "chegada": "21:00",
-    "cia": "Azul",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "numero": "AD 4525",
-    "para": "VCP",
-    "paradas": 0,
-    "preco": 1232,
-    "preco_direto": 1822,
-    "preco_usd": null,
-    "saida": "19:20",
-    "trechos": [
-     {
-      "chegada": "21:00",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "AD 4525",
-      "para": "VCP",
-      "saida": "19:20"
-     },
-     {
-      "chegada": "00:05",
-      "data": "2026-12-18",
-      "de": "VCP",
-      "numero": "AD 2865",
-      "para": "CWB",
-      "saida": "23:05"
-     }
-    ]
-   },
-   {
     "bilhete_ate": "",
     "bilhete_nome": "",
     "chegada": "06:25",
@@ -843,6 +807,42 @@
     ]
    },
    {
+    "bilhete_ate": "POA",
+    "bilhete_nome": "",
+    "chegada": "21:00",
+    "cia": "Azul",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "numero": "AD 4525",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1554,
+    "preco_direto": 1822,
+    "preco_usd": null,
+    "saida": "19:20",
+    "trechos": [
+     {
+      "chegada": "21:00",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "AD 4525",
+      "para": "VCP",
+      "saida": "19:20"
+     },
+     {
+      "chegada": "00:15",
+      "data": "2026-12-18",
+      "de": "VCP",
+      "numero": "AD 2680",
+      "para": "POA",
+      "saida": "22:35"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "",
     "bilhete_nome": "",
     "chegada": "22:20",
@@ -1098,7 +1098,7 @@
   ],
   "precos": {
    "ida|Azul|09:10|BSB|CGH": 642,
-   "ida|Azul|19:20|BSB|VCP": 1232,
+   "ida|Azul|19:20|BSB|VCP": 1554,
    "ida|GOL|19:25|BSB|CGH": 1381,
    "ida|GOL|20:35|BSB|CGH": 1598,
    "ida|GOL|21:35|BSB|GRU": 1963,
@@ -1116,7 +1116,7 @@
    "volta|LATAM|21:00|GRU|BSB": 1247,
    "volta|LATAM|23:40|GRU|BSB": 1247
   },
-  "quando": "2026-12-04T10:29:15-03:00",
+  "quando": "2026-12-04T10:39:38-03:00",
   "volta": [
    {
     "bilhete_ate": "GYN",
@@ -2016,25 +2016,6 @@
     "trechos": []
    },
    {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "14:50",
-    "cia": "Azul",
-    "data": "2026-12-20",
-    "de": "VCP",
-    "duracao": "",
-    "fonte": "kiwi",
-    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HbKEUcxmC026CDsWOXcFqA_C5wVSUlfdVkgsL5VGZOjbNSYm6zxtMcRVfAR3jrS9Z3QzMLPYbdmvkqAKLJpx1esHJ7P9Jrv8sa_4FJEFljZHtUBVibfl9JvAnU85C-IX0EwAE4KAG_2EAgFo7o6K0PqbGUD7jeOyaEU4TPNG8boPBnOqaZo3qEdiuSXGWi5uz2-ZemZ9AlvRYiuD1lEoEzzo5pLXdCKodDg0XbNIOskcxWlUHh_J6M869jrJ0i5o2fm0x4T16Hxrd6Jxkk0_VK6IgRv8B66tHWPvd_mV2zqO7OYaIPt9xcePwPVYVOpDy22X_UFh__hIP1a2Hv9AKZyjwXzoRENRUUmdwkpEN7J9GFi2VEjclvDsv7pbuZ8xOsYJV8dIUCTuafAAObo6rn_mcHC1X_5AKUl0lKDHXLSMCKhSKx8Cp2tpDfyUMAdsMXMBKKIMR2BiV7AKpFTo_9LPEhrlX2Xeao_mzvGVAsh565DKz4wrBpGhlnd8KVzTXpRG-Q4eWwCNVW1tIsjLIp7XcTkxUHl2tC0BXiaNx6PO3wiuN9RXNXAo2o4WZaq3x9kPzQIHgGtLmAEuUoGT1YLd5KtEy1mHwqxJOSk_8J6hZTt1F9yJLunm3-WL1x3zxV1egQOXQX3aAiYMh7PHlWdTS2rndXg0VgVPEgcGxFDtTlQHPzSAwSi0oD8cbwtjhG7ZwxQpX_itysl_pNnqBHy16WLumT6auHo9gFEyI7PId75L-4I-ELIXkREUUNg0yjQNLB3p8jgsXGIXCGEdFfRlgszdNUTQ5mvYn2WrPgmYp3uf4_6RDkasR-1SEcil_TNH27Nz8ZbJHdlBrfZZOWT06jv13QgocHWSitssConOvalplk1a4qVJT3x1XoVuEwf7BtazzWJjvxTNffzvEc8-an5543oiVO3AGlM3pheXau-oxlZ3FNQ34bd5hWA-IIftXUcg_ZHD8HsUUvPvPaO8VytDHZRJGHrEb_xdMmZjVAMuykx3ZV5Biu69ZeddS2rAm0eLdZNM_2jSvHrQPA9gycUCXkAb1-EVS7Gkpl0EcznaaMJ-WLyu0775Z-hfZCtSZ2IdBTsmgqFcPeLyHMON-cNJ080redJpnPcW4MvkP9KPZsyON4aeoe7oNqsPLhg-UM9DXu73NX2NNlOTjEw%3D%3D&searchType=oneWay&searchBags=0.0",
-    "numero": "AD 5007",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1418,
-    "preco_direto": 1429,
-    "preco_usd": null,
-    "saida": "13:15",
-    "trechos": []
-   },
-   {
     "bilhete_ate": "CWB",
     "bilhete_nome": "Curitiba",
     "chegada": "22:10",
@@ -2077,6 +2058,25 @@
       "saida": "08:45"
      }
     ]
+   },
+   {
+    "bilhete_ate": "",
+    "bilhete_nome": "",
+    "chegada": "14:50",
+    "cia": "Azul",
+    "data": "2026-12-20",
+    "de": "VCP",
+    "duracao": "1 h 35 min",
+    "fonte": "",
+    "link": "",
+    "numero": "AD 5007",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1429,
+    "preco_direto": null,
+    "preco_usd": null,
+    "saida": "13:15",
+    "trechos": []
    },
    {
     "bilhete_ate": "CWB",
