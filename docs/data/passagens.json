@@ -1,7 +1,7 @@
 {
  "enviado": {
   "cmp": {
-   "ida|Azul|09:10|BSB|CGH": 642,
+   "ida|Azul|09:10|BSB|CGH": 738,
    "ida|Azul|19:20|BSB|VCP": 1630,
    "ida|GOL|19:25|BSB|CGH": 1381,
    "ida|GOL|20:35|BSB|CGH": 1598,
@@ -28,14 +28,14 @@
     "cia": "Azul",
     "data": "2026-12-18",
     "de": "BSB",
-    "duracao": "1 h 45 min",
-    "fonte": "",
-    "link": "",
+    "duracao": "",
+    "fonte": "kiwi",
+    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HwJ_vb85dSPz-j1U0gpoeFbcTnxsJCqzk7elyfzwEMXPqumvWW-JBTY-xwnjUdzpwhBKJdDlajbsoTB5F-zfn7RX-_UyGuHbLnnXDQ120O55VlmlNK6mEBn971raR0cAClZ1SdJjOH8kqjvrda5qBbcOEiNYs061aQhkdXxmfNUrVBXUvjmhTvN5O96oJ2I9GWkiIhAGmn14jxNcLAU6bZQX4hbdBEKCgHgtNUxF63L3MitrlFTtld5OUmifZ27LzU2U7VkYDAXHye-UX_sqwCeJk4DWLqmVBBaXIqKYUg-oPNYrSQUObnoHDiSVrXMjvrf3FfyHkhEJlFisCm3R60nuJpGBw4rlqGONgyu16EOIKIO8O_PVznqH0grHCx39cRpma9KjswDqxAgsJNGo5xHoYvIHKfpHXoRpvTzPSXOJLNbZAE-k7wZ9ZxfnF3xiMuCrgODrIFq1dSwpLDy2_K1wLMubtzgDYAvL-2uKJhpser6y-w4T_FhUjKFBeWXwIgJVSrTZZCSbN62bmy44f5Ws4hH__ystpYz-6lpJdpvNBI9VsIRCqHI4xCFb5WWk0s_VRwZ92jDunv5jQr8GxhfX08vBqkHcH9qJdlEUcclj0OQILOIQpCiT0wjQQyw0EuWY48MidlThGNZoUy3uj0FxC0jv5x7SRRKEiLn89bmNxDNfRiNmLfViGH_EDoZ8oFy_-EDX89AL92y_2DDj1413LnnZ1ckms-wMPsPO7WdEmpzeFUBn7o0ZUDyayEftfi2m2LjRQcWjuiqlKSCd2-hThpw6tOTRbYtax8z6aQP-1nnmU6zDRd_rOF42qpasV6t32dN-K9AeUlMqzD6NFl1TFDNz7pglRXo41bgHek8LXciIJv-ou9WyLd9tnvmTG30F_JlOqkgs7RIHXQnlG9HGzgc-jdZcMUOXuyf7J7f_MLGB4AEJ5XEZ-SoYtyA71sGii5Rod4A2Ns_pPbHRcTDr1JV9OyRVF6VhPsdfRMJgG1DSrlaHZAaSjSaNSd1-mevL1l8Ujkgk676QnhpUcgBNdGXzxssuko0uM5FediC6rl3hiLCpn8Zb1sq7oaR_4pp6J6Ak9lWDIE1kAMN1OPBiC1Zh2DD-7egPXCQrARndLQaie1mFSbAoXPuNfN7V0amhFzdZf9ceVor68H0MXew%3D%3D&searchType=oneWay&searchBags=0.0",
     "numero": "AD 6037",
     "para": "CGH",
     "paradas": 0,
-    "preco": 642,
-    "preco_direto": null,
+    "preco": 738,
+    "preco_direto": 1381,
     "preco_usd": null,
     "saida": "09:10",
     "trechos": []
@@ -290,42 +290,6 @@
     "trechos": []
    },
    {
-    "bilhete_ate": "RAO",
-    "bilhete_nome": "",
-    "chegada": "06:50",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "numero": "LA 4527",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 1165,
-    "preco_direto": 1390,
-    "preco_usd": null,
-    "saida": "05:10",
-    "trechos": [
-     {
-      "chegada": "06:50",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "LA 4527",
-      "para": "CGH",
-      "saida": "05:10"
-     },
-     {
-      "chegada": "09:10",
-      "data": "2026-12-18",
-      "de": "CGH",
-      "numero": "LA 3700",
-      "para": "RAO",
-      "saida": "08:10"
-     }
-    ]
-   },
-   {
     "bilhete_ate": "CWB",
     "bilhete_nome": "",
     "chegada": "13:25",
@@ -472,6 +436,42 @@
     "preco_usd": null,
     "saida": "12:30",
     "trechos": []
+   },
+   {
+    "bilhete_ate": "LDB",
+    "bilhete_nome": "",
+    "chegada": "06:50",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "numero": "LA 4527",
+    "para": "CGH",
+    "paradas": 0,
+    "preco": 1254,
+    "preco_direto": 1390,
+    "preco_usd": null,
+    "saida": "05:10",
+    "trechos": [
+     {
+      "chegada": "06:50",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "LA 4527",
+      "para": "CGH",
+      "saida": "05:10"
+     },
+     {
+      "chegada": "12:40",
+      "data": "2026-12-18",
+      "de": "CGH",
+      "numero": "LA 3120",
+      "para": "LDB",
+      "saida": "11:25"
+     }
+    ]
    },
    {
     "bilhete_ate": "",
@@ -1072,7 +1072,7 @@
    }
   ],
   "precos": {
-   "ida|Azul|09:10|BSB|CGH": 642,
+   "ida|Azul|09:10|BSB|CGH": 738,
    "ida|Azul|19:20|BSB|VCP": 1630,
    "ida|GOL|19:25|BSB|CGH": 1381,
    "ida|GOL|20:35|BSB|CGH": 1598,
@@ -1091,7 +1091,7 @@
    "volta|LATAM|21:00|GRU|BSB": 1247,
    "volta|LATAM|23:40|GRU|BSB": 1247
   },
-  "quando": "2026-12-04T12:29:49-03:00",
+  "quando": "2026-12-04T12:44:07-03:00",
   "volta": [
    {
     "bilhete_ate": "GYN",
@@ -1107,7 +1107,7 @@
     "para": "BSB",
     "paradas": 0,
     "preco": 866,
-    "preco_direto": 1047,
+    "preco_direto": 1043,
     "preco_usd": 15300,
     "saida": "06:00",
     "trechos": [
