@@ -2,7 +2,7 @@
  "enviado": {
   "cmp": {
    "ida|Azul|13:15|BSB|VCP": "US15700",
-   "ida|Azul|19:20|BSB|VCP": 1630,
+   "ida|Azul|19:20|BSB|VCP": "US23900",
    "ida|GOL|19:25|BSB|CGH": 1381,
    "ida|GOL|20:35|BSB|CGH": "US24900",
    "ida|GOL|21:35|BSB|GRU": "US35000",
@@ -183,20 +183,20 @@
       "saida": "06:50"
      },
      {
-      "chegada": "15:40",
+      "chegada": "12:15",
       "data": "2026-12-18",
       "de": "CGH",
-      "numero": "G3 1448",
+      "numero": "G3 1446",
       "para": "GIG",
-      "saida": "14:35"
+      "saida": "11:10"
      },
      {
-      "chegada": "18:30",
+      "chegada": "14:25",
       "data": "2026-12-18",
       "de": "GIG",
-      "numero": "G3 2026",
+      "numero": "G3 2074",
       "para": "CNF",
-      "saida": "17:20"
+      "saida": "13:15"
      }
     ]
    },
@@ -660,6 +660,42 @@
     ]
    },
    {
+    "bilhete_ate": "UDI",
+    "bilhete_nome": "Uberlândia",
+    "chegada": "21:00",
+    "cia": "Azul",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "numero": "AD 4525",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1352,
+    "preco_direto": 1822,
+    "preco_usd": 23900,
+    "saida": "19:20",
+    "trechos": [
+     {
+      "chegada": "21:00",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "AD 4525",
+      "para": "VCP",
+      "saida": "19:20"
+     },
+     {
+      "chegada": "15:15",
+      "data": "2026-12-19",
+      "de": "VCP",
+      "numero": "AD 2228",
+      "para": "UDI",
+      "saida": "13:45"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "",
     "bilhete_nome": "",
     "chegada": "18:55",
@@ -893,12 +929,12 @@
       "saida": "13:25"
      },
      {
-      "chegada": "19:40",
+      "chegada": "20:50",
       "data": "2026-12-18",
       "de": "CGH",
-      "numero": "G3 1316",
+      "numero": "G3 1318",
       "para": "CNF",
-      "saida": "18:20"
+      "saida": "19:30"
      }
     ]
    },
@@ -929,12 +965,12 @@
       "saida": "19:30"
      },
      {
-      "chegada": "23:40",
+      "chegada": "18:50",
       "data": "2026-12-19",
       "de": "GRU",
-      "numero": "LA 3618",
+      "numero": "LA 3210",
       "para": "UDI",
-      "saida": "22:20"
+      "saida": "17:30"
      }
     ]
    },
@@ -971,42 +1007,6 @@
       "numero": "G3 1360",
       "para": "UDI",
       "saida": "10:30"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "POA",
-    "bilhete_nome": "",
-    "chegada": "21:00",
-    "cia": "Azul",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "numero": "AD 4525",
-    "para": "VCP",
-    "paradas": 0,
-    "preco": 1630,
-    "preco_direto": 1822,
-    "preco_usd": null,
-    "saida": "19:20",
-    "trechos": [
-     {
-      "chegada": "21:00",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "AD 4525",
-      "para": "VCP",
-      "saida": "19:20"
-     },
-     {
-      "chegada": "00:15",
-      "data": "2026-12-18",
-      "de": "VCP",
-      "numero": "AD 2680",
-      "para": "POA",
-      "saida": "22:35"
      }
     ]
    },
@@ -1172,27 +1172,19 @@
       "saida": "19:00"
      },
      {
-      "chegada": "01:15",
+      "chegada": "00:25",
       "data": "2026-12-18",
       "de": "GRU",
-      "numero": "G3 1560",
-      "para": "REC",
-      "saida": "22:05"
-     },
-     {
-      "chegada": "08:30",
-      "data": "2026-12-19",
-      "de": "REC",
-      "numero": "G3 1925",
+      "numero": "G3 1696",
       "para": "SSA",
-      "saida": "07:10"
+      "saida": "22:05"
      }
     ]
    }
   ],
   "precos": {
    "ida|Azul|13:15|BSB|VCP": 888,
-   "ida|Azul|19:20|BSB|VCP": 1630,
+   "ida|Azul|19:20|BSB|VCP": 1352,
    "ida|GOL|19:25|BSB|CGH": 1381,
    "ida|GOL|20:35|BSB|CGH": 1409,
    "ida|GOL|21:35|BSB|GRU": 1980,
@@ -1210,7 +1202,7 @@
    "volta|LATAM|21:00|GRU|BSB": 1247,
    "volta|LATAM|23:40|GRU|BSB": 1247
   },
-  "quando": "2026-12-04T13:49:08-03:00",
+  "quando": "2026-12-04T14:14:16-03:00",
   "volta": [
    {
     "bilhete_ate": "GYN",
