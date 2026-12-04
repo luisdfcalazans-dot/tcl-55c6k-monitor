@@ -133,7 +133,7 @@ def test_desca_na_escala_le_o_bilhete_e_fica_com_o_1o_trecho():
     volta = p.desca_na_escala(p.extrair_itinerarios(VOLTA_PMW), volta=True)
     assert [(v.cia, v.saida, v.de, v.para, v.bilhete_ate, v.preco) for v in volta] == \
         [("LATAM", "23:40", "GRU", "BSB", "PMW", 931)]
-    assert p.extrair_itinerarios("<html>sem dados</html>") == []
+    assert p.extrair_itinerarios("<html>sem dados</html>") is None          # sem o bloco: falha, não "nenhum voo"
 
 
 def test_juntar_fica_com_o_jeito_mais_barato_de_comprar_cada_voo():
@@ -174,6 +174,7 @@ def test_rodizio_das_cidades(tmp_path, monkeypatch):
     monkeypatch.setattr(p, "ESCALA_VOLTA", ["PMW", "GYN"])
     monkeypatch.setattr(p, "ESCALA_POR_RODADA", 2)
     monkeypatch.setattr(p, "SKIPLAGGED", False)
+    monkeypatch.setattr(p, "KIWI", False)
     lidas, falhar = [], set()
 
     def falsa(chave):
@@ -197,6 +198,11 @@ def test_rodizio_das_cidades(tmp_path, monkeypatch):
     tmp["escala"]["ida|CWB"]["t"] -= 4 * 3600               # dado velho (mais de 3 h) sai da lista
     ida, volta = p.atualizar_escalas(tmp)
     assert ida == [] and [v.preco for v in volta] == [931]
+    # teto de tempo: sem tempo, nenhuma busca nova (o que está no cache continua valendo)
+    lidas.clear()
+    del tmp["escala"]["volta|GYN"]
+    ida, volta = p.atualizar_escalas(tmp, orcamento_s=-1)
+    assert lidas == [] and [v.preco for v in volta] == [931]
 
 
 # ---------- Skiplagged (03/12/2026) ----------
@@ -241,6 +247,7 @@ class _Resp:
 
 
 def test_skiplagged_acha_bilhete_converte_e_junta(monkeypatch):
+    monkeypatch.setattr(p, "MIN_PARES_TAXA", 2)
     urls = []
     monkeypatch.setattr(p.requests, "get", lambda url, **kw: urls.append(url) or _Resp(SK))
     sk = p.buscar_escala("sk|ida|CGH")
@@ -249,6 +256,9 @@ def test_skiplagged_acha_bilhete_converte_e_junta(monkeypatch):
     assert [(v.cia, v.saida, v.de, v.para, v.bilhete_ate, v.bilhete_nome, v.preco_usd) for v in escondidos] ==         [("GOL", "20:35", "BSB", "CGH", "SDU", "Rio de Janeiro", 25000)]       # o que pousa 1º em Manaus fica de fora
     taxa = p.taxa_dolar(GOOGLE_IDA, sk)
     assert taxa == 5.645                                                  # mediana de 1579/280 e 1130/200
+    monkeypatch.setattr(p, "MIN_PARES_TAXA", 3)
+    assert p.taxa_dolar(GOOGLE_IDA, sk) is None                           # poucos voos em comum: não confia
+    monkeypatch.setattr(p, "MIN_PARES_TAXA", 2)
     reais = p.em_reais(sk, taxa)
     assert [(v.preco, v.bilhete_ate) for v in reais] == [(1411, "SDU")]   # os diretos só servem para a taxa
     assert p.em_reais(sk, None) == []                                     # sem taxa, nada do Skiplagged entra
@@ -275,11 +285,179 @@ def test_taxa_nao_oscila_a_toa(tmp_path, monkeypatch):
     monkeypatch.setattr(p.time, "sleep", lambda s: None)
     monkeypatch.setattr(p.notificar, "enviar", lambda t, silencioso=False: True)
     monkeypatch.setattr(p, "buscar", lambda o, d, data: list(GOOGLE_IDA))
-    taxas = iter([5.645, 5.66, 5.80])
+    taxas = iter([5.645, 5.66, 5.80, 5.81])
     monkeypatch.setattr(p, "atualizar_escalas", lambda tmp: ([], []))
     monkeypatch.setattr(p, "taxa_dolar", lambda g, s: next(taxas))
     vistas = []
-    for _ in range(3):
+    for _ in range(4):
         p.rodar()
-        vistas.append(p._ler(p.ARQ_TEMP)["taxa"])
-    assert vistas == [5.645, 5.645, 5.80]          # 5,66 é menos de 1% de diferença: fica a anterior
+        vistas.append(p._ler(p.ARQ_ESTADO)["taxa_dolar"]["valor"])
+    # 5,66 é menos de 1% de diferença: fica a anterior; 5,80 só vale quando se repete (5,81) na leitura seguinte
+    assert vistas == [5.645, 5.645, 5.645, 5.81]
+
+
+# ---------- Kiwi.com (03/12/2026) ----------
+
+def _kw(preco, cia, num, de, saida, para, chegada, oculto=None, url="/br/booking/?token=abc", mais=()):
+    segs = [{"segment": {"source": {"localTime": saida + ":00", "station": {"code": de}},
+                         "destination": {"localTime": chegada + ":00", "station": {"code": para}},
+                         "code": num, "carrier": {"code": cia, "name": cia}, "hiddenDestination": oculto}}]
+    segs += [{"segment": s} for s in mais]
+    return {"__typename": "ItineraryOneWay", "price": {"amount": str(preco)},
+            "travelHack": {"isTrueHiddenCity": bool(oculto), "isThrowawayTicket": False},
+            "bookingOptions": {"edges": [{"node": {"bookingUrl": url, "price": {"amount": str(preco)}}}]},
+            "sector": {"sectorSegments": segs}}
+
+
+KW = {"data": {"onewayItineraries": {"__typename": "Itineraries", "itineraries": [
+    _kw("799.6", "LA", "3384", "BSB", "2026-12-18T20:45", "VCP", "2026-12-18T22:25"),
+    _kw(1500, "G3", "1459", "BSB", "2026-12-18T21:35", "GRU", "2026-12-18T23:10",
+        oculto={"code": "AJU", "city": {"name": "Aracaju"}}, url=""),
+    _kw(900, "G3", "1902", "BSB", "2026-12-18T23:10", "SSA", "2026-12-19T01:10",            # escala no meio:
+        mais=[{"source": {"localTime": "2026-12-19T02:00:00", "station": {"code": "SSA"}},   # não serve
+               "destination": {"localTime": "2026-12-19T04:30:00", "station": {"code": "GRU"}},
+               "code": "1903", "carrier": {"code": "G3", "name": "G3"}, "hiddenDestination": None}]),
+]}}}
+
+
+def test_kiwi_le_compara_com_o_google_e_mostra(monkeypatch):
+    enviados = []
+    monkeypatch.setattr(p.requests, "post", lambda url, **kw: enviados.append(kw["json"]["variables"]) or _Resp(KW))
+    kiwi = p.buscar_escala("kw|ida|VCP")
+    it = enviados[0]["search"]["itinerary"]
+    assert it["source"]["ids"] == ["Station:airport:BSB"] and it["destination"]["ids"] == ["Station:airport:VCP"]
+    assert enviados[0]["options"]["currency"] == "brl"
+    assert [(v.cia, v.saida, v.de, v.para, v.preco, v.numero, v.bilhete_ate, v.fonte) for v in kiwi] == [
+        ("LATAM", "20:45", "BSB", "VCP", 800, "LA 3384", "", "kiwi"),
+        ("GOL", "21:35", "BSB", "GRU", 1500, "G3 1459", "AJU", "kiwi")]
+    assert kiwi[0].link == "https://www.kiwi.com/br/booking/?token=abc"
+    assert kiwi[1].link == ("https://www.kiwi.com/br/search/results/brasilia-distrito-federal-brasil/"
+                           "sao-paulo-sao-paulo-brasil/2026-12-18/no-return")   # sem link de compra
+    google = [p.Voo(preco=851, cia="LATAM", saida="20:45", chegada="22:25", de="BSB", para="VCP", paradas=0,
+                    duracao="", data="2026-12-18", numero="LA 3384"),
+              p.Voo(preco=2301, cia="GOL", saida="21:35", chegada="23:10", de="BSB", para="GRU", paradas=0,
+                    duracao="", data="2026-12-18", numero="G3 1459")]
+    lista = p.juntar(google, p.em_reais(kiwi, None))       # o Kiwi não depende da taxa do dólar
+    a, b = lista
+    assert (a.preco, a.fonte, a.preco_direto) == (800, "kiwi", 851)
+    assert "🥝 Kiwi.com (Google R$ 851)" in p._linha_voo(1, a, {}) and "kiwi.com/br/booking" in p._linha_voo(1, a, {})
+    assert "🔀 bilhete até Aracaju, desça em GRU (direto R$ 2.301) · 🥝 Kiwi.com" in p._linha_voo(2, b, {})
+    msgs = p.montar_mensagens(lista, lista, {})
+    assert "🥝 = mais barato na Kiwi.com" in msgs[1] and "(VCP*)🥝" in msgs[0]
+    # mais caro que o Google: fica o do Google
+    caro = p.juntar([p.replace(google[0], preco=700)], p.em_reais(kiwi[:1], None))
+    assert [(v.preco, v.fonte) for v in caro] == [(700, "")]
+    # erro do site vira RuntimeError (o rodízio guarda o dado anterior)
+    monkeypatch.setattr(p.requests, "post", lambda url, **kw: _Resp(
+        {"data": {"onewayItineraries": {"__typename": "AppError", "error": "bad input"}}}))
+    try:
+        p.buscar_escala("kw|volta|GRU")
+        raise AssertionError("devia falhar")
+    except RuntimeError as e:
+        assert "kw|volta|GRU" in str(e) and "bad input" in str(e)
+
+
+# ---------- revisão wf_69c36c09-89e (03/12/2026) ----------
+
+def _voo(preco, cia="LATAM", saida="20:45", de="BSB", para="VCP", **kw):
+    return p.Voo(preco=preco, cia=cia, saida=saida, chegada="22:25", de=de, para=para, paradas=0, duracao="",
+                 data="2026-12-18", **kw)
+
+
+def test_kiwi_com_link_longo_nao_estoura_a_mensagem():
+    longo = "https://www.kiwi.com/br/booking/?token=" + "x" * 1300
+    ida = [_voo(700 + i, saida=f"{18 + i // 2}:{(i % 2) * 30:02d}", numero=f"LA {3000 + i}", fonte="kiwi", link=longo)
+           for i in range(8)] + [_voo(600, saida="09:00", fonte="kiwi", link=longo)]
+    ida.sort(key=lambda v: (v.preco, v.saida))             # como sai de juntar()
+    msgs = p.montar_mensagens(ida, ida, {})
+    assert all(len(m) <= 4000 for m in msgs)
+    assert "1. <b>R$ 1.400</b>" in msgs[0] and "token=" not in msgs[0]     # combinações com o link curto
+    for m in msgs[1:]:
+        assert m.count("<a ") == m.count("</a>")                            # nenhum link cortado no meio
+        mostrados = m.count("token=")
+        assert 1 <= mostrados < 8 and f"… e mais {8 - mostrados} voos mais caros" in m
+        assert "🥝 = mais barato na Kiwi.com" in m and "Mais barata do dia" in m
+
+
+def test_kiwi_item_malformado_e_pulado():
+    ruim = {"__typename": "ItineraryOneWay", "price": {"amount": "x"}, "sector": None}
+    sem_hora = _kw(500, "LA", "1", "BSB", "2026-12-18T20:00", "GRU", "2026-12-18T21:40")
+    sem_hora["sector"]["sectorSegments"][0]["segment"]["source"]["localTime"] = None
+    sem_node = _kw(800, "AD", "2", "BSB", "2026-12-18T19:00", "VCP", "2026-12-18T20:40")
+    sem_node["bookingOptions"]["edges"] = [None]
+    d = {"data": {"onewayItineraries": {"__typename": "Itineraries", "itineraries": [ruim, sem_hora, sem_node, None]}}}
+    vs = p.extrair_kiwi(d)
+    assert [(v.preco, v.cia) for v in vs] == [(800, "Azul")] and "kiwi.com/br/search/results" in vs[0].link
+
+
+def test_pagina_sem_dados_nao_apaga_o_cache(monkeypatch):
+    class R:
+        status_code, url, content = 200, "https://www.google.com/travel/flights", b"<html>consentimento</html>"
+    monkeypatch.setattr(p.requests, "get", lambda *a, **kw: R())
+    try:
+        p.buscar_escala("ida|CWB")
+        raise AssertionError("devia falhar")
+    except RuntimeError as e:
+        assert "sem os dados" in str(e)
+
+
+def test_busca_que_sempre_falha_nao_trava_o_rodizio(monkeypatch):
+    monkeypatch.setattr(p.time, "sleep", lambda s: None)
+    monkeypatch.setattr(p, "ESCALA_IDA", ["CWB", "POA", "FLN", "UDI"])
+    monkeypatch.setattr(p, "ESCALA_VOLTA", [])
+    monkeypatch.setattr(p, "SKIPLAGGED", False)
+    monkeypatch.setattr(p, "KIWI", False)
+    monkeypatch.setattr(p, "ESCALA_POR_RODADA", 2)
+    lidas = []
+    relogio = iter(range(1000, 2000))
+    monkeypatch.setattr(p.time, "time", lambda: next(relogio))
+
+    def falsa(chave):
+        lidas.append(chave)
+        if chave == "ida|CWB":
+            raise ValueError("resposta estranha")        # qualquer exceção, não só RuntimeError
+        return []
+    monkeypatch.setattr(p, "buscar_escala", falsa)
+    tmp = {}
+    p.atualizar_escalas(tmp)                                # 1ª: todas
+    for _ in range(3):
+        p.atualizar_escalas(tmp)
+    # depois da 1ª, cada leitura relê as 2 de tentativa mais antiga: todas as cidades continuam sendo relidas
+    assert {k for k in lidas[4:]} == {"ida|CWB", "ida|POA", "ida|FLN", "ida|UDI"}
+    assert tmp["escala"]["ida|CWB"]["t"] == 0               # sem dado: vencido, não entra na lista
+
+
+def test_confirmacao_por_voo_e_taxa_nao_gera_aviso(tmp_path, monkeypatch):
+    monkeypatch.setattr(p, "ARQ_ESTADO", tmp_path / "passagens.json")
+    monkeypatch.setattr(p, "ARQ_TEMP", tmp_path / "tmp.json")
+    monkeypatch.setattr(p.time, "sleep", lambda s: None)
+    enviados = []
+    monkeypatch.setattr(p.notificar, "enviar", lambda t, silencioso=False: enviados.append(t) or True)
+    precos = {"gol": 1139, "oscila": 1500}
+    leitura = {"n": 0}
+
+    def google(o, d, data):
+        vs = [_voo(precos["gol"], cia="GOL", saida="19:25", para="CGH", numero="G3 1417"),
+              _voo(1700, cia="Azul", saida="19:20", numero="AD 4525")]
+        if o == p.ORIGEM and leitura["n"] % 2:              # um voo que entra e sai da busca a cada leitura
+            vs.append(_voo(precos["oscila"], cia="LATAM", saida="22:00", para="GRU"))
+        return vs
+    monkeypatch.setattr(p, "buscar", google)
+    sk = _voo(0, cia="Azul", saida="19:20", bilhete_ate="CWB", preco_usd=25000)
+    monkeypatch.setattr(p, "atualizar_escalas", lambda tmp: ([sk], []))
+    taxas = iter([5.6, 5.6] + [6.2] * 20)                  # a taxa estimada muda (e se confirma) sozinha
+    monkeypatch.setattr(p, "taxa_dolar", lambda g, s: next(taxas))
+
+    def ler():
+        p.rodar()
+        leitura["n"] += 1
+    ler()
+    assert len(enviados) == 3                               # 1ª leitura: lista
+    ler(); ler(); ler()
+    assert len(enviados) == 3                               # taxa mudou (US$ 250 fixo) e voo oscilando: sem aviso
+    precos["gol"] = 1053                                    # queda real, enquanto o outro voo continua oscilando
+    ler()
+    assert len(enviados) == 3                               # espera confirmar
+    ler()
+    assert len(enviados) == 6 and "🔻era R$ 1.139" in enviados[4]
+    assert p._ler(p.ARQ_ESTADO)["minimo"]["ida"]["preco"] == 1053   # o ≈ do Skiplagged não vira recorde

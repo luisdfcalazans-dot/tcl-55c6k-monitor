@@ -8,7 +8,8 @@ O estado (o que já foi enviado e o menor preço já visto) fica em docs/data/pa
 
 "Desça na escala" (pedido de 03/12/2026): também lista bilhetes para outras cidades cujo 1º pouso é em SP (na volta,
 em Brasília), quando saem mais baratos que o mesmo voo comprado direto. Fontes: Google Flights (buscas para as cidades
-de ESCALA_IDA/_VOLTA) e Skiplagged (API pública do site, em dólar), em rodízio.
+de ESCALA_IDA/_VOLTA) e Skiplagged (API pública do site, em dólar), em rodízio. A Kiwi.com (agência, em reais) entra
+no mesmo rodízio e só aparece quando vende o voo mais barato que o Google (ou tem um voo que o Google não mostrou).
 
 Uso: python -m monitor.passagens [--forcar]   (sai com código 3 quando o período acabou)
 """
@@ -82,6 +83,8 @@ class Voo:
     preco_direto: int | None = None   # preço do mesmo voo comprado direto, quando o bilhete com escala sai mais barato
     bilhete_nome: str = ""            # nome da cidade final do bilhete, quando a fonte informa
     preco_usd: int | None = None      # Skiplagged: preço em centavos de dólar (vira real pela taxa dos voos diretos)
+    fonte: str = ""                   # "" = Google Flights; "kiwi" = Kiwi.com (preço e link de compra de lá)
+    link: str = ""                    # link de compra próprio da fonte (Kiwi); vazio = página de reserva do Google
 
     @property
     def chave(self) -> str:
@@ -172,7 +175,39 @@ ESCALA_POR_RODADA = int(_env("PASSAGENS_ESCALA_POR_RODADA", "8"))   # buscas rel
 # nos dois sites (em 03/12 deu 5,655, igual ao câmbio do dia). PASSAGENS_SKIPLAGGED=0 desliga.
 SKIPLAGGED = _env("PASSAGENS_SKIPLAGGED", "1") != "0"
 URL_SK = "https://skiplagged.com/api/search.php"
+MIN_PARES_TAXA = 5     # voos diretos em comum (Google x Skiplagged) para confiar na taxa do dólar
+# Kiwi.com (pedido de 03/12/2026): agência que vende em reais e tem bilhete "desça na escala" próprio (hidden city).
+# API GraphQL do site, sem login e sem token (conferido em 03/12): no máximo 25 voos por busca, então uma busca por
+# aeroporto de SP em cada sentido. Em 03/12 os voos da noite saíam R$ 10 a R$ 170 mais caros que no Google e não havia
+# "desça na escala" nessa rota: o Kiwi só aparece na lista quando ganha do Google (ou tem um voo que o Google não
+# mostrou). PASSAGENS_KIWI=0 desliga.
+KIWI = _env("PASSAGENS_KIWI", "1") != "0"
+URL_KW = "https://api.skypicker.com/umbrella/v2/graphql?featureName=SearchOneWayItinerariesQuery"
+_Q_KW = """query SearchOneWayItinerariesQuery($search: SearchOnewayInput $filter: ItinerariesFilterInput
+  $options: ItinerariesOptionsInput) {
+  onewayItineraries(search: $search, filter: $filter, options: $options) {
+    __typename
+    ... on AppError { error: message }
+    ... on Itineraries {
+      itineraries {
+        __typename
+        ... on ItineraryOneWay {
+          price { amount }
+          travelHack { isTrueHiddenCity isThrowawayTicket }
+          bookingOptions { edges { node { bookingUrl price { amount } } } }
+          sector { sectorSegments { segment {
+            source { localTime station { code } }
+            destination { localTime station { code } }
+            code carrier { code name }
+            hiddenDestination { code city { name } }
+          } } }
+        }
+      }
+    }
+  }
+}"""
 ESCALA_VALIDADE_H = 3          # resultado de escala mais velho que isso não entra na lista
+ESCALA_ORCAMENTO_S = int(_env("PASSAGENS_ESCALA_ORCAMENTO_S", "200"))   # tempo máximo das buscas extras por leitura
 
 
 def _hm(x) -> str:
@@ -187,17 +222,20 @@ def _data(x) -> str:
     return f"{x[0]:04d}-{x[1]:02d}-{x[2]:02d}" if x and len(x) >= 3 else ""
 
 
-def extrair_itinerarios(pagina: str) -> list[Voo]:
+def extrair_itinerarios(pagina: str) -> list[Voo] | None:
     """Todos os itinerários (diretos e com escala) dos dados estruturados da página (bloco ds:1): companhia, trechos
-    com aeroportos, horários e número do voo, e o preço. Lista vazia se o bloco não vier."""
+    com aeroportos, horários e número do voo, e o preço. None se o bloco não vier (página de consentimento, layout
+    novo): é falha, não "nenhum voo" (senão o cache apagaria o dado bom e geraria alerta falso)."""
     m = re.search(r"AF_initDataCallback\(\{key: 'ds:1', hash: '\d+', data:(.*?), sideChannel: \{\}\}\);</script>",
                   pagina, re.S)
     if not m:
-        return []
+        return None
     try:
         dados = json.loads(m.group(1))
     except ValueError:
-        return []
+        return None
+    if not isinstance(dados, list):
+        return None
     out: list[Voo] = []
     for idx in (2, 3):     # 2 = "principais voos", 3 = demais
         try:
@@ -257,7 +295,7 @@ def taxa_dolar(google: list[Voo], skiplagged: list[Voo]) -> float | None:
     reais = {(v.numero, v.saida): v.preco for v in google if v.numero and not v.bilhete_ate and v.preco_usd is None}
     r = sorted(reais[(v.numero, v.saida)] / (v.preco_usd / 100) for v in skiplagged
                if v.preco_usd and v.paradas == 0 and not v.bilhete_ate and (v.numero, v.saida) in reais)
-    if not r:
+    if len(r) < MIN_PARES_TAXA:
         return None
     meio = len(r) // 2
     return round(r[meio] if len(r) % 2 else (r[meio - 1] + r[meio]) / 2, 3)
@@ -272,6 +310,81 @@ def em_reais(voos: list[Voo], taxa: float | None) -> list[Voo]:
         elif v.bilhete_ate and taxa:
             out.append(replace(v, preco=round(v.preco_usd / 100 * taxa)))
     return out
+
+
+# o site da Kiwi só abre a busca pelo nome da cidade (com sigla de aeroporto a página vem vazia; conferido em 03/12)
+SLUG_KW = {"BSB": "brasilia-distrito-federal-brasil", **{a: "sao-paulo-sao-paulo-brasil" for a in AEROPORTOS_SP}}
+
+
+def url_kiwi(de: str, para: str, data: str) -> str:
+    """Busca do dia no site da Kiwi (link reserva, quando o da compra não vier)."""
+    return (f"https://www.kiwi.com/br/search/results/{SLUG_KW.get(de, de.lower())}/{SLUG_KW.get(para, para.lower())}/"
+            f"{data}/no-return")
+
+
+def extrair_kiwi(d: dict) -> list[Voo]:
+    """Voos sem escala da resposta da Kiwi (preço em reais). Bilhete "desça na escala" da Kiwi vem como um trecho só
+    até SP com hiddenDestination = destino final do bilhete. Com escala no meio não serve (o 1º pouso não é o destino)."""
+    o = ((d or {}).get("data") or {}).get("onewayItineraries") or {}
+    if o.get("__typename") != "Itineraries":
+        raise ValueError(str(o.get("error") or o.get("__typename") or (d or {}).get("errors") or "sem dados")[:80])
+    out: list[Voo] = []
+    for it in o.get("itineraries") or []:
+        try:     # um item malformado é pulado; nunca derruba a leitura
+            segs = [s["segment"] for s in it["sector"]["sectorSegments"]]
+            if len(segs) != 1:
+                continue
+            s = segs[0]
+            de, para = str(s["source"]["station"]["code"]), str(s["destination"]["station"]["code"])
+            saida, chegada = str(s["source"]["localTime"]), str(s["destination"]["localTime"])
+            if not re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d", saida) or not re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d", chegada):
+                continue
+            preco = round(float(it["price"]["amount"]))
+            numero = f'{s["carrier"]["code"]} {s["code"]}'
+            cia = NOME_CIA.get(s["carrier"]["code"], s["carrier"].get("name") or s["carrier"]["code"])
+            oculto = s.get("hiddenDestination") or {}
+            edges = (it.get("bookingOptions") or {}).get("edges") or []
+            node = ((edges[0] or {}).get("node") or {}) if edges else {}
+            url = str(node.get("bookingUrl") or "")
+            if url.startswith("/"):
+                url = "https://www.kiwi.com" + url
+            if not url.startswith("https://"):
+                url = url_kiwi(de, para, saida[:10])
+            out.append(Voo(preco=preco, cia=str(cia), saida=saida[11:16], chegada=chegada[11:16], de=de, para=para,
+                           paradas=0, duracao="", data=saida[:10], numero=numero,
+                           bilhete_ate=str(oculto.get("code") or ""),
+                           bilhete_nome=str((oculto.get("city") or {}).get("name") or ""), fonte="kiwi", link=url))
+        except (KeyError, TypeError, ValueError, IndexError, AttributeError):
+            continue
+    return out
+
+
+def buscar_kiwi(chave: str) -> list[Voo]:
+    """ "kw|ida|GRU" = Kiwi Brasília -> Guarulhos; "kw|volta|CGH" = Kiwi Congonhas -> Brasília."""
+    _, modo, aero = chave.split("|")
+    de, para, data = (ORIGEM, aero, DATA_IDA) if modo == "ida" else (aero, ORIGEM, DATA_VOLTA)
+    v = {"search": {"itinerary": {"source": {"ids": [f"Station:airport:{de}"]},
+                                  "destination": {"ids": [f"Station:airport:{para}"]},
+                                  "outboundDepartureDate": {"start": f"{data}T00:00:00", "end": f"{data}T23:59:59"}},
+                    "passengers": {"adults": 1, "children": 0, "infants": 0, "adultsHoldBags": [0],
+                                   "adultsHandBags": [0], "childrenHoldBags": [], "childrenHandBags": []},
+                    "cabinClass": {"cabinClass": "ECONOMY", "applyMixedClasses": False}},
+         "filter": {"allowChangeInboundDestination": True, "allowChangeInboundSource": True,
+                    "allowDifferentStationConnection": True, "enableSelfTransfer": True,
+                    "enableThrowAwayTicketing": True, "enableTrueHiddenCity": True, "transportTypes": ["FLIGHT"],
+                    "contentProviders": ["KIWI", "FRESH"], "flightsApiLimit": 25, "limit": 25},
+         "options": {"sortBy": "PRICE", "contentProviders": ["KIWI", "FRESH"], "currency": "brl", "apiUrl": None,
+                     "locale": "br", "market": "br", "partner": "skypicker", "partnerMarket": "br",
+                     "affilID": "skypicker", "storeSearch": False, "serverToken": None, "searchSessionId": None}}
+    try:
+        r = requests.post(URL_KW, json={"query": _Q_KW, "variables": v}, timeout=20,
+                          headers={"User-Agent": HEADERS["User-Agent"], "content-type": "application/json",
+                                   "Origin": "https://www.kiwi.com", "Referer": "https://www.kiwi.com/"})
+        if r.status_code != 200:
+            raise RuntimeError(f"{chave}: HTTP {r.status_code}")
+        return extrair_kiwi(r.json())
+    except (requests.RequestException, ValueError) as e:
+        raise RuntimeError(f"{chave}: {type(e).__name__} {str(e)[:60]}") from None
 
 
 def desca_na_escala(itinerarios: list[Voo], volta: bool) -> list[Voo]:
@@ -330,6 +443,8 @@ def url_compra(v: Voo) -> str:
     "Continuar" leva ao site de quem vende, com o voo já escolhido). É o mesmo parâmetro tfs que o Google gera ao
     clicar no voo (conferido em 02/12/2026). Sem o número do voo (ou com escala), cai na busca do dia."""
     import base64
+    if v.link:
+        return v.link
     if v.trechos and all(t.get("numero") and t.get("data") for t in v.trechos):
         trechos = v.trechos            # bilhete inteiro (com escala: todos os trechos, até o destino final)
     elif v.numero and not v.paradas and v.data:
@@ -374,15 +489,20 @@ def buscar_escala(chave: str) -> list[Voo]:
     a taxa do dólar). Uma tentativa só (o rodízio relê depois); levanta RuntimeError se falhar."""
     if chave.startswith("sk|"):
         return buscar_skiplagged(chave)
+    if chave.startswith("kw|"):
+        return buscar_kiwi(chave)
     modo, cidade = chave.split("|")
     origem, data = (ORIGEM, DATA_IDA) if modo == "ida" else (DESTINO, DATA_VOLTA)
     try:
-        r = requests.get(url_busca(origem, cidade, data), headers=HEADERS, timeout=40)
+        r = requests.get(url_busca(origem, cidade, data), headers=HEADERS, timeout=25)
     except requests.RequestException as e:
         raise RuntimeError(f"{chave}: {type(e).__name__}") from None
     if r.status_code != 200 or "/sorry/" in r.url:
         raise RuntimeError(f"{chave}: HTTP {r.status_code}")
-    return desca_na_escala(extrair_itinerarios(r.content.decode("utf-8", "replace")), volta=(modo == "volta"))
+    its = extrair_itinerarios(r.content.decode("utf-8", "replace"))
+    if its is None:
+        raise RuntimeError(f"{chave}: página sem os dados dos voos")
+    return desca_na_escala(its, volta=(modo == "volta"))
 
 
 def buscar_skiplagged(chave: str) -> list[Voo]:
@@ -391,18 +511,18 @@ def buscar_skiplagged(chave: str) -> list[Voo]:
     q = [("from", de), ("to", para), ("depart", data), ("return", ""), ("fare_class", "economy"), ("format", "v3"),
          ("counts[adults]", "1"), ("counts[children]", "0")]
     try:
-        r = requests.get(URL_SK + "?" + urlencode(q), timeout=40,
+        r = requests.get(URL_SK + "?" + urlencode(q), timeout=20,
                          headers={**HEADERS, "Accept": "application/json", "Referer": "https://skiplagged.com/"})
         d = r.json()
     except (requests.RequestException, ValueError) as e:
         raise RuntimeError(f"{chave}: {type(e).__name__}") from None
-    if r.status_code != 200 or not isinstance(d, dict) or "flights" not in d:
+    if r.status_code != 200 or not isinstance(d, dict) or "flights" not in d or "itineraries" not in d:
         raise RuntimeError(f"{chave}: HTTP {r.status_code} {str(d.get('message', ''))[:60] if isinstance(d, dict) else ''}")
     its = extrair_skiplagged(d)
     return desca_na_escala(its, volta=(modo == "volta")) + [v for v in its if v.paradas == 0]
 
 
-def atualizar_escalas(tmp: dict, pausa: float = 1.5) -> tuple[list[Voo], list[Voo]]:
+def atualizar_escalas(tmp: dict, pausa: float = 1.5, orcamento_s: float | None = None) -> tuple[list[Voo], list[Voo]]:
     """Rodízio das cidades do "desça na escala": na 1ª leitura de cada execução busca todas; depois relê as
     ESCALA_POR_RODADA mais antigas. O resultado fica em logs/passagens_tmp.json (não vai para o git)."""
     cache = tmp.setdefault("escala", {})
@@ -410,15 +530,24 @@ def atualizar_escalas(tmp: dict, pausa: float = 1.5) -> tuple[list[Voo], list[Vo
              [f"volta|{c.strip()}" for c in ESCALA_VOLTA if c.strip()]
     if SKIPLAGGED:
         chaves += [f"sk|{m}|{a}" for m in ("ida", "volta") for a in sorted(AEROPORTOS_SP)]
+    if KIWI:
+        chaves += [f"kw|{m}|{a}" for m in ("ida", "volta") for a in sorted(AEROPORTOS_SP)]
     faltam = [k for k in chaves if k not in cache]
-    fila = faltam or sorted(chaves, key=lambda k: cache[k]["t"])[:ESCALA_POR_RODADA]
-    for k in fila:
+    # ordem pela última TENTATIVA (não pela hora do dado): uma busca que sempre falha não trava o rodízio
+    fila = faltam or sorted(chaves, key=lambda k: cache[k].get("tentado", cache[k]["t"]))[:ESCALA_POR_RODADA]
+    # teto de tempo: com um site lento, o resto da fila fica para a próxima leitura (a lista principal não atrasa)
+    limite_t = time.monotonic() + (ESCALA_ORCAMENTO_S if orcamento_s is None else orcamento_s)
+    for n, k in enumerate(fila):
+        if time.monotonic() > limite_t:
+            print(f"[passagens] escala: tempo esgotado, {len(fila) - n} buscas ficam para a próxima leitura")
+            break
         try:
-            cache[k] = {"t": time.time(), "voos": [asdict(v) for v in buscar_escala(k)]}
-        except RuntimeError as e:
-            # o dado antigo continua (some sozinho depois de ESCALA_VALIDADE_H); cidade sem dado entra no rodízio vazia
-            print(f"[passagens] escala: {e}")
-            cache.setdefault(k, {"t": time.time(), "voos": []})
+            voos = [asdict(v) for v in buscar_escala(k)]
+            cache[k] = {"t": time.time(), "tentado": time.time(), "voos": voos}
+        except Exception as e:     # uma busca extra nunca derruba a leitura
+            # o dado antigo continua (some sozinho depois de ESCALA_VALIDADE_H); sem dado, entra vazio e vencido
+            print(f"[passagens] escala: {e if isinstance(e, RuntimeError) else f'{k}: {type(e).__name__} {e}'}")
+            cache.setdefault(k, {"t": 0, "voos": []})["tentado"] = time.time()
         time.sleep(pausa)
     ida, volta = [], []
     limite = time.time() - ESCALA_VALIDADE_H * 3600
@@ -426,7 +555,7 @@ def atualizar_escalas(tmp: dict, pausa: float = 1.5) -> tuple[list[Voo], list[Vo
         item = cache.get(k)
         if not item or item["t"] < limite:
             continue
-        (ida if k.startswith(("ida|", "sk|ida|")) else volta).extend(Voo(**d) for d in item["voos"])
+        (ida if k.startswith(("ida|", "sk|ida|", "kw|ida|")) else volta).extend(Voo(**d) for d in item["voos"])
     return ida, volta
 
 
@@ -449,6 +578,14 @@ def _link(v: Voo, rotulo: str = "🛒 comprar") -> str:
     return f'<a href="{html.escape(url_compra(v))}">{rotulo}</a>'
 
 
+def _link_curto(v: Voo, rotulo: str) -> str:
+    """Link para as combinações e rodapés: o da Kiwi com token tem ~1.300 caracteres e estouraria o limite de 4.000
+    da mensagem; ali vai a busca do dia na Kiwi (~120). O link com token fica só nas linhas das listas."""
+    if v.fonte == "kiwi":
+        return f'<a href="{html.escape(url_kiwi(v.de, v.para, v.data or DATA_IDA))}">{rotulo}</a>'
+    return _link(v, rotulo)
+
+
 def _linha_voo(i: int, v: Voo, antes: dict[str, int]) -> str:
     parada = "" if v.paradas == 0 else f" · {v.paradas} parada{'s' if v.paradas > 1 else ''}"
     var = ""
@@ -464,16 +601,19 @@ def _linha_voo(i: int, v: Voo, antes: dict[str, int]) -> str:
 def _escala(v: Voo) -> str:
     """ · 🔀 bilhete até Curitiba, desça em VCP (direto R$ 1.822)"""
     if not v.bilhete_ate:
+        if v.fonte == "kiwi":
+            return " · 🥝 Kiwi.com" + (f" (Google {_rs(v.preco_direto)})" if v.preco_direto else "")
         return ""
     direto = f" (direto {_rs(v.preco_direto)})" if v.preco_direto else ""
     cidade = CIDADES.get(v.bilhete_ate) or v.bilhete_nome or v.bilhete_ate
     sk = f" · ≈ Skiplagged US$ {v.preco_usd / 100:.0f}" if v.preco_usd else ""
-    return f" · 🔀 bilhete até {html.escape(cidade)}, desça em {v.para}{direto}{sk}"
+    kw = " · 🥝 Kiwi.com" if v.fonte == "kiwi" else ""
+    return f" · 🔀 bilhete até {html.escape(cidade)}, desça em {v.para}{direto}{sk}{kw}"
 
 
 def _tag(v: Voo) -> str:
     """Marca curta para as combinações: 🔀 quando o trecho é um bilhete que segue para outra cidade."""
-    return "🔀" if v.bilhete_ate else ""
+    return ("🔀" if v.bilhete_ate else "") + ("🥝" if v.fonte == "kiwi" else "")
 
 
 def _combos(ida: list[Voo], volta: list[Voo], so_sp: bool = False) -> list[tuple[int, Voo, Voo]]:
@@ -483,11 +623,17 @@ def _combos(ida: list[Voo], volta: list[Voo], so_sp: bool = False) -> list[tuple
     return sorted(cs, key=lambda c: (c[0], c[1].saida, c[2].saida))
 
 
-def _cabe(linhas: list[str], fixas_no_fim: int = 0, limite: int = 3900) -> str:
-    """O notificar corta em 4000 caracteres (contando o HTML dos links): tira linhas da lista até caber."""
-    while len("\n".join(linhas)) > limite and len(linhas) > fixas_no_fim + 3:
+def _corta(s: str, limite: int = 3900) -> str:
+    """Último recurso: corta numa quebra de linha (nunca no meio de uma tag ou de um link)."""
+    return s if len(s) <= limite else s[:max(s.rfind("\n", 0, limite), 0)]
+
+
+def _cabe(linhas: list[str], fixas_no_fim: int = 0, limite: int = 3900, minimo: int = 3) -> str:
+    """O notificar corta em 4000 caracteres (contando o HTML dos links): tira linhas da lista até caber (ficam as
+    `minimo` primeiras e as `fixas_no_fim` últimas)."""
+    while len("\n".join(linhas)) > limite and len(linhas) > fixas_no_fim + minimo:
         del linhas[-fixas_no_fim - 1]
-    return "\n".join(linhas)
+    return _corta("\n".join(linhas), limite)
 
 
 def montar_mensagens(ida: list[Voo], volta: list[Voo], estado: dict) -> list[str]:
@@ -506,14 +652,14 @@ def montar_mensagens(ida: list[Voo], volta: list[Voo], estado: dict) -> list[str
         L.append("💰 <b>Ida + volta à noite (total por pessoa)</b>")
         for i, (tot, a, b) in enumerate(c[:MAX_COMBOS], 1):
             L.append(f"{i}. <b>{_rs(tot)}</b> = {html.escape(a.cia)} {a.saida} ({_aero(a.para)}){_tag(a)} "
-                     f"{_link(a, '🛒ida')} + {html.escape(b.cia)} {b.saida} ({_aero(b.de)}){_tag(b)} "
-                     f"{_link(b, '🛒volta')}")
+                     f"{_link_curto(a, '🛒ida')} + {html.escape(b.cia)} {b.saida} ({_aero(b.de)}){_tag(b)} "
+                     f"{_link_curto(b, '🛒volta')}")
         sp = _combos(ida_n, volta_n, so_sp=True)
         if sp and sp[0] != c[0]:
             tot, a, b = sp[0]
             tail.append(f"Só Guarulhos/Congonhas: <b>{_rs(tot)}</b> = {html.escape(a.cia)} {a.saida} ({a.para}){_tag(a)} "
-                        f"{_link(a, '🛒ida')} + {html.escape(b.cia)} {b.saida} ({b.de}){_tag(b)} "
-                        f"{_link(b, '🛒volta')}")
+                        f"{_link_curto(a, '🛒ida')} + {html.escape(b.cia)} {b.saida} ({b.de}){_tag(b)} "
+                        f"{_link_curto(b, '🛒volta')}")
     else:
         L.append("Sem combinação de ida e volta à noite agora.")
     tail.append("")
@@ -533,7 +679,8 @@ def montar_mensagens(ida: list[Voo], volta: list[Voo], estado: dict) -> list[str
     tail.append("* VCP = Viracopos, em Campinas (cerca de 1h30 de SP). Preço da tarifa mais barata, 1 adulto, "
                 "geralmente sem mala despachada.")
     tail.append(f"Atualizado {agora():%d/%m %H:%M} · confere a cada {INTERVALO_MIN} min")
-    msgs = [_cabe(L + tail, fixas_no_fim=len(tail))]
+    # com combinações, a nº 1 nunca sai (cabeçalho de 3 linhas + título 💰 + 1ª combinação)
+    msgs = [_cabe(L + tail, fixas_no_fim=len(tail), minimo=5 if c else 3)]
 
     for titulo, data, todos, noite, ant, url in (
             ("🛫 <b>IDA", DATA_IDA, ida, ida_n, antes_ida, url_busca(ORIGEM, DESTINO, DATA_IDA)),
@@ -541,20 +688,31 @@ def montar_mensagens(ida: list[Voo], volta: list[Voo], estado: dict) -> list[str
         M = [f"{titulo} {_data_curta(data)} à noite</b> (do mais barato ao mais caro)"]
         if not noite:
             M.append("nenhum voo a partir das %dh" % HORA_NOITE)
-        for i, v in enumerate(noite[:MAX_LINHAS], 1):
-            M.append(_linha_voo(i, v, ant))
-        fim = []
-        if len(noite) > MAX_LINHAS:
-            fim.append(f"… e mais {len(noite) - MAX_LINHAS} voos mais caros")
-        if any(v.preco_usd for v in noite[:MAX_LINHAS]):
-            fim.append("≈ = achado no Skiplagged (preço em dólar, convertido pela cotação dos voos que aparecem nos "
-                       "dois sites); o valor exato em reais aparece no 🛒.")
-        if todos and (not noite or todos[0].preco < noite[0].preco):
-            v = todos[0]
-            fim.append(f"Mais barata do dia, qualquer horário: {_rs(v.preco)} · {html.escape(v.cia)} · "
-                       f"{v.saida}→{v.chegada} · {_aero(v.de)}→{_aero(v.para)} · {_link(v)}")
-        fim.append(f'<a href="{html.escape(url)}">ver todos os voos do dia no Google Flights</a>')
-        msgs.append(_cabe(M + fim, fixas_no_fim=len(fim)))
+        linhas = [_linha_voo(i, v, ant) for i, v in enumerate(noite[:MAX_LINHAS], 1)]
+
+        def rodape(mostrados: int) -> list[str]:
+            """O rodapé depende de quantos voos couberam ("e mais N" e as notas 🥝/≈ só dos que aparecem)."""
+            vistos = noite[:mostrados]
+            fim = []
+            if len(noite) > mostrados:
+                fim.append(f"… e mais {len(noite) - mostrados} voos mais caros")
+            if any(v.fonte == "kiwi" for v in vistos):
+                fim.append("🥝 = mais barato na Kiwi.com (agência) que no Google; o 🛒 abre a compra na Kiwi (se o "
+                           "link expirar, procure o voo em kiwi.com).")
+            if any(v.preco_usd for v in vistos):
+                fim.append("≈ = achado no Skiplagged (preço em dólar, convertido pela cotação dos voos que aparecem "
+                           "nos dois sites); o valor exato em reais aparece no 🛒.")
+            if todos and (not noite or todos[0].preco < noite[0].preco):
+                v = todos[0]
+                fim.append(f"Mais barata do dia, qualquer horário: {_rs(v.preco)} · {html.escape(v.cia)} · "
+                           f"{v.saida}→{v.chegada} · {_aero(v.de)}→{_aero(v.para)} · {_link_curto(v, '🛒 comprar')}")
+            fim.append(f'<a href="{html.escape(url)}">ver todos os voos do dia no Google Flights</a>')
+            return fim
+
+        mostrados = len(linhas)
+        while mostrados > 1 and len("\n".join(M + linhas[:mostrados] + rodape(mostrados))) > 3900:
+            mostrados -= 1
+        msgs.append(_corta("\n".join(M + linhas[:mostrados] + rodape(mostrados))))
     return msgs
 
 
@@ -574,19 +732,21 @@ def _gravar(arq: Path, dados: dict) -> None:
         arq.write_text(novo, encoding="utf-8")
 
 
-def assinatura(ida: list[Voo], volta: list[Voo]) -> dict[str, int]:
-    """Preços que importam para a mensagem: os voos da noite listados e o mais barato do dia de cada trecho."""
-    out: dict[str, int] = {}
+def assinatura(ida: list[Voo], volta: list[Voo], dolar: bool = False) -> dict[str, int | str]:
+    """Preços que importam para a mensagem: os voos da noite listados e o mais barato do dia de cada trecho.
+    dolar=True: o que decide o aviso; o bilhete do Skiplagged entra pelo valor em dólar ("US25000"), para a taxa
+    estimada do dólar mudar sozinha sem gerar aviso. dolar=False: em reais, para o "era R$" da mensagem."""
+    out: dict[str, int | str] = {}
     for nome, voos in (("ida", ida), ("volta", volta)):
         for v in [v for v in voos if v.noite][:MAX_LINHAS] + voos[:1]:
-            out[f"{nome}|{v.chave}"] = v.preco
+            out[f"{nome}|{v.chave}"] = f"US{v.preco_usd}" if dolar and v.preco_usd else v.preco
     return out
 
 
 def _atualizar_minimo(estado: dict, ida: list[Voo], volta: list[Voo]) -> None:
     minimo = estado.setdefault("minimo", {})
     for nome, voos in (("ida", ida), ("volta", volta)):
-        noite = [v for v in voos if v.noite]
+        noite = [v for v in voos if v.noite and not v.preco_usd]    # preço aproximado (≈) não vira recorde
         if noite and (nome not in minimo or noite[0].preco < minimo[nome]["preco"]):
             minimo[nome] = {"preco": noite[0].preco, "quando": f"{agora():%d/%m %H:%M}",
                             "voo": f"{noite[0].cia} {noite[0].saida}"}
@@ -619,9 +779,23 @@ def rodar(forcar: bool = False) -> int:
     tmp["falhas"] = 0
     esc_ida, esc_volta = atualizar_escalas(tmp)
     taxa = taxa_dolar(ida + volta, esc_ida + esc_volta)
-    if taxa and (not tmp.get("taxa") or abs(taxa / tmp["taxa"] - 1) > 0.01):
-        tmp["taxa"] = taxa      # só troca se mudar mais de 1%, para o preço convertido não oscilar a cada leitura
-    esc_ida, esc_volta = em_reais(esc_ida, tmp.get("taxa")), em_reais(esc_volta, tmp.get("taxa"))
+    td = estado.get("taxa_dolar") or {}
+    guardada = td.get("valor")
+    if taxa and guardada and abs(taxa / guardada - 1) <= 0.01:
+        td.pop("candidata", None)
+    elif taxa:
+        # troca só se mudar mais de 1% e a nova taxa se repetir na leitura seguinte (um cache velho de um lado não
+        # muda a taxa sozinho); fica no estado (não no temporário) para a próxima execução começar com a mesma taxa
+        cand = td.get("candidata")
+        if not guardada or (cand and abs(taxa / cand - 1) <= 0.01):
+            td = {"valor": taxa, "desde": f"{agora():%d/%m %H:%M}"}
+            print(f"[passagens] taxa do dólar (Skiplagged): {guardada} -> {taxa}")
+        else:
+            td["candidata"] = taxa
+    if td:
+        estado["taxa_dolar"] = td
+    taxa = td.get("valor")
+    esc_ida, esc_volta = em_reais(esc_ida, taxa), em_reais(esc_volta, taxa)
     _gravar(ARQ_TEMP, tmp)
     ida, volta = juntar(ida, esc_ida), juntar(volta, esc_volta)
 
@@ -630,25 +804,27 @@ def rodar(forcar: bool = False) -> int:
           f"{sum(v.noite for v in volta)}, com escala mais barata {sum(bool(v.bilhete_ate) for v in volta)}), "
           f"mais barato {volta[0].preco}")
     _atualizar_minimo(estado, ida, volta)
-    sig = assinatura(ida, volta)
-    enviado = estado.get("enviado", {}).get("precos")
-    mudou = sig != enviado
-    confirmado = sig == estado.get("pendente")  # mesma mudança na leitura anterior
-    if forcar or enviado is None or (mudou and confirmado):
+    sig = assinatura(ida, volta)                  # em reais: o "era R$" da próxima mensagem
+    cmp = assinatura(ida, volta, dolar=True)      # o que decide o aviso
+    env = estado.get("enviado") or {}
+    enviado = env.get("cmp", env.get("precos"))
+    pend = estado.get("pendente") or {}
+    # confirmação POR VOO: vale a mudança que se repetiu na leitura anterior, mesmo que outro voo tenha oscilado
+    confirmadas = {k for k in set(cmp) | set(enviado or {}) if cmp.get(k) == pend.get(k)}
+    mudou = enviado is not None and cmp != enviado
+    confirmado = enviado is not None and any(cmp.get(k) != enviado.get(k) for k in confirmadas)
+    estado["pendente"] = cmp
+    if forcar or enviado is None or confirmado:
         msgs = montar_mensagens(ida, volta, estado)
         ok = notificar.enviar(msgs[0])
         for m in msgs[1:]:
             ok = notificar.enviar(m, silencioso=True) and ok
         if ok or not config.TELEGRAM_BOT_TOKEN:
-            estado["enviado"] = {"precos": sig, "quando": agora().isoformat(timespec="seconds"),
+            estado["enviado"] = {"precos": sig, "cmp": cmp, "quando": agora().isoformat(timespec="seconds"),
                                  "ida": [asdict(v) for v in ida], "volta": [asdict(v) for v in volta]}
-            estado.pop("pendente", None)
             print("[passagens] lista enviada" + (" pelo Telegram" if config.TELEGRAM_BOT_TOKEN else " (só no console)"))
     elif mudou:
-        estado["pendente"] = sig
         print("[passagens] preços mudaram; confirmo na próxima leitura antes de avisar")
-    else:
-        estado.pop("pendente", None)
     _gravar(ARQ_ESTADO, estado)
     return 0
 
