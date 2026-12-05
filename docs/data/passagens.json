@@ -7,7 +7,7 @@
    "ida|GOL|20:35|BSB|CGH": 1195,
    "ida|GOL|21:35|BSB|GRU": "US32700",
    "ida|LATAM|18:40|BSB|CGH": 1812,
-   "ida|LATAM|19:30|BSB|CGH": 1812,
+   "ida|LATAM|19:30|BSB|CGH": 1691,
    "ida|LATAM|20:30|BSB|GRU": 1507,
    "ida|LATAM|20:45|BSB|VCP": 1364,
    "volta|Azul|18:00|VCP|BSB": 1091,
@@ -681,6 +681,42 @@
     ]
    },
    {
+    "bilhete_ate": "RAO",
+    "bilhete_nome": "",
+    "chegada": "09:50",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "numero": "LA 3845",
+    "para": "CGH",
+    "paradas": 0,
+    "preco": 1611,
+    "preco_direto": 1812,
+    "preco_usd": null,
+    "saida": "08:05",
+    "trechos": [
+     {
+      "chegada": "09:50",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "LA 3845",
+      "para": "CGH",
+      "saida": "08:05"
+     },
+     {
+      "chegada": "15:20",
+      "data": "2026-12-19",
+      "de": "CGH",
+      "numero": "LA 3784",
+      "para": "RAO",
+      "saida": "14:20"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "CWB",
     "bilhete_nome": "",
     "chegada": "10:55",
@@ -772,6 +808,42 @@
     "trechos": []
    },
    {
+    "bilhete_ate": "RAO",
+    "bilhete_nome": "",
+    "chegada": "21:10",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "numero": "LA 3021",
+    "para": "CGH",
+    "paradas": 0,
+    "preco": 1691,
+    "preco_direto": 1812,
+    "preco_usd": null,
+    "saida": "19:30",
+    "trechos": [
+     {
+      "chegada": "21:10",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "LA 3021",
+      "para": "CGH",
+      "saida": "19:30"
+     },
+     {
+      "chegada": "15:20",
+      "data": "2026-12-19",
+      "de": "CGH",
+      "numero": "LA 3784",
+      "para": "RAO",
+      "saida": "14:20"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "CWB",
     "bilhete_nome": "",
     "chegada": "18:35",
@@ -824,25 +896,6 @@
     "preco_direto": null,
     "preco_usd": null,
     "saida": "06:45",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "09:50",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "1 h 45 min",
-    "fonte": "",
-    "link": "",
-    "numero": "LA 3845",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 1812,
-    "preco_direto": null,
-    "preco_usd": null,
-    "saida": "08:05",
     "trechos": []
    },
    {
@@ -938,25 +991,6 @@
     "preco_direto": null,
     "preco_usd": null,
     "saida": "18:40",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "21:10",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "1 h 40 min",
-    "fonte": "",
-    "link": "",
-    "numero": "LA 3021",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 1812,
-    "preco_direto": null,
-    "preco_usd": null,
-    "saida": "19:30",
     "trechos": []
    },
    {
@@ -1138,7 +1172,7 @@
    "ida|GOL|20:35|BSB|CGH": 1195,
    "ida|GOL|21:35|BSB|GRU": 1850,
    "ida|LATAM|18:40|BSB|CGH": 1812,
-   "ida|LATAM|19:30|BSB|CGH": 1812,
+   "ida|LATAM|19:30|BSB|CGH": 1691,
    "ida|LATAM|20:30|BSB|GRU": 1507,
    "ida|LATAM|20:45|BSB|VCP": 1364,
    "volta|Azul|18:00|VCP|BSB": 1091,
@@ -1151,7 +1185,7 @@
    "volta|LATAM|21:00|GRU|BSB": 1247,
    "volta|LATAM|23:40|GRU|BSB": 1247
   },
-  "quando": "2026-12-05T05:26:47-03:00",
+  "quando": "2026-12-05T05:41:46-03:00",
   "volta": [
    {
     "bilhete_ate": "",
