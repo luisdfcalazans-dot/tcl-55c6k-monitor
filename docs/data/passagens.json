@@ -1,7 +1,7 @@
 {
  "enviado": {
   "cmp": {
-   "ida|Azul|19:20|BSB|VCP": "US26800",
+   "ida|Azul|19:20|BSB|VCP": 1493,
    "ida|GOL|05:40|BSB|GRU": "US17800",
    "ida|GOL|19:25|BSB|CGH": 1399,
    "ida|GOL|20:35|BSB|CGH": 1195,
@@ -584,7 +584,115 @@
     ]
    },
    {
-    "bilhete_ate": "GIG",
+    "bilhete_ate": "FLN",
+    "bilhete_nome": "",
+    "chegada": "07:45",
+    "cia": "Azul",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "numero": "AD 6596",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1327,
+    "preco_direto": 1430,
+    "preco_usd": null,
+    "saida": "06:05",
+    "trechos": [
+     {
+      "chegada": "07:45",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "AD 6596",
+      "para": "VCP",
+      "saida": "06:05"
+     },
+     {
+      "chegada": "10:00",
+      "data": "2026-12-18",
+      "de": "VCP",
+      "numero": "AD 2894",
+      "para": "FLN",
+      "saida": "08:45"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "FLN",
+    "bilhete_nome": "",
+    "chegada": "12:05",
+    "cia": "Azul",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "numero": "AD 4395",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1327,
+    "preco_direto": 1430,
+    "preco_usd": null,
+    "saida": "10:25",
+    "trechos": [
+     {
+      "chegada": "12:05",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "AD 4395",
+      "para": "VCP",
+      "saida": "10:25"
+     },
+     {
+      "chegada": "14:15",
+      "data": "2026-12-18",
+      "de": "VCP",
+      "numero": "AD 4849",
+      "para": "FLN",
+      "saida": "13:00"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "FLN",
+    "bilhete_nome": "",
+    "chegada": "14:55",
+    "cia": "Azul",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "numero": "AD 4397",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1327,
+    "preco_direto": 1430,
+    "preco_usd": null,
+    "saida": "13:15",
+    "trechos": [
+     {
+      "chegada": "14:55",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "AD 4397",
+      "para": "VCP",
+      "saida": "13:15"
+     },
+     {
+      "chegada": "19:25",
+      "data": "2026-12-18",
+      "de": "VCP",
+      "numero": "AD 2778",
+      "para": "FLN",
+      "saida": "18:10"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "FLN",
     "bilhete_nome": "",
     "chegada": "18:25",
     "cia": "Azul",
@@ -596,7 +704,7 @@
     "numero": "AD 4696",
     "para": "VCP",
     "paradas": 0,
-    "preco": 1373,
+    "preco": 1327,
     "preco_direto": 1430,
     "preco_usd": null,
     "saida": "16:45",
@@ -610,12 +718,12 @@
       "saida": "16:45"
      },
      {
-      "chegada": "20:10",
+      "chegada": "23:55",
       "data": "2026-12-18",
       "de": "VCP",
-      "numero": "AD 4040",
-      "para": "GIG",
-      "saida": "19:05"
+      "numero": "AD 4368",
+      "para": "FLN",
+      "saida": "22:40"
      }
     ]
    },
@@ -709,63 +817,6 @@
       "saida": "17:30"
      }
     ]
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "07:45",
-    "cia": "Azul",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "1 h 40 min",
-    "fonte": "",
-    "link": "",
-    "numero": "AD 6596",
-    "para": "VCP",
-    "paradas": 0,
-    "preco": 1430,
-    "preco_direto": null,
-    "preco_usd": null,
-    "saida": "06:05",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "12:05",
-    "cia": "Azul",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "1 h 40 min",
-    "fonte": "",
-    "link": "",
-    "numero": "AD 4395",
-    "para": "VCP",
-    "paradas": 0,
-    "preco": 1430,
-    "preco_direto": null,
-    "preco_usd": null,
-    "saida": "10:25",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "14:55",
-    "cia": "Azul",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "1 h 40 min",
-    "fonte": "",
-    "link": "",
-    "numero": "AD 4397",
-    "para": "VCP",
-    "paradas": 0,
-    "preco": 1430,
-    "preco_direto": null,
-    "preco_usd": null,
-    "saida": "13:15",
-    "trechos": []
    },
    {
     "bilhete_ate": "CNF",
@@ -876,8 +927,8 @@
     ]
    },
    {
-    "bilhete_ate": "CWB",
-    "bilhete_nome": "Curitiba",
+    "bilhete_ate": "FLN",
+    "bilhete_nome": "",
     "chegada": "21:00",
     "cia": "Azul",
     "data": "2026-12-18",
@@ -888,9 +939,9 @@
     "numero": "AD 4525",
     "para": "VCP",
     "paradas": 0,
-    "preco": 1516,
+    "preco": 1493,
     "preco_direto": 1822,
-    "preco_usd": 26800,
+    "preco_usd": null,
     "saida": "19:20",
     "trechos": [
      {
@@ -902,12 +953,12 @@
       "saida": "19:20"
      },
      {
-      "chegada": "00:05",
+      "chegada": "23:55",
       "data": "2026-12-18",
       "de": "VCP",
-      "numero": "AD 2865",
-      "para": "CWB",
-      "saida": "23:05"
+      "numero": "AD 4368",
+      "para": "FLN",
+      "saida": "22:40"
      }
     ]
    },
@@ -1293,7 +1344,7 @@
    }
   ],
   "precos": {
-   "ida|Azul|19:20|BSB|VCP": 1516,
+   "ida|Azul|19:20|BSB|VCP": 1493,
    "ida|GOL|05:40|BSB|GRU": 1007,
    "ida|GOL|19:25|BSB|CGH": 1399,
    "ida|GOL|20:35|BSB|CGH": 1195,
@@ -1312,7 +1363,7 @@
    "volta|LATAM|21:00|GRU|BSB": 1247,
    "volta|LATAM|23:40|GRU|BSB": 1247
   },
-  "quando": "2026-12-05T08:43:13-03:00",
+  "quando": "2026-12-05T08:53:03-03:00",
   "volta": [
    {
     "bilhete_ate": "",
@@ -2059,7 +2110,7 @@
     "de": "VCP",
     "duracao": "",
     "fonte": "kiwi",
-    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HO6d-3BEDbzNLUi2xWZW1lunXQjPdb4Po7Aw6TBuBJR21TjX3Gc7PMTgELYaIE-g60sJj71ik3n37RcwEFzshqqrBgeGbPZqybU_mjC_kad1Ny-b8mqOvhNWnSRcagnU-iXP4UtG-E7t_82VCMSuPcIP8GQlofgL5QgPMquXVnywGSyjqiXk3v-rTukUYyo1aEP0SLa4RZveWCOK_yQEh2kMXvH--neoZWQPhGIY76F-J6ZLdw_daTIP9i571pJIv4OwG3NLvPGKWkv1mx_tbwZrm1jwjB_IJcNUf3eCL2DjlHvPnjw7omgtmN7NkpLHAzr1txVOBg1oNRVyYMqq5Ek6UXTpgyR0MONGgVHF16EeCr0ifqsoYmFjR0RS-mWroJkzTTG11AN-8LZN7bU73-anlFHgID4nwQZgP6uufbZrz_iWJCbU065wvOv-NyVGmcFss9zFWVKYGpJSu2Cpjz30u8A_UnvbJE6gx2EBGHOOgm1GFozVsautl_YmE9RmWsc3WVN0oyDlH1FRDRml2Q6Rc6AEWO1kuhN10N5D7e7l1xjh-fiAo-xzjnNtUBIwmm2KsH0J8fDFWXIlO53PdlbmVJ52U2jdgWS36gDRk3D7ihvgrHXh3lZ2YYRaWQ6FJo3BuLQZnqtFp23MZSBnDi4F-3cRSObbAymI-3ZLq3IR6B4Blt4qmR7mTJMnSG4vjHdQ7Xdxt2nY9wK6e_Uk5ye55hQ6wXprqox-qYTjNGkXWveGkmxeeaT3QUdLWbM5c0J-7CQBQV6y0YW8Tj-OJ-KPJqxoXOQszwcVhZwsveaO6SF1BXU8mNt-mPvFptFZkAzHsLF1vzfyDvhDnTnbgVsLashmWWu8U47iLk7GPxDzNPn4qqac-QeczWwBwhPSwjj-F0JE7t6Gd-6RMPiV0No9gDyz8XZA5EXG1pBIivh-DBFeQEiskAuJPvcht5ll1lbQ7F5aQbB52pBeAh5VSmy7RnFvkFmG389zO1QUkx-Ua7cTeiT-tv4i4Iupqlb4lEK5nutbkB-ouy2HsvPVUxto4KrY8pj4g-K0ZmUaXBSuSTOUSma0c53bFjieb4FuW29YMIf5kwuA-HTZ5OgpKHPXiPz3a2a4wd910VfaSP-NywrbDrXhaTEkflf91U-zhfKTf9_AAji0eN08jlMVXLQ%3D%3D&searchType=oneWay&searchBags=0.0",
+    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HztnJ6G5zV0iSiOh0Knuf7E6x1wMvMyo1pj__EUXWKLo26cPa6hwtqJAbI75VG_KdIbVzI4SoXs_hCEh0fe7poBAr2-lzxwsvqS3P7gS4jSjLhxJdpjq1spxqOzZ9izfWpG2952hd3KyjrpenfAUeo6U4pT8h7rHI_Fov-N94WJE3D3YHuZ16qB-jfG7zAX3HKK_oUxogzU-cRaHCIEnikKTguHaox0OQiJCCmYwslzJiL0ldjjrM8Ko6P6yN17nMLaAa8UYj6CCYdreBd6ldJT2H2s8tGk4WKHoJuAXIa35GoVRf4KBbLuhFGP3P8x_i9DosK1-r0kM1SHG3WplNAgDMbtQ43sgcfwqDukgB4te0W7I1u3eEYZacT3povfTHx2xL1-zTmJJZ6B-vi0ZaIu23O-QFmdSKKPjYafxOiMuccL618c5K_DMYr0Vevydi3UY1fjHacGoB3ZqsS5QFkx5DWSt4uqTQjhAFqpqWZBKnec6ZFZeSk5r6051Cly0rfSeQKqPONVz8TBAbyx18TdXOeOBU9PqKOvIXteQnfB9fHsCI6FxaxVOWKhY2EVp95TN1ZEAGCVtheK3BJgPLRyObI_JZnu0vdQgGOoPOU6s60oM2P17WolUuYuz_-0qzKJPo1FI1Q_je2NRokSBKUd7BQhzdJaTJLAEwkJmzxkm79TK5RwQCwvhaz8BlI7KvQVR6HCFItQhdngJZjz5JcsqSDGCUHQnAVHMu3HOr2zvxiM0kgcK7I0y-sahWLuns-TRxAuvaE9QETVCKfxQCPuoqG55Nkpn838Mfy1WX-oJsPrVQHfLtnR8-O-X96VS0GeFiJ60zTRMkqSDOWkb1WypCLau10qEx-X8xe1Si7BfUItaN9xqrEVommTjBOZ7D9JnDLqay_SnGu6TKJ2Z6xj7yFhUsZJKB1t-G-gjyIwpTo-7r3QHsnhbDdysU3zwlVCA0kCxpCrAA3ZQbZCA1I9GvRJ1mUvcnzRMfrCwOd2l722wqEnzm5strIsFub0neokxKrxUgs6LoekpNaJqgAab0S7yfVpf4bHJojddmy0g63Kp7yPyRizScQDV0v0LwakNGAv3AbKioBx4V1oJ3-3PCQF8rY24BcuDMrhxfhy8SK8_HrC4fFfD3GRMPN2bFOmgNjfzh-UyhRQywUvCKDw%3D%3D&searchType=oneWay&searchBags=0.0",
     "numero": "AD 5007",
     "para": "BSB",
     "paradas": 0,
