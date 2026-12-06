@@ -1,7 +1,7 @@
 {
  "enviado": {
   "cmp": {
-   "ida|Azul|19:20|BSB|VCP": 1822,
+   "ida|Azul|19:20|BSB|VCP": 1813,
    "ida|GOL|05:40|BSB|GRU": "US17800",
    "ida|GOL|19:25|BSB|CGH": 1104,
    "ida|GOL|20:35|BSB|CGH": 1195,
@@ -1015,6 +1015,42 @@
     ]
    },
    {
+    "bilhete_ate": "CWB",
+    "bilhete_nome": "",
+    "chegada": "18:35",
+    "cia": "Azul",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "numero": "AD 6017",
+    "para": "CGH",
+    "paradas": 0,
+    "preco": 1711,
+    "preco_direto": 1812,
+    "preco_usd": null,
+    "saida": "16:50",
+    "trechos": [
+     {
+      "chegada": "18:35",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "AD 6017",
+      "para": "CGH",
+      "saida": "16:50"
+     },
+     {
+      "chegada": "22:20",
+      "data": "2026-12-18",
+      "de": "CGH",
+      "numero": "AD 6028",
+      "para": "CWB",
+      "saida": "21:20"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "VIX",
     "bilhete_nome": "Vitória",
     "chegada": "15:10",
@@ -1087,42 +1123,40 @@
     ]
    },
    {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "18:35",
-    "cia": "Azul",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "1 h 45 min",
-    "fonte": "",
-    "link": "",
-    "numero": "AD 6017",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 1812,
-    "preco_direto": null,
-    "preco_usd": null,
-    "saida": "16:50",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
+    "bilhete_ate": "FLN",
     "bilhete_nome": "",
     "chegada": "21:00",
     "cia": "Azul",
     "data": "2026-12-18",
     "de": "BSB",
-    "duracao": "1 h 40 min",
+    "duracao": "",
     "fonte": "",
     "link": "",
     "numero": "AD 4525",
     "para": "VCP",
     "paradas": 0,
-    "preco": 1822,
-    "preco_direto": null,
+    "preco": 1813,
+    "preco_direto": 1822,
     "preco_usd": null,
     "saida": "19:20",
-    "trechos": []
+    "trechos": [
+     {
+      "chegada": "21:00",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "AD 4525",
+      "para": "VCP",
+      "saida": "19:20"
+     },
+     {
+      "chegada": "23:55",
+      "data": "2026-12-18",
+      "de": "VCP",
+      "numero": "AD 4368",
+      "para": "FLN",
+      "saida": "22:40"
+     }
+    ]
    },
    {
     "bilhete_ate": "SSA",
@@ -1234,7 +1268,7 @@
    }
   ],
   "precos": {
-   "ida|Azul|19:20|BSB|VCP": 1822,
+   "ida|Azul|19:20|BSB|VCP": 1813,
    "ida|GOL|05:40|BSB|GRU": 1007,
    "ida|GOL|19:25|BSB|CGH": 1104,
    "ida|GOL|20:35|BSB|CGH": 1195,
@@ -1253,7 +1287,7 @@
    "volta|LATAM|21:00|GRU|BSB": 1247,
    "volta|LATAM|23:40|GRU|BSB": 1247
   },
-  "quando": "2026-12-06T02:30:52-03:00",
+  "quando": "2026-12-06T03:01:00-03:00",
   "volta": [
    {
     "bilhete_ate": "",
@@ -1400,7 +1434,7 @@
     "para": "BSB",
     "paradas": 0,
     "preco": 928,
-    "preco_direto": 1080,
+    "preco_direto": 1104,
     "preco_usd": 16400,
     "saida": "11:50",
     "trechos": [
@@ -1532,7 +1566,7 @@
     "para": "BSB",
     "paradas": 0,
     "preco": 929,
-    "preco_direto": 1041,
+    "preco_direto": 940,
     "preco_usd": null,
     "saida": "17:45",
     "trechos": []
