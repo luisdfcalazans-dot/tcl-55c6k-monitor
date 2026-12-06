@@ -83,8 +83,10 @@ class Voo:
     preco_direto: int | None = None   # preço do mesmo voo comprado direto, quando o bilhete com escala sai mais barato
     bilhete_nome: str = ""            # nome da cidade final do bilhete, quando a fonte informa
     preco_usd: int | None = None      # Skiplagged: preço em centavos de dólar (vira real pela taxa dos voos diretos)
-    fonte: str = ""                   # "" = Google Flights; "kiwi" = Kiwi.com (preço e link de compra de lá)
-    link: str = ""                    # link de compra próprio da fonte (Kiwi); vazio = página de reserva do Google
+    fonte: str = ""                   # "" = Google Flights; "kiwi" = Kiwi.com; "vp" = Vai de Promo
+    link: str = ""                    # link de compra próprio da fonte (Kiwi, Vai de Promo); vazio = reserva do Google
+    preco_cartao: int | None = None   # Vai de Promo: o preço é o do Pix; este é o total no cartão
+    milhas: bool = False              # Vai de Promo: passagem emitida com milhas pela agência
 
     @property
     def chave(self) -> str:
@@ -206,6 +208,15 @@ _Q_KW = """query SearchOneWayItinerariesQuery($search: SearchOnewayInput $filter
     }
   }
 }"""
+# Vai de Promo (pedido de 06/12/2026: "adicione o Skyscanner... e mais sites"). O Skyscanner bloqueia robô (captcha
+# PerimeterX), mas o preço mais baixo que ele mostrava nos voos da noite era o da Vai de Promo: agência brasileira com
+# selo RA1000 no Reclame Aqui. A API de busca do site responde sem login nem token, em reais (conferido em 06/12; bateu
+# com o Skyscanner: GOL 19:25 R$ 986,25 no Pix). Uma busca por fornecedor: as cias (G3, AD, LA) e os de milhas
+# ("I8-G3" = fornecedor I8 emitindo com milhas da GOL). Como é a fonte que mais acha preço baixo, é relida a cada
+# leitura, fora do rodízio. PASSAGENS_VAIDEPROMO=0 desliga.
+VAIDEPROMO = [x.strip() for x in _env("PASSAGENS_VAIDEPROMO", "G3,AD,LA,I8-G3,I8-AD,I8-LA,WK-G3,WK-AD,WK-LA,TS-G3,"
+                                      "TS-AD,TS-LA,CK-G3").split(",") if x.strip() and x.strip() != "0"]
+HOST_VP = {"I8": "i8.flights", "WK": "wb.flights", "TS": "ts.flights", "CK": "ck.flights"}   # o resto: flights
 ESCALA_VALIDADE_H = 3          # resultado de escala mais velho que isso não entra na lista
 ESCALA_ORCAMENTO_S = int(_env("PASSAGENS_ESCALA_ORCAMENTO_S", "200"))   # tempo máximo das buscas extras por leitura
 
@@ -387,6 +398,206 @@ def buscar_kiwi(chave: str) -> list[Voo]:
         raise RuntimeError(f"{chave}: {type(e).__name__} {str(e)[:60]}") from None
 
 
+def url_vaidepromo(de: str, para: str, data: str) -> str:
+    """Busca do dia no site da Vai de Promo (lá o usuário escolhe o voo; o preço do Pix aparece em destaque)."""
+    return f"https://www.vaidepromo.com.br/passagens-aereas/pesquisa/{de}{para}{data[2:4]}{data[5:7]}{data[8:10]}/1/0/0/Y/"
+
+
+def _milhas_vp(pr: dict) -> bool:
+    """Tarifa emitida com milhas: nos fornecedores de milhas (I8, CK, TS) a família da tarifa é o próprio código do
+    fornecedor, e na GOL vem fare_basis SMILES_CLUB / milesWithoutClub. O WK vende a tarifa comum da cia (mesma
+    fare_basis e família), então não conta como milhas (revisão de 06/12, conferido nas respostas reais)."""
+    pcod = str(pr.get("pcod") or "")
+    for j in ((pr.get("unitary") or {}).get("ADT") or {}).get("journeys") or []:
+        if "milesWithoutClub" in (j.get("breakdown") or {}):
+            return True
+        for s in j.get("segments") or []:
+            if s.get("fare_basis") == "SMILES_CLUB" or (pcod and pcod not in NOME_CIA and s.get("family_code") == pcod):
+                return True
+    return False
+
+
+def extrair_vaidepromo(d: dict, volta: bool) -> list[Voo]:
+    """Voos sem escala da resposta da Vai de Promo. Cada "recommendation" é um preço que vale para uma lista de
+    itinerários (vários voos com a mesma tarifa). Preço = total (tarifa + taxas + taxa de serviço da agência) menos o
+    desconto do Pix, que é o número que o site e o Skyscanner mostram; no cartão, menos o desconto do cartão."""
+    if not isinstance(d, dict) or not isinstance(d.get("recommendations"), list):
+        raise ValueError(str((d or {}).get("errors") if isinstance(d, dict) else d)[:80] or "sem dados")
+    its = (d.get("itineraries") or [[]])[0] or []
+    precos = d.get("prices") or []
+    melhor: dict[str, Voo] = {}
+    for rec in d["recommendations"]:
+        try:     # um item malformado é pulado; nunca derruba a leitura
+            pr = precos[rec["prices"][0]]
+            total = float(pr["total"])
+            descontos = (pr.get("service") or {}).get("discounts") or {}
+            preco = round(total - float(descontos.get("pix") or 0))
+            cartao = round(total - float(descontos.get("card") or 0))
+            milhas = _milhas_vp(pr)
+            indices = list(rec["itineraries"][0])
+        except (KeyError, TypeError, ValueError, IndexError, AttributeError):
+            continue
+        if preco <= 0:
+            continue
+        for idx in indices:
+            try:
+                segs = [s for j in its[idx]["journeys"] for s in j["segments"]]
+                if len(segs) != 1:
+                    continue
+                s = segs[0]
+                de, para = str(s["departure"]["location"]), str(s["arrival"]["location"])
+                ok = (de in AEROPORTOS_SP and para == ORIGEM) if volta else (de == ORIGEM and para in AEROPORTOS_SP)
+                saida, chegada = str(s["departure"]["date"]), str(s["arrival"]["date"])
+                if not ok or not re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d", saida) or \
+                        not re.match(r"\d{4}-\d\d-\d\dT\d\d:\d\d", chegada):
+                    continue
+                cod = str(s["marketing_carrier_code"])
+                v = Voo(preco=preco, cia=NOME_CIA.get(cod, cod), saida=saida[11:16], chegada=chegada[11:16], de=de,
+                        para=para, paradas=0, duracao="", data=saida[:10], numero=f"{cod} {s['flight_number']}",
+                        fonte="vp", link=url_vaidepromo(ORIGEM if not volta else DESTINO,
+                                                        DESTINO if not volta else ORIGEM, saida[:10]),
+                        preco_cartao=cartao if cartao != preco else None, milhas=milhas)
+                if v.chave not in melhor or v.preco < melhor[v.chave].preco:
+                    melhor[v.chave] = v
+            except (KeyError, TypeError, ValueError, IndexError, AttributeError):
+                continue
+    return sorted(melhor.values(), key=lambda v: (v.preco, v.saida))
+
+
+class HostFora(RuntimeError):
+    """Timeout ou erro de conexão: as outras buscas no mesmo servidor ficam para a próxima leitura."""
+
+
+def host_vp(chave: str) -> str:
+    """ "vp|volta|I8-AD" -> "i8.flights" (cada fornecedor de milhas tem servidor próprio)."""
+    return HOST_VP.get(chave.split("|")[-1].partition("-")[0], "flights")
+
+
+def buscar_vaidepromo(chave: str) -> list[Voo]:
+    """ "vp|ida|G3" = Vai de Promo Brasília -> SP (todos os aeroportos), tarifa da GOL; "vp|volta|I8-AD" = SP ->
+    Brasília, fornecedor I8 com milhas da Azul. Timeout curto (são 26 buscas por leitura); o 503 "Worker search
+    capacity temporarily unavailable" dos fornecedores de milhas ganha uma 2ª tentativa."""
+    _, modo, forn = chave.split("|")
+    prov, _, sub = forn.partition("-")
+    de, para, data = (ORIGEM, DESTINO, DATA_IDA) if modo == "ida" else (DESTINO, ORIGEM, DATA_VOLTA)
+    url = (f"https://{host_vp(chave)}.vaidepromo.com.br/api/search/"
+           f"{de}{para}{data[2:4]}{data[5:7]}{data[8:10]}/1/0/0/Y/{prov}" + (f"?sub_carrier={sub}" if sub else ""))
+    for tentativa in range(2):
+        try:
+            r = requests.get(url, timeout=(5, 12), headers={"User-Agent": HEADERS["User-Agent"],
+                                                            "Accept": "application/json, text/plain, */*",
+                                                            "Accept-Language": "pt-BR,pt;q=0.9",
+                                                            "Origin": "https://www.vaidepromo.com.br",
+                                                            "Referer": "https://www.vaidepromo.com.br/"})
+        except (requests.Timeout, requests.ConnectionError) as e:
+            raise HostFora(f"{chave}: {type(e).__name__}") from None
+        except requests.RequestException as e:
+            raise RuntimeError(f"{chave}: {type(e).__name__}") from None
+        if r.status_code == 503 and tentativa == 0:
+            time.sleep(1.5)
+            continue
+        break
+    try:
+        d = r.json()
+    except ValueError:
+        raise RuntimeError(f"{chave}: HTTP {r.status_code} sem JSON") from None
+    if r.status_code != 200:
+        erro = (d.get("errors") or [""])[0] if isinstance(d, dict) and isinstance(d.get("errors"), list) else ""
+        raise RuntimeError(f"{chave}: HTTP {r.status_code} {str(erro)[:60]}")
+    try:
+        return extrair_vaidepromo(d, volta=(modo == "volta"))
+    except ValueError as e:
+        raise RuntimeError(f"{chave}: {e}") from None
+
+
+# Passagens Promo (06/12/2026): agência da Oner Travel, API do site no AWS API Gateway. Em 06/12 saía R$ 20-40 abaixo
+# do Google nos voos da GOL, mas acima da Vai de Promo; serve de reserva. A busca é assíncrona (cria a busca e lê o
+# resultado ~10 s depois, ~30 s no total), então fica no rodízio. PASSAGENS_PASSAGENSPROMO=0 desliga.
+PASSAGENSPROMO = _env("PASSAGENS_PASSAGENSPROMO", "1") != "0"
+URL_PP = "https://serverless.api.onertravel.com/api/flight/v1"
+_H_PP = {"Accept": "application/json, text/plain, */*", "Accept-Language": "pt-BR,pt;q=0.9",
+         "Origin": "https://app.passagenspromo.com.br", "Referer": "https://app.passagenspromo.com.br/",
+         "Content-Type": "application/json", "Authorization": "Bearer ", "Language": "4", "Currency": "1",
+         "Currencie": "1", "Platform": "WEBAPP", "InstitutionId": "41", "AgentId": "86185",
+         "ApplicationAccessType": "1", "ApplicationName": "PASSAGENSPROMO"}
+
+
+def url_passagenspromo(de: str, para: str, data: str) -> str:
+    """Busca do dia no site da Passagens Promo (SAO = todos os aeroportos de SP)."""
+    return "https://app.passagenspromo.com.br/loja/flight-list?" + urlencode({
+        "departureDate": data, "returnDate": "", "isRoundTrip": "false", "adultsCount": 1, "infantCount": 0,
+        "childCount": 0, "teenagerCount": 0, "departureIata": de, "arrivalIata": para,
+        "isDepartureIataCity": str(de == "SAO").lower(), "isArrivalIataCity": str(para == "SAO").lower(),
+        "departureName": de, "departureCity": de, "arrivalName": para, "arrivalCity": para, "source": "f"})
+
+
+def _hm_pp(t: dict) -> str:
+    return f"{int(t['hour']):02d}:{int(t['minute']):02d}"
+
+
+def extrair_passagenspromo(d: dict, volta: bool) -> list[Voo]:
+    """Voos sem escala da Passagens Promo; preço = total (tarifa + taxas + taxa de serviço da agência)."""
+    if not isinstance(d, dict) or not isinstance(d.get("flights"), list):
+        raise ValueError("sem dados")
+    melhor: dict[str, Voo] = {}
+    for f in d["flights"]:
+        try:     # um item malformado é pulado; nunca derruba a leitura
+            segs = f["journey"]["segments"]
+            if len(segs) != 1:
+                continue
+            s = segs[0]
+            de, para = str(s["departure"]["iata"]), str(s["destination"]["iata"])
+            if not ((de in AEROPORTOS_SP and para == ORIGEM) if volta else (de == ORIGEM and para in AEROPORTOS_SP)):
+                continue
+            dt = s["departure"]["date"]
+            data = f"{int(dt['year']):04d}-{int(dt['month']):02d}-{int(dt['day']):02d}"
+            preco = round(float(f["price"]["total"]))
+            if preco <= 0:
+                continue
+            cod = str(s["marketingAirline"]["iata"])
+            v = Voo(preco=preco, cia=NOME_CIA.get(cod, cod), saida=_hm_pp(s["departure"]["time"]),
+                    chegada=_hm_pp(s["destination"]["time"]), de=de, para=para, paradas=0, duracao="", data=data,
+                    numero=f"{cod} {s['flightNumber']}", fonte="pp",
+                    link=url_passagenspromo(DESTINO if volta else ORIGEM, ORIGEM if volta else DESTINO, data))
+            if v.chave not in melhor or v.preco < melhor[v.chave].preco:
+                melhor[v.chave] = v
+        except (KeyError, TypeError, ValueError, IndexError, AttributeError):
+            continue
+    return sorted(melhor.values(), key=lambda v: (v.preco, v.saida))
+
+
+def buscar_passagenspromo(chave: str, espera: float = 8.0, intervalo: float = 6.0, leituras: int = 4) -> list[Voo]:
+    """ "pp|ida" / "pp|volta". Cria a busca e lê o resultado até o total de voos parar de crescer (busca terminada);
+    resultado parcial não entra (levanta erro e o rodízio guarda o dado anterior)."""
+    _, modo = chave.split("|")
+    de, para, data = (ORIGEM, DESTINO, DATA_IDA) if modo == "ida" else (DESTINO, ORIGEM, DATA_VOLTA)
+    s = requests.Session()
+    s.headers.update({**_H_PP, "User-Agent": HEADERS["User-Agent"]})
+    try:
+        r = s.post(f"{URL_PP}/search", headers={"isPackage": "false"}, timeout=(5, 15),
+                   json={"departureDate": data, "departureStation": de, "arrivalStation": para,
+                         "paxAdtCount": 1, "paxChdCount": 0, "paxInfCount": 0})
+        busca = (r.json() or {}).get("searchKey") if r.status_code == 200 else None
+        if not busca:
+            raise RuntimeError(f"{chave}: HTTP {r.status_code} sem searchKey")
+        antes = None
+        for i in range(leituras):
+            time.sleep(espera if i == 0 else intervalo)
+            r = s.post(f"{URL_PP}/search/outbound", timeout=(5, 15),
+                       json={"searchKey": busca, "page": 1, "pageSize": 100, "filter": {"maxStopsEnum": 0},
+                             "ordinationEnum": 0})
+            if r.status_code != 200:
+                raise RuntimeError(f"{chave}: HTTP {r.status_code}")
+            d = r.json()
+            n = d.get("totalFlightsCount") if isinstance(d, dict) else None
+            if isinstance(d, dict) and d.get("flights") and n is not None and n == antes:
+                return extrair_passagenspromo(d, volta=(modo == "volta"))
+            antes = n
+        raise RuntimeError(f"{chave}: a busca não terminou a tempo")
+    except (requests.RequestException, ValueError, AttributeError) as e:
+        raise RuntimeError(f"{chave}: {type(e).__name__}") from None
+
+
 def desca_na_escala(itinerarios: list[Voo], volta: bool) -> list[Voo]:
     """Bilhetes com escala cujo 1º pouso é onde o usuário quer ficar: na ida, sai de Brasília e pousa primeiro em SP;
     na volta, sai de SP e pousa primeiro em Brasília. Vira um "voo" do 1º trecho, com o preço do bilhete inteiro."""
@@ -409,7 +620,8 @@ def juntar(diretos: list[Voo], escala: list[Voo]) -> list[Voo]:
     for v in escala:
         atual = melhor.get(v.chave)
         if atual is None or v.preco < atual.preco:
-            direto = atual.preco if atual is not None and not atual.bilhete_ate else \
+            # preco_direto = o do Google (voo direto): se quem perdeu já era de agência, herda o dele
+            direto = atual.preco if atual is not None and not atual.bilhete_ate and not atual.fonte else \
                 (atual.preco_direto if atual is not None else None)
             melhor[v.chave] = replace(v, preco_direto=direto)
     return sorted(melhor.values(), key=lambda v: (v.preco, v.saida))
@@ -491,6 +703,10 @@ def buscar_escala(chave: str) -> list[Voo]:
         return buscar_skiplagged(chave)
     if chave.startswith("kw|"):
         return buscar_kiwi(chave)
+    if chave.startswith("vp|"):
+        return buscar_vaidepromo(chave)
+    if chave.startswith("pp|"):
+        return buscar_passagenspromo(chave)
     modo, cidade = chave.split("|")
     origem, data = (ORIGEM, DATA_IDA) if modo == "ida" else (DESTINO, DATA_VOLTA)
     try:
@@ -532,22 +748,54 @@ def atualizar_escalas(tmp: dict, pausa: float = 1.5, orcamento_s: float | None =
         chaves += [f"sk|{m}|{a}" for m in ("ida", "volta") for a in sorted(AEROPORTOS_SP)]
     if KIWI:
         chaves += [f"kw|{m}|{a}" for m in ("ida", "volta") for a in sorted(AEROPORTOS_SP)]
-    faltam = [k for k in chaves if k not in cache]
+    if PASSAGENSPROMO:
+        chaves += [f"pp|{m}" for m in ("ida", "volta")]
+
+    def tentado(k: str) -> float:
+        return (cache.get(k) or {}).get("tentado", (cache.get(k) or {}).get("t", 0))
+
+    # Vai de Promo fora do rodízio (toda leitura), também pela última tentativa: com o tempo curto, as que ficaram
+    # sem busca vêm primeiro na próxima leitura
+    sempre = sorted((f"vp|{m}|{f}" for m in ("ida", "volta") for f in VAIDEPROMO), key=tentado)
+    rodizio = [k for k in chaves if k in cache]
     # ordem pela última TENTATIVA (não pela hora do dado): uma busca que sempre falha não trava o rodízio
-    fila = faltam or sorted(chaves, key=lambda k: cache[k].get("tentado", cache[k]["t"]))[:ESCALA_POR_RODADA]
-    # teto de tempo: com um site lento, o resto da fila fica para a próxima leitura (a lista principal não atrasa)
-    limite_t = time.monotonic() + (ESCALA_ORCAMENTO_S if orcamento_s is None else orcamento_s)
-    for n, k in enumerate(fila):
-        if time.monotonic() > limite_t:
-            print(f"[passagens] escala: tempo esgotado, {len(fila) - n} buscas ficam para a próxima leitura")
-            break
+    fila = [k for k in chaves if k not in cache] or sorted(rodizio, key=tentado)[:ESCALA_POR_RODADA]
+    chaves = sempre + chaves
+
+    def ler(k: str) -> Exception | None:
         try:
             voos = [asdict(v) for v in buscar_escala(k)]
             cache[k] = {"t": time.time(), "tentado": time.time(), "voos": voos}
+            return None
         except Exception as e:     # uma busca extra nunca derruba a leitura
             # o dado antigo continua (some sozinho depois de ESCALA_VALIDADE_H); sem dado, entra vazio e vencido
             print(f"[passagens] escala: {e if isinstance(e, RuntimeError) else f'{k}: {type(e).__name__} {e}'}")
             cache.setdefault(k, {"t": 0, "voos": []})["tentado"] = time.time()
+            return e
+
+    # teto de tempo: com um site lento, o resto da fila fica para a próxima leitura (a lista principal não atrasa).
+    # A Vai de Promo usa no máximo metade; o rodízio tem sempre a outra metade (revisão de 06/12: um servidor da
+    # Vai de Promo travado comia o teto inteiro e o rodízio parava)
+    orcamento = ESCALA_ORCAMENTO_S if orcamento_s is None else orcamento_s
+    inicio = time.monotonic()
+    fora: set[str] = set()       # servidores da Vai de Promo que deram timeout/erro de conexão nesta leitura
+    puladas = 0
+    for k in sempre:
+        if time.monotonic() > inicio + orcamento / 2 or host_vp(k) in fora:
+            puladas += 1
+            continue
+        if isinstance(ler(k), HostFora):
+            fora.add(host_vp(k))
+        time.sleep(min(pausa, 0.3))          # servidores diferentes por fornecedor
+    if puladas:
+        print(f"[passagens] Vai de Promo: {puladas} buscas ficam para a próxima leitura"
+              + (f" (fora do ar: {', '.join(sorted(fora))})" if fora else ""))
+    limite_t = max(time.monotonic(), inicio + orcamento / 2) + orcamento / 2 if sempre else inicio + orcamento
+    for n, k in enumerate(fila):
+        if time.monotonic() > limite_t:
+            print(f"[passagens] escala: tempo esgotado, {len(fila) - n} buscas ficam para a próxima leitura")
+            break
+        ler(k)
         time.sleep(pausa)
     ida, volta = [], []
     limite = time.time() - ESCALA_VALIDADE_H * 3600
@@ -555,7 +803,7 @@ def atualizar_escalas(tmp: dict, pausa: float = 1.5, orcamento_s: float | None =
         item = cache.get(k)
         if not item or item["t"] < limite:
             continue
-        (ida if k.startswith(("ida|", "sk|ida|", "kw|ida|")) else volta).extend(Voo(**d) for d in item["voos"])
+        (ida if "ida" in k.split("|")[:2] else volta).extend(Voo(**d) for d in item["voos"])
     return ida, volta
 
 
@@ -601,8 +849,14 @@ def _linha_voo(i: int, v: Voo, antes: dict[str, int]) -> str:
 def _escala(v: Voo) -> str:
     """ · 🔀 bilhete até Curitiba, desça em VCP (direto R$ 1.822)"""
     if not v.bilhete_ate:
+        google = f", Google {_rs(v.preco_direto)}" if v.preco_direto else ""
         if v.fonte == "kiwi":
             return " · 🥝 Kiwi.com" + (f" (Google {_rs(v.preco_direto)})" if v.preco_direto else "")
+        if v.fonte == "vp":
+            cartao = f", cartão {_rs(v.preco_cartao)}" if v.preco_cartao else ""
+            return f" · 🏷️ Vai de Promo{' com milhas' if v.milhas else ''} (Pix{cartao}{google})"
+        if v.fonte == "pp":
+            return " · 🎫 Passagens Promo" + (f" (Google {_rs(v.preco_direto)})" if v.preco_direto else "")
         return ""
     direto = f" (direto {_rs(v.preco_direto)})" if v.preco_direto else ""
     cidade = CIDADES.get(v.bilhete_ate) or v.bilhete_nome or v.bilhete_ate
@@ -613,7 +867,7 @@ def _escala(v: Voo) -> str:
 
 def _tag(v: Voo) -> str:
     """Marca curta para as combinações: 🔀 quando o trecho é um bilhete que segue para outra cidade."""
-    return ("🔀" if v.bilhete_ate else "") + ("🥝" if v.fonte == "kiwi" else "")
+    return ("🔀" if v.bilhete_ate else "") + {"kiwi": "🥝", "vp": "🏷️", "pp": "🎫"}.get(v.fonte, "")
 
 
 def _combos(ida: list[Voo], volta: list[Voo], so_sp: bool = False) -> list[tuple[int, Voo, Voo]]:
@@ -648,6 +902,7 @@ def montar_mensagens(ida: list[Voo], volta: list[Voo], estado: dict) -> list[str
          ""]
     c = _combos(ida_n, volta_n)
     tail: list[str] = []
+    na_1a: list[Voo] = [x for _, a, b in c[:MAX_COMBOS] for x in (a, b)]    # voos que a 1ª mensagem mostra
     if c:
         L.append("💰 <b>Ida + volta à noite (total por pessoa)</b>")
         for i, (tot, a, b) in enumerate(c[:MAX_COMBOS], 1):
@@ -657,6 +912,7 @@ def montar_mensagens(ida: list[Voo], volta: list[Voo], estado: dict) -> list[str
         sp = _combos(ida_n, volta_n, so_sp=True)
         if sp and sp[0] != c[0]:
             tot, a, b = sp[0]
+            na_1a += [a, b]
             tail.append(f"Só Guarulhos/Congonhas: <b>{_rs(tot)}</b> = {html.escape(a.cia)} {a.saida} ({a.para}){_tag(a)} "
                         f"{_link_curto(a, '🛒ida')} + {html.escape(b.cia)} {b.saida} ({b.de}){_tag(b)} "
                         f"{_link_curto(b, '🛒volta')}")
@@ -675,7 +931,9 @@ def montar_mensagens(ida: list[Voo], volta: list[Voo], estado: dict) -> list[str
         tail.append("📉 Menor já visto à noite: " + " · ".join(partes))
     tail.append("🛒 abre a página de reserva do voo no Google com quem vende e o preço; em \"Continuar\" você vai "
                 "para o site da companhia (ou agência) com o voo já escolhido. Dá para comprar sem cadastro. Ida e "
-                "volta são compras separadas.")
+                "volta são compras separadas."
+                + (" Com 🏷️/🎫/🥝 o 🛒 abre o site da agência (Vai de Promo no Pix, Passagens Promo, Kiwi)."
+                   if any(v.fonte for v in na_1a) else ""))
     tail.append("* VCP = Viracopos, em Campinas (cerca de 1h30 de SP). Preço da tarifa mais barata, 1 adulto, "
                 "geralmente sem mala despachada.")
     tail.append(f"Atualizado {agora():%d/%m %H:%M} · confere a cada {INTERVALO_MIN} min")
@@ -691,21 +949,32 @@ def montar_mensagens(ida: list[Voo], volta: list[Voo], estado: dict) -> list[str
         linhas = [_linha_voo(i, v, ant) for i, v in enumerate(noite[:MAX_LINHAS], 1)]
 
         def rodape(mostrados: int) -> list[str]:
-            """O rodapé depende de quantos voos couberam ("e mais N" e as notas 🥝/≈ só dos que aparecem)."""
-            vistos = noite[:mostrados]
+            """O rodapé depende de quantos voos couberam ("e mais N" e as notas 🥝/🏷️/🎫/≈ só dos que aparecem,
+            contando a linha "Mais barata do dia")."""
+            dia = todos[0] if todos and (not noite or todos[0].preco < noite[0].preco) else None
+            vistos = noite[:mostrados] + ([dia] if dia else [])
             fim = []
             if len(noite) > mostrados:
                 fim.append(f"… e mais {len(noite) - mostrados} voos mais caros")
             if any(v.fonte == "kiwi" for v in vistos):
                 fim.append("🥝 = mais barato na Kiwi.com (agência) que no Google; o 🛒 abre a compra na Kiwi (se o "
                            "link expirar, procure o voo em kiwi.com).")
+            if any(v.fonte == "vp" for v in vistos):
+                fim.append("🏷️ = mais barato na Vai de Promo (agência brasileira, selo RA1000 no Reclame Aqui), "
+                           "pagando no Pix; o 🛒 abre a busca do dia lá: escolha o mesmo voo e horário. O preço já "
+                           "inclui a taxa de serviço da agência, que ela não devolve se você cancelar."
+                           + (" \"Com milhas\" = a agência emite a passagem com milhas compradas; o voo é o mesmo."
+                              if any(v.milhas for v in vistos if v.fonte == "vp") else ""))
+            if any(v.fonte == "pp" for v in vistos):
+                fim.append("🎫 = mais barato na Passagens Promo (agência da Oner Travel): o 🛒 abre a busca do dia "
+                           "lá. Se comprar, prefira o cartão de crédito e confira o localizador no site da companhia.")
             if any(v.preco_usd for v in vistos):
                 fim.append("≈ = achado no Skiplagged (preço em dólar, convertido pela cotação dos voos que aparecem "
                            "nos dois sites); o valor exato em reais aparece no 🛒.")
-            if todos and (not noite or todos[0].preco < noite[0].preco):
-                v = todos[0]
-                fim.append(f"Mais barata do dia, qualquer horário: {_rs(v.preco)} · {html.escape(v.cia)} · "
-                           f"{v.saida}→{v.chegada} · {_aero(v.de)}→{_aero(v.para)} · {_link_curto(v, '🛒 comprar')}")
+            if dia:
+                fim.append(f"Mais barata do dia, qualquer horário: {_rs(dia.preco)} · {html.escape(dia.cia)} · "
+                           f"{dia.saida}→{dia.chegada} · {_aero(dia.de)}→{_aero(dia.para)}{_escala(dia)} · "
+                           f"{_link_curto(dia, '🛒 comprar')}")
             fim.append(f'<a href="{html.escape(url)}">ver todos os voos do dia no Google Flights</a>')
             return fim
 
@@ -800,8 +1069,9 @@ def rodar(forcar: bool = False) -> int:
     ida, volta = juntar(ida, esc_ida), juntar(volta, esc_volta)
 
     print(f"[passagens] ida: {len(ida)} voos (noite {sum(v.noite for v in ida)}, com escala mais barata "
-          f"{sum(bool(v.bilhete_ate) for v in ida)}), mais barato {ida[0].preco}; volta: {len(volta)} voos (noite "
-          f"{sum(v.noite for v in volta)}, com escala mais barata {sum(bool(v.bilhete_ate) for v in volta)}), "
+          f"{sum(bool(v.bilhete_ate) for v in ida)}, Vai de Promo {sum(v.fonte == 'vp' for v in ida)}), mais barato "
+          f"{ida[0].preco}; volta: {len(volta)} voos (noite {sum(v.noite for v in volta)}, com escala mais barata "
+          f"{sum(bool(v.bilhete_ate) for v in volta)}, Vai de Promo {sum(v.fonte == 'vp' for v in volta)}), "
           f"mais barato {volta[0].preco}")
     _atualizar_minimo(estado, ida, volta)
     sig = assinatura(ida, volta)                  # em reais: o "era R$" da próxima mensagem

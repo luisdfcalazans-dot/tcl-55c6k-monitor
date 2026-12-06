@@ -175,6 +175,8 @@ def test_rodizio_das_cidades(tmp_path, monkeypatch):
     monkeypatch.setattr(p, "ESCALA_POR_RODADA", 2)
     monkeypatch.setattr(p, "SKIPLAGGED", False)
     monkeypatch.setattr(p, "KIWI", False)
+    monkeypatch.setattr(p, "PASSAGENSPROMO", False)
+    monkeypatch.setattr(p, "VAIDEPROMO", [])
     lidas, falhar = [], set()
 
     def falsa(chave):
@@ -407,6 +409,8 @@ def test_busca_que_sempre_falha_nao_trava_o_rodizio(monkeypatch):
     monkeypatch.setattr(p, "ESCALA_VOLTA", [])
     monkeypatch.setattr(p, "SKIPLAGGED", False)
     monkeypatch.setattr(p, "KIWI", False)
+    monkeypatch.setattr(p, "PASSAGENSPROMO", False)
+    monkeypatch.setattr(p, "VAIDEPROMO", [])
     monkeypatch.setattr(p, "ESCALA_POR_RODADA", 2)
     lidas = []
     relogio = iter(range(1000, 2000))
@@ -461,3 +465,230 @@ def test_confirmacao_por_voo_e_taxa_nao_gera_aviso(tmp_path, monkeypatch):
     ler()
     assert len(enviados) == 6 and "🔻era R$ 1.139" in enviados[4]
     assert p._ler(p.ARQ_ESTADO)["minimo"]["ida"]["preco"] == 1053   # o ≈ do Skiplagged não vira recorde
+
+
+# ---------- Vai de Promo (06/12/2026) ----------
+
+def _vps(cod, num, de, saida, para, chegada):
+    return {"marketing_carrier_code": cod, "flight_number": num, "departure": {"location": de, "date": saida + ":00"},
+            "arrival": {"location": para, "date": chegada + ":00"}}
+
+
+def _vpit(*segs):
+    return {"journeys": [{"segments": list(segs)}]}
+
+
+def _vppr(total, pix):
+    return {"total": total, "service": {"discounts": {"pix": pix}}}
+
+
+VP_IDA = {
+    "errors": [],
+    "itineraries": [[
+        _vpit(_vps("G3", "1417", "BSB", "2026-12-18T19:25", "CGH", "2026-12-18T21:15")),        # 0
+        _vpit(_vps("G3", "1419", "BSB", "2026-12-18T20:35", "CGH", "2026-12-18T22:20")),        # 1
+        _vpit(_vps("G3", "1500", "BSB", "2026-12-18T19:00", "SJK", "2026-12-18T20:40")),        # 2 fora de SP
+        _vpit(_vps("G3", "1501", "BSB", "2026-12-18T18:00", "CGH", "2026-12-18T19:40"),          # 3 com escala
+              _vps("G3", "1502", "CGH", "2026-12-18T20:30", "GRU", "2026-12-18T21:20")),
+    ]],
+    "prices": [_vppr(1051.63, 65.38), _vppr(1165.93, 72.73), _vppr(900.0, 0), {"total": "x"}],
+    # uma tarifa vale para vários voos; o mesmo voo aparece em tarifas mais caras (fica a mais barata)
+    "recommendations": [{"itineraries": [[2, 9, 0, 3]], "prices": [0]}, {"itineraries": [[0, 1]], "prices": [1]},
+                        {"itineraries": [[9]], "prices": [2]}, {"itineraries": [[1]], "prices": [3]}],
+}
+
+
+def test_vaidepromo_le_preco_do_pix_e_junta_com_o_google(monkeypatch):
+    urls = []
+    monkeypatch.setattr(p.requests, "get", lambda url, **kw: urls.append(url) or _Resp(VP_IDA))
+    vp = p.buscar_escala("vp|ida|G3")
+    assert urls == ["https://flights.vaidepromo.com.br/api/search/BSBSAO261218/1/0/0/Y/G3"]
+    assert [(v.cia, v.saida, v.de, v.para, v.preco, v.preco_cartao, v.numero, v.fonte, v.milhas) for v in vp] == [
+        ("GOL", "19:25", "BSB", "CGH", 986, 1052, "G3 1417", "vp", False),
+        ("GOL", "20:35", "BSB", "CGH", 1093, 1166, "G3 1419", "vp", False)]
+    assert vp[0].link == "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/BSBSAO261218/1/0/0/Y/"
+    p.buscar_escala("vp|volta|I8-AD")
+    assert urls[-1] == "https://i8.flights.vaidepromo.com.br/api/search/SAOBSB261220/1/0/0/Y/I8?sub_carrier=AD"
+    google = [_voo(1094, cia="GOL", saida="19:25", para="CGH", numero="G3 1417"),
+              _voo(1050, cia="GOL", saida="20:35", para="CGH", numero="G3 1419")]
+    kiwi = [p.replace(google[0], preco=1050, fonte="kiwi", link="https://www.kiwi.com/br/booking/?token=a")]
+    lista = p.juntar(google, kiwi + vp)
+    a, b = lista
+    assert (a.preco, a.fonte, a.preco_direto) == (986, "vp", 1094)    # ganhou da Kiwi: compara com o Google
+    assert (b.preco, b.fonte) == (1050, "")                          # mais caro que o Google: fica o do Google
+    linha = p._linha_voo(1, a, {})
+    assert "🏷️ Vai de Promo (Pix, cartão R$ 1.052, Google R$ 1.094)" in linha and "vaidepromo.com.br" in linha
+    msgs = p.montar_mensagens(lista, lista, {})
+    assert "🏷️ = mais barato na Vai de Promo" in msgs[1] and "(CGH)🏷️" in msgs[0] and "com milhas" not in msgs[1]
+    com_milhas = [p.replace(a, milhas=True)]
+    assert "Vai de Promo com milhas (Pix" in p._linha_voo(1, com_milhas[0], {})
+    assert "\"Com milhas\"" in p.montar_mensagens(com_milhas, com_milhas, {})[1]
+
+
+def test_vaidepromo_erro_vira_runtimeerror(monkeypatch):
+    monkeypatch.setattr(p.time, "sleep", lambda s: None)
+
+    class R(_Resp):
+        status_code = 503
+    monkeypatch.setattr(p.requests, "get", lambda url, **kw: R(
+        {"errors": ["Worker search capacity temporarily unavailable"], "recommendations": []}))
+    try:
+        p.buscar_escala("vp|ida|WK-G3")
+        raise AssertionError("devia falhar")
+    except RuntimeError as e:
+        assert "vp|ida|WK-G3" in str(e) and "503" in str(e) and "capacity" in str(e)
+    monkeypatch.setattr(p.requests, "get", lambda url, **kw: _Resp({"detail": "not found"}))
+    try:
+        p.buscar_escala("vp|ida|G3")
+        raise AssertionError("devia falhar")
+    except RuntimeError as e:
+        assert "vp|ida|G3" in str(e)
+
+
+def test_vaidepromo_e_relida_toda_leitura_fora_do_rodizio(monkeypatch):
+    monkeypatch.setattr(p.time, "sleep", lambda s: None)
+    monkeypatch.setattr(p, "ESCALA_IDA", ["CWB", "POA", "FLN"])
+    monkeypatch.setattr(p, "ESCALA_VOLTA", [])
+    monkeypatch.setattr(p, "SKIPLAGGED", False)
+    monkeypatch.setattr(p, "KIWI", False)
+    monkeypatch.setattr(p, "PASSAGENSPROMO", False)
+    monkeypatch.setattr(p, "VAIDEPROMO", ["G3", "I8-AD"])
+    monkeypatch.setattr(p, "ESCALA_POR_RODADA", 1)
+    lidas = []
+
+    def falsa(chave):
+        lidas.append(chave)
+        if chave == "vp|volta|I8-AD":
+            return [_voo(700, cia="Azul", saida="23:15", de="VCP", para="BSB", fonte="vp")]
+        if chave == "vp|ida|G3":
+            return [_voo(986, cia="GOL", saida="19:25", para="CGH", fonte="vp")]
+        return []
+    monkeypatch.setattr(p, "buscar_escala", falsa)
+    tmp = {}
+    ida, volta = p.atualizar_escalas(tmp)
+    assert lidas[:4] == ["vp|ida|G3", "vp|ida|I8-AD", "vp|volta|G3", "vp|volta|I8-AD"] and len(lidas) == 7
+    assert [v.preco for v in ida] == [986] and [v.preco for v in volta] == [700]   # cada uma no seu sentido
+    lidas.clear()
+    p.atualizar_escalas(tmp)
+    assert len(lidas) == 5 and lidas[:4] == ["vp|ida|G3", "vp|ida|I8-AD", "vp|volta|G3", "vp|volta|I8-AD"]
+
+
+# ---------- revisão wf_32bcdbf9-14d (06/12/2026) e Passagens Promo ----------
+
+def _vppr_tarifa(total, pix, card, pcod, family, fare_basis="X1", breakdown=None):
+    return {"total": total, "pcod": pcod, "service": {"discounts": {"pix": pix, "card": card}},
+            "unitary": {"ADT": {"journeys": [{"segments": [{"family_code": family, "fare_basis": fare_basis}],
+                                              "breakdown": breakdown or {}}]}}}
+
+
+def test_vaidepromo_milhas_pela_tarifa_e_desconto_do_cartao():
+    it = _vpit(_vps("LA", "3608", "GRU", "2026-12-20T21:00", "BSB", "2026-12-20T22:45"))
+    def um(pr):
+        return p.extrair_vaidepromo({"itineraries": [[it]], "prices": [pr],
+                                     "recommendations": [{"itineraries": [[0]], "prices": [0]}]}, volta=True)[0]
+    wk = um(_vppr_tarifa(1314.38, 73.07, 48.71, "WK", "1", "XJEX0N1"))     # WK vende a tarifa comum da cia
+    assert (wk.preco, wk.preco_cartao, wk.milhas) == (1241, 1266, False)
+    assert um(_vppr_tarifa(1338.93, 97.74, 0, "I8", "I8")).milhas           # família = fornecedor de milhas
+    assert um(_vppr_tarifa(1000, 50, 0, "CK", "LI", "SMILES_CLUB")).milhas
+    assert um(_vppr_tarifa(1000, 50, 0, "TS", "LI", breakdown={"milesWithoutClub": 62400})).milhas
+    assert not um(_vppr_tarifa(1000, 50, None, "LA", "LA")).milhas           # a própria cia nunca é milhas
+
+
+def test_vaidepromo_tem_metade_do_tempo_e_pula_servidor_fora(monkeypatch):
+    monkeypatch.setattr(p.time, "sleep", lambda s: None)
+    monkeypatch.setattr(p, "ESCALA_IDA", ["CWB", "POA"])
+    monkeypatch.setattr(p, "ESCALA_VOLTA", [])
+    monkeypatch.setattr(p, "SKIPLAGGED", False)
+    monkeypatch.setattr(p, "KIWI", False)
+    monkeypatch.setattr(p, "PASSAGENSPROMO", False)
+    monkeypatch.setattr(p, "VAIDEPROMO", ["G3", "I8-G3", "I8-AD", "AD"])
+    relogio = {"t": 0.0}
+    monkeypatch.setattr(p.time, "monotonic", lambda: relogio["t"])
+    lidas = []
+
+    def falsa(chave):
+        lidas.append(chave)
+        if chave.startswith("vp|") and p.host_vp(chave) == "i8.flights":
+            relogio["t"] += 17                       # servidor travado: timeout
+            raise p.HostFora(chave + ": ReadTimeout")
+        relogio["t"] += 1
+        return []
+    monkeypatch.setattr(p, "buscar_escala", falsa)
+    tmp = {}
+    p.atualizar_escalas(tmp, orcamento_s=60)
+    # o 1º timeout no i8 pula as outras buscas do mesmo servidor; o rodízio roda depois
+    assert lidas == ["vp|ida|G3", "vp|ida|I8-G3", "vp|ida|AD", "vp|volta|G3", "vp|volta|AD", "ida|CWB", "ida|POA"]
+    # Vai de Promo lenta: no máximo metade do tempo; as que ficaram sem busca vão primeiro na próxima leitura
+    lidas.clear()
+    monkeypatch.setattr(p, "buscar_escala", lambda k: lidas.append(k) or relogio.__setitem__("t", relogio["t"] + 12)
+                        or [])
+    p.atualizar_escalas(tmp, orcamento_s=60)
+    assert [k for k in lidas if k.startswith("vp|")] == ["vp|ida|I8-AD", "vp|volta|I8-G3", "vp|volta|I8-AD"]
+    assert any(not k.startswith("vp|") for k in lidas)                     # o rodízio teve a outra metade
+
+
+def test_mais_barata_do_dia_da_agencia_tem_marca_e_nota():
+    google = [_voo(631, cia="GOL", saida="06:10", de="CGH", para="BSB", numero="G3 1400"),
+              _voo(707, cia="GOL", saida="21:55", de="GRU", para="BSB", numero="G3 1462")]
+    vp = [_voo(573, cia="GOL", saida="06:10", de="CGH", para="BSB", numero="G3 1400", fonte="vp",
+               link=p.url_vaidepromo("SAO", "BSB", "2026-12-20"), preco_cartao=608)]
+    volta = p.juntar(google, vp)
+    ida = [_voo(1094, cia="GOL", saida="19:25", para="CGH", numero="G3 1417")]
+    msgs = p.montar_mensagens(ida, volta, {})
+    linha = [x for x in msgs[2].split("\n") if x.startswith("Mais barata do dia")][0]
+    assert "🏷️ Vai de Promo (Pix, cartão R$ 608, Google R$ 631)" in linha and "vaidepromo.com.br" in linha
+    assert "🏷️ = mais barato na Vai de Promo" in msgs[2]
+    assert "🛒 abre o site da agência" not in msgs[0]           # nenhuma combinação da 1ª mensagem é de agência
+    volta2 = p.juntar(google, [p.replace(vp[0], saida="21:55", de="GRU", numero="G3 1462", preco=639)])
+    assert "Com 🏷️/🎫/🥝 o 🛒 abre o site da agência" in p.montar_mensagens(ida, volta2, {})[0]
+
+
+def _ppf(cod, num, de, hora, para, hora2, total, dia=18):
+    def ponto(iata, h):
+        return {"iata": iata, "date": {"year": 2026, "month": 12, "day": dia},
+                "time": {"hour": int(h[:2]), "minute": int(h[3:])}}
+    seg = {"flightNumber": num, "marketingAirline": {"iata": cod}, "departure": ponto(de, hora),
+           "destination": ponto(para, hora2)}
+    return {"price": {"total": total}, "journey": {"segments": [seg]}}
+
+
+PP_IDA = {"totalFlightsCount": 4, "flights": [
+    _ppf("G3", "1417", "BSB", "19:25", "CGH", "21:15", 1058.94),
+    _ppf("AD", "4525", "BSB", "19:20", "VCP", "21:00", 1816.22),
+    _ppf("G3", "2117", "BSB", "19:10", "SJK", "20:50", 900.0),                 # fora de SP
+    {"price": {"total": "x"}, "journey": None},                                # malformado
+]}
+
+
+def test_passagenspromo_espera_a_busca_terminar(monkeypatch):
+    monkeypatch.setattr(p.time, "sleep", lambda s: None)
+    respostas = []
+
+    class S:
+        def __init__(self):
+            self.headers = {}
+
+        def post(self, url, **kw):
+            respostas.append(url)
+            if url.endswith("/search"):
+                assert kw["json"]["departureStation"] == "BSB" and kw["json"]["arrivalStation"] == "SAO"
+                return _Resp({"searchKey": "k1"})
+            return _Resp(lotes.pop(0))
+    monkeypatch.setattr(p.requests, "Session", S)
+    parcial = {"totalFlightsCount": 1, "flights": PP_IDA["flights"][:1]}
+    lotes = [parcial, PP_IDA, PP_IDA]
+    vs = p.buscar_escala("pp|ida")
+    assert [(v.cia, v.saida, v.para, v.preco, v.numero, v.fonte) for v in vs] == [
+        ("GOL", "19:25", "CGH", 1059, "G3 1417", "pp"), ("Azul", "19:20", "VCP", 1816, "AD 4525", "pp")]
+    assert vs[0].link.startswith("https://app.passagenspromo.com.br/loja/flight-list?departureDate=2026-12-18")
+    assert len(respostas) == 4                                  # criou a busca e leu até o total parar de crescer
+    lotes = [parcial, PP_IDA, {"totalFlightsCount": 9, "flights": PP_IDA["flights"]}, PP_IDA]
+    try:                                                        # nunca estabilizou: resultado parcial não entra
+        p.buscar_escala("pp|ida")
+        raise AssertionError("devia falhar")
+    except RuntimeError as e:
+        assert "pp|ida" in str(e)
+    google = [_voo(1094, cia="GOL", saida="19:25", para="CGH", numero="G3 1417")]
+    a = p.juntar(google, vs)[0]
+    assert "🎫 Passagens Promo (Google R$ 1.094)" in p._linha_voo(1, a, {})
+    assert "🎫 = mais barato na Passagens Promo" in p.montar_mensagens([a], [a], {})[1]
