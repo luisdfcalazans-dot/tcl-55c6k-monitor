@@ -2,12 +2,12 @@
  "enviado": {
   "cmp": {
    "ida|Azul|05:00|BSB|VCP": 851,
-   "ida|Azul|19:20|BSB|VCP": 1555,
+   "ida|Azul|19:20|BSB|VCP": 1524,
    "ida|GOL|19:25|BSB|CGH": 977,
    "ida|GOL|20:35|BSB|CGH": 1077,
    "ida|GOL|21:35|BSB|GRU": "US29000",
    "ida|LATAM|18:40|BSB|CGH": "US28100",
-   "ida|LATAM|19:30|BSB|CGH": 1803,
+   "ida|LATAM|19:30|BSB|CGH": 1691,
    "ida|LATAM|20:30|BSB|GRU": 1246,
    "ida|LATAM|20:45|BSB|VCP": "US22000",
    "volta|Azul|18:00|VCP|BSB": 933,
@@ -630,7 +630,7 @@
     "paradas": 0,
     "preco": 1246,
     "preco_cartao": null,
-    "preco_direto": 1636,
+    "preco_direto": 1633,
     "preco_usd": null,
     "saida": "20:30",
     "trechos": []
@@ -750,25 +750,42 @@
     ]
    },
    {
-    "bilhete_ate": "",
+    "bilhete_ate": "CWB",
     "bilhete_nome": "",
     "chegada": "21:00",
     "cia": "Azul",
     "data": "2026-12-18",
     "de": "BSB",
     "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/BSBSAO261218/1/0/0/Y/",
+    "fonte": "",
+    "link": "",
     "milhas": false,
     "numero": "AD 4525",
     "para": "VCP",
     "paradas": 0,
-    "preco": 1555,
-    "preco_cartao": 1648,
+    "preco": 1524,
+    "preco_cartao": null,
     "preco_direto": 1822,
     "preco_usd": null,
     "saida": "19:20",
-    "trechos": []
+    "trechos": [
+     {
+      "chegada": "21:00",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "AD 4525",
+      "para": "VCP",
+      "saida": "19:20"
+     },
+     {
+      "chegada": "00:05",
+      "data": "2026-12-18",
+      "de": "VCP",
+      "numero": "AD 2865",
+      "para": "CWB",
+      "saida": "23:05"
+     }
+    ]
    },
    {
     "bilhete_ate": "UDI",
@@ -997,7 +1014,7 @@
     "paradas": 0,
     "preco": 1627,
     "preco_cartao": 1659,
-    "preco_direto": 1635,
+    "preco_direto": 1633,
     "preco_usd": null,
     "saida": "17:05",
     "trechos": []
@@ -1041,6 +1058,44 @@
     ]
    },
    {
+    "bilhete_ate": "RAO",
+    "bilhete_nome": "",
+    "chegada": "21:10",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3021",
+    "para": "CGH",
+    "paradas": 0,
+    "preco": 1691,
+    "preco_cartao": null,
+    "preco_direto": 1812,
+    "preco_usd": null,
+    "saida": "19:30",
+    "trechos": [
+     {
+      "chegada": "21:10",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "LA 3021",
+      "para": "CGH",
+      "saida": "19:30"
+     },
+     {
+      "chegada": "15:20",
+      "data": "2026-12-19",
+      "de": "CGH",
+      "numero": "LA 3784",
+      "para": "RAO",
+      "saida": "14:20"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "",
     "bilhete_nome": "",
     "chegada": "19:00",
@@ -1059,27 +1114,6 @@
     "preco_direto": 1812,
     "preco_usd": null,
     "saida": "17:15",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "21:10",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/BSBSAO261218/1/0/0/Y/",
-    "milhas": true,
-    "numero": "LA 3021",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 1803,
-    "preco_cartao": 1947,
-    "preco_direto": 1812,
-    "preco_usd": null,
-    "saida": "19:30",
     "trechos": []
    },
    {
@@ -1207,12 +1241,12 @@
   ],
   "precos": {
    "ida|Azul|05:00|BSB|VCP": 851,
-   "ida|Azul|19:20|BSB|VCP": 1555,
+   "ida|Azul|19:20|BSB|VCP": 1524,
    "ida|GOL|19:25|BSB|CGH": 977,
    "ida|GOL|20:35|BSB|CGH": 1077,
    "ida|GOL|21:35|BSB|GRU": 1641,
    "ida|LATAM|18:40|BSB|CGH": 1590,
-   "ida|LATAM|19:30|BSB|CGH": 1803,
+   "ida|LATAM|19:30|BSB|CGH": 1691,
    "ida|LATAM|20:30|BSB|GRU": 1246,
    "ida|LATAM|20:45|BSB|VCP": 1245,
    "volta|Azul|18:00|VCP|BSB": 933,
@@ -1225,7 +1259,7 @@
    "volta|LATAM|21:00|GRU|BSB": 1241,
    "volta|LATAM|23:40|GRU|BSB": 1241
   },
-  "quando": "2026-12-06T19:04:07-03:00",
+  "quando": "2026-12-06T19:11:30-03:00",
   "volta": [
    {
     "bilhete_ate": "",
@@ -2193,7 +2227,7 @@
   "ida|GOL|20:35|BSB|CGH": 1077,
   "ida|GOL|21:35|BSB|GRU": "US29000",
   "ida|LATAM|18:40|BSB|CGH": "US28100",
-  "ida|LATAM|19:30|BSB|CGH": 1803,
+  "ida|LATAM|19:30|BSB|CGH": 1691,
   "ida|LATAM|20:30|BSB|GRU": 1246,
   "ida|LATAM|20:45|BSB|VCP": "US22000",
   "volta|Azul|18:00|VCP|BSB": 933,
