@@ -2,7 +2,7 @@
  "enviado": {
   "cmp": {
    "ida|Azul|05:00|BSB|VCP": 851,
-   "ida|Azul|19:20|BSB|VCP": 1633,
+   "ida|Azul|19:20|BSB|VCP": 1813,
    "ida|GOL|19:25|BSB|CGH": 1632,
    "ida|GOL|20:35|BSB|CGH": 1632,
    "ida|GOL|21:35|BSB|GRU": "US29000",
@@ -410,16 +410,16 @@
     "cia": "Azul",
     "data": "2026-12-18",
     "de": "BSB",
-    "duracao": "1 h 40 min",
-    "fonte": "",
-    "link": "",
+    "duracao": "",
+    "fonte": "pp",
+    "link": "https://app.passagenspromo.com.br/loja/flight-list?departureDate=2026-12-18&returnDate=&isRoundTrip=false&adultsCount=1&infantCount=0&childCount=0&teenagerCount=0&departureIata=BSB&arrivalIata=SAO&isDepartureIataCity=false&isArrivalIataCity=true&departureName=BSB&departureCity=BSB&arrivalName=SAO&arrivalCity=SAO&source=f",
     "milhas": false,
     "numero": "AD 4696",
     "para": "VCP",
     "paradas": 0,
-    "preco": 1430,
+    "preco": 1427,
     "preco_cartao": null,
-    "preco_direto": null,
+    "preco_direto": 1430,
     "preco_usd": null,
     "saida": "16:45",
     "trechos": []
@@ -999,44 +999,6 @@
     "trechos": []
    },
    {
-    "bilhete_ate": "POA",
-    "bilhete_nome": "",
-    "chegada": "21:00",
-    "cia": "Azul",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "AD 4525",
-    "para": "VCP",
-    "paradas": 0,
-    "preco": 1633,
-    "preco_cartao": null,
-    "preco_direto": 1822,
-    "preco_usd": null,
-    "saida": "19:20",
-    "trechos": [
-     {
-      "chegada": "21:00",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "AD 4525",
-      "para": "VCP",
-      "saida": "19:20"
-     },
-     {
-      "chegada": "00:15",
-      "data": "2026-12-18",
-      "de": "VCP",
-      "numero": "AD 2680",
-      "para": "POA",
-      "saida": "22:35"
-     }
-    ]
-   },
-   {
     "bilhete_ate": "VIX",
     "bilhete_nome": "Vitória",
     "chegada": "23:10",
@@ -1193,6 +1155,44 @@
     "trechos": []
    },
    {
+    "bilhete_ate": "FLN",
+    "bilhete_nome": "",
+    "chegada": "21:00",
+    "cia": "Azul",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "AD 4525",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1813,
+    "preco_cartao": null,
+    "preco_direto": 1822,
+    "preco_usd": null,
+    "saida": "19:20",
+    "trechos": [
+     {
+      "chegada": "21:00",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "AD 4525",
+      "para": "VCP",
+      "saida": "19:20"
+     },
+     {
+      "chegada": "23:55",
+      "data": "2026-12-18",
+      "de": "VCP",
+      "numero": "AD 4368",
+      "para": "FLN",
+      "saida": "22:40"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "SSA",
     "bilhete_nome": "Salvador",
     "chegada": "20:50",
@@ -1292,7 +1292,7 @@
   ],
   "precos": {
    "ida|Azul|05:00|BSB|VCP": 851,
-   "ida|Azul|19:20|BSB|VCP": 1633,
+   "ida|Azul|19:20|BSB|VCP": 1813,
    "ida|GOL|19:25|BSB|CGH": 1632,
    "ida|GOL|20:35|BSB|CGH": 1632,
    "ida|GOL|21:35|BSB|GRU": 1641,
@@ -1310,7 +1310,7 @@
    "volta|LATAM|21:00|GRU|BSB": 1534,
    "volta|LATAM|23:40|GRU|BSB": 1386
   },
-  "quando": "2026-12-07T01:57:49-03:00",
+  "quando": "2026-12-07T02:17:48-03:00",
   "volta": [
    {
     "bilhete_ate": "",
@@ -1604,8 +1604,8 @@
     "numero": "AD 5007",
     "para": "BSB",
     "paradas": 0,
-    "preco": 1224,
-    "preco_cartao": 1305,
+    "preco": 1221,
+    "preco_cartao": 1294,
     "preco_direto": 1429,
     "preco_usd": null,
     "saida": "13:15",
