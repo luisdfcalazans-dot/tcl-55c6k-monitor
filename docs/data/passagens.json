@@ -2,7 +2,7 @@
  "enviado": {
   "cmp": {
    "ida|Azul|19:20|BSB|VCP": 1249,
-   "ida|GOL|11:45|BSB|GRU": "US17200",
+   "ida|GOL|11:45|BSB|GRU": 969,
    "ida|GOL|19:25|BSB|CGH": 1632,
    "ida|GOL|20:35|BSB|CGH": 1632,
    "ida|GOL|21:35|BSB|GRU": "US32900",
@@ -23,7 +23,7 @@
   "ida": [
    {
     "bilhete_ate": "CNF",
-    "bilhete_nome": "Belo Horizonte",
+    "bilhete_nome": "",
     "chegada": "13:30",
     "cia": "GOL",
     "data": "2026-12-18",
@@ -35,10 +35,10 @@
     "numero": "G3 1457",
     "para": "GRU",
     "paradas": 0,
-    "preco": 973,
+    "preco": 969,
     "preco_cartao": null,
     "preco_direto": 1633,
-    "preco_usd": 17200,
+    "preco_usd": null,
     "saida": "11:45",
     "trechos": [
      {
@@ -962,6 +962,44 @@
     ]
    },
    {
+    "bilhete_ate": "CWB",
+    "bilhete_nome": "",
+    "chegada": "08:25",
+    "cia": "Azul",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "AD 6015",
+    "para": "CGH",
+    "paradas": 0,
+    "preco": 1595,
+    "preco_cartao": null,
+    "preco_direto": 1812,
+    "preco_usd": null,
+    "saida": "06:40",
+    "trechos": [
+     {
+      "chegada": "08:25",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "AD 6015",
+      "para": "CGH",
+      "saida": "06:40"
+     },
+     {
+      "chegada": "11:40",
+      "data": "2026-12-18",
+      "de": "CGH",
+      "numero": "AD 6408",
+      "para": "CWB",
+      "saida": "10:35"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "UDI",
     "bilhete_nome": "Uberlândia",
     "chegada": "15:10",
@@ -1034,6 +1072,44 @@
       "numero": "LA 3210",
       "para": "UDI",
       "saida": "17:30"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "CWB",
+    "bilhete_nome": "",
+    "chegada": "18:35",
+    "cia": "Azul",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "AD 6017",
+    "para": "CGH",
+    "paradas": 0,
+    "preco": 1595,
+    "preco_cartao": null,
+    "preco_direto": 1812,
+    "preco_usd": null,
+    "saida": "16:50",
+    "trechos": [
+     {
+      "chegada": "18:35",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "AD 6017",
+      "para": "CGH",
+      "saida": "16:50"
+     },
+     {
+      "chegada": "22:20",
+      "data": "2026-12-18",
+      "de": "CGH",
+      "numero": "AD 6028",
+      "para": "CWB",
+      "saida": "21:20"
      }
     ]
    },
@@ -1154,27 +1230,6 @@
    {
     "bilhete_ate": "",
     "bilhete_nome": "",
-    "chegada": "08:25",
-    "cia": "Azul",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/BSBSAO261218/1/0/0/Y/",
-    "milhas": false,
-    "numero": "AD 6015",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 1631,
-    "preco_cartao": 1729,
-    "preco_direto": 1812,
-    "preco_usd": null,
-    "saida": "06:40",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
     "chegada": "13:25",
     "cia": "Azul",
     "data": "2026-12-18",
@@ -1191,27 +1246,6 @@
     "preco_direto": 1812,
     "preco_usd": null,
     "saida": "11:35",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "18:35",
-    "cia": "Azul",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/BSBSAO261218/1/0/0/Y/",
-    "milhas": false,
-    "numero": "AD 6017",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 1631,
-    "preco_cartao": 1729,
-    "preco_direto": 1812,
-    "preco_usd": null,
-    "saida": "16:50",
     "trechos": []
    },
    {
@@ -1486,7 +1520,7 @@
   ],
   "precos": {
    "ida|Azul|19:20|BSB|VCP": 1249,
-   "ida|GOL|11:45|BSB|GRU": 973,
+   "ida|GOL|11:45|BSB|GRU": 969,
    "ida|GOL|19:25|BSB|CGH": 1632,
    "ida|GOL|20:35|BSB|CGH": 1632,
    "ida|GOL|21:35|BSB|GRU": 1861,
@@ -1504,7 +1538,7 @@
    "volta|GOL|21:55|GRU|BSB": 1233,
    "volta|LATAM|21:00|GRU|BSB": 1516
   },
-  "quando": "2026-12-07T11:56:11-03:00",
+  "quando": "2026-12-07T12:16:58-03:00",
   "volta": [
    {
     "bilhete_ate": "",
