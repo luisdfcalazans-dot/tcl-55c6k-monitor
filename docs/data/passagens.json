@@ -13,7 +13,7 @@
    "volta|Azul|08:10|VCP|BSB": 850,
    "volta|Azul|18:00|VCP|BSB": 1248,
    "volta|Azul|22:10|VCP|BSB": 1248,
-   "volta|Azul|23:15|VCP|BSB": 850,
+   "volta|Azul|23:15|VCP|BSB": 1248,
    "volta|GOL|18:00|VCP|BSB": "US15900",
    "volta|GOL|20:25|CGH|BSB": "US25200",
    "volta|GOL|21:55|GRU|BSB": "US24700",
@@ -37,7 +37,7 @@
     "paradas": 0,
     "preco": 851,
     "preco_cartao": 890,
-    "preco_direto": 1430,
+    "preco_direto": 1497,
     "preco_usd": null,
     "saida": "05:00",
     "trechos": []
@@ -58,7 +58,7 @@
     "paradas": 0,
     "preco": 851,
     "preco_cartao": 890,
-    "preco_direto": 1430,
+    "preco_direto": 1497,
     "preco_usd": null,
     "saida": "06:05",
     "trechos": []
@@ -194,6 +194,44 @@
     ]
    },
    {
+    "bilhete_ate": "GIG",
+    "bilhete_nome": "",
+    "chegada": "10:05",
+    "cia": "Azul",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "AD 4048",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1184,
+    "preco_cartao": null,
+    "preco_direto": 1497,
+    "preco_usd": null,
+    "saida": "08:25",
+    "trechos": [
+     {
+      "chegada": "10:05",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "AD 4048",
+      "para": "VCP",
+      "saida": "08:25"
+     },
+     {
+      "chegada": "16:20",
+      "data": "2026-12-18",
+      "de": "VCP",
+      "numero": "AD 4037",
+      "para": "GIG",
+      "saida": "15:15"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "",
     "bilhete_nome": "",
     "chegada": "10:45",
@@ -255,27 +293,6 @@
    {
     "bilhete_ate": "",
     "bilhete_nome": "",
-    "chegada": "10:05",
-    "cia": "Azul",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/BSBSAO261218/1/0/0/Y/",
-    "milhas": false,
-    "numero": "AD 4048",
-    "para": "VCP",
-    "paradas": 0,
-    "preco": 1249,
-    "preco_cartao": 1324,
-    "preco_direto": 1430,
-    "preco_usd": null,
-    "saida": "08:25",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
     "chegada": "12:05",
     "cia": "Azul",
     "data": "2026-12-18",
@@ -289,7 +306,7 @@
     "paradas": 0,
     "preco": 1249,
     "preco_cartao": 1324,
-    "preco_direto": 1430,
+    "preco_direto": 1497,
     "preco_usd": null,
     "saida": "10:25",
     "trechos": []
@@ -310,7 +327,7 @@
     "paradas": 0,
     "preco": 1249,
     "preco_cartao": 1324,
-    "preco_direto": 1430,
+    "preco_direto": 1497,
     "preco_usd": null,
     "saida": "13:15",
     "trechos": []
@@ -331,7 +348,7 @@
     "paradas": 0,
     "preco": 1249,
     "preco_cartao": 1324,
-    "preco_direto": 1430,
+    "preco_direto": 1497,
     "preco_usd": null,
     "saida": "16:45",
     "trechos": []
@@ -681,7 +698,7 @@
     "paradas": 0,
     "preco": 1524,
     "preco_cartao": null,
-    "preco_direto": 1822,
+    "preco_direto": 1907,
     "preco_usd": null,
     "saida": "19:20",
     "trechos": [
@@ -1184,14 +1201,14 @@
    "volta|Azul|08:10|VCP|BSB": 850,
    "volta|Azul|18:00|VCP|BSB": 1248,
    "volta|Azul|22:10|VCP|BSB": 1248,
-   "volta|Azul|23:15|VCP|BSB": 850,
+   "volta|Azul|23:15|VCP|BSB": 1248,
    "volta|GOL|18:00|VCP|BSB": 899,
    "volta|GOL|20:25|CGH|BSB": 1426,
    "volta|GOL|21:55|GRU|BSB": 1397,
    "volta|LATAM|21:00|GRU|BSB": 1352,
    "volta|LATAM|23:40|GRU|BSB": 1386
   },
-  "quando": "2026-12-07T07:04:50-03:00",
+  "quando": "2026-12-07T07:54:29-03:00",
   "volta": [
    {
     "bilhete_ate": "",
@@ -1209,30 +1226,9 @@
     "paradas": 0,
     "preco": 850,
     "preco_cartao": 889,
-    "preco_direto": 1429,
+    "preco_direto": 1496,
     "preco_usd": null,
     "saida": "08:10",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "00:50",
-    "cia": "Azul",
-    "data": "2026-12-20",
-    "de": "VCP",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
-    "milhas": true,
-    "numero": "AD 6595",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 850,
-    "preco_cartao": 889,
-    "preco_direto": 1429,
-    "preco_usd": null,
-    "saida": "23:15",
     "trechos": []
    },
    {
@@ -1346,6 +1342,44 @@
       "numero": "LA 3722",
       "para": "CNF",
       "saida": "14:40"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "PMW",
+    "bilhete_nome": "",
+    "chegada": "08:45",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "CGH",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3712",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1058,
+    "preco_cartao": null,
+    "preco_direto": 1840,
+    "preco_usd": null,
+    "saida": "07:00",
+    "trechos": [
+     {
+      "chegada": "08:45",
+      "data": "2026-12-20",
+      "de": "CGH",
+      "numero": "LA 3712",
+      "para": "BSB",
+      "saida": "07:00"
+     },
+     {
+      "chegada": "14:00",
+      "data": "2026-12-20",
+      "de": "BSB",
+      "numero": "LA 9018",
+      "para": "PMW",
+      "saida": "12:40"
      }
     ]
    },
@@ -1487,7 +1521,7 @@
     "paradas": 0,
     "preco": 1248,
     "preco_cartao": 1323,
-    "preco_direto": 1429,
+    "preco_direto": 1496,
     "preco_usd": null,
     "saida": "13:15",
     "trechos": []
@@ -1508,7 +1542,7 @@
     "paradas": 0,
     "preco": 1248,
     "preco_cartao": 1323,
-    "preco_direto": 1429,
+    "preco_direto": 1496,
     "preco_usd": null,
     "saida": "18:00",
     "trechos": []
@@ -1529,9 +1563,30 @@
     "paradas": 0,
     "preco": 1248,
     "preco_cartao": 1323,
-    "preco_direto": 1429,
+    "preco_direto": 1496,
     "preco_usd": null,
     "saida": "22:10",
+    "trechos": []
+   },
+   {
+    "bilhete_ate": "",
+    "bilhete_nome": "",
+    "chegada": "00:50",
+    "cia": "Azul",
+    "data": "2026-12-20",
+    "de": "VCP",
+    "duracao": "",
+    "fonte": "vp",
+    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
+    "milhas": false,
+    "numero": "AD 6595",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1248,
+    "preco_cartao": 1323,
+    "preco_direto": 1496,
+    "preco_usd": null,
+    "saida": "23:15",
     "trechos": []
    },
    {
@@ -2153,25 +2208,42 @@
     "trechos": []
    },
    {
-    "bilhete_ate": "",
+    "bilhete_ate": "PMW",
     "bilhete_nome": "",
-    "chegada": "08:45",
+    "chegada": "11:10",
     "cia": "LATAM",
     "data": "2026-12-20",
     "de": "CGH",
     "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
-    "milhas": true,
-    "numero": "LA 3712",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3609",
     "para": "BSB",
     "paradas": 0,
-    "preco": 1831,
-    "preco_cartao": 1974,
+    "preco": 1701,
+    "preco_cartao": null,
     "preco_direto": 1840,
     "preco_usd": null,
-    "saida": "07:00",
-    "trechos": []
+    "saida": "09:25",
+    "trechos": [
+     {
+      "chegada": "11:10",
+      "data": "2026-12-20",
+      "de": "CGH",
+      "numero": "LA 3609",
+      "para": "BSB",
+      "saida": "09:25"
+     },
+     {
+      "chegada": "14:00",
+      "data": "2026-12-20",
+      "de": "BSB",
+      "numero": "LA 9018",
+      "para": "PMW",
+      "saida": "12:40"
+     }
+    ]
    },
    {
     "bilhete_ate": "",
@@ -2192,27 +2264,6 @@
     "preco_direto": 1840,
     "preco_usd": null,
     "saida": "08:15",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "11:10",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "CGH",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
-    "milhas": true,
-    "numero": "LA 3609",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1831,
-    "preco_cartao": 1974,
-    "preco_direto": 1840,
-    "preco_usd": null,
-    "saida": "09:25",
     "trechos": []
    },
    {
