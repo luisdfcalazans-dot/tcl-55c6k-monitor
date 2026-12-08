@@ -12,13 +12,13 @@
    "ida|LATAM|20:45|BSB|VCP": 1231,
    "volta|Azul|08:10|VCP|BSB": 842,
    "volta|Azul|18:00|VCP|BSB": 1107,
-   "volta|Azul|20:20|CGH|BSB": 1498,
    "volta|Azul|22:10|VCP|BSB": 1107,
    "volta|Azul|23:15|VCP|BSB": 842,
    "volta|GOL|18:00|VCP|BSB": "US16000",
    "volta|GOL|20:25|CGH|BSB": "US25200",
    "volta|GOL|21:55|GRU|BSB": "US21700",
-   "volta|LATAM|21:00|CGH|BSB": "US20800"
+   "volta|LATAM|21:00|CGH|BSB": "US20800",
+   "volta|LATAM|23:40|GRU|BSB": 1240
   },
   "ida": [
    {
@@ -58,12 +58,12 @@
       "saida": "14:35"
      },
      {
-      "chegada": "17:25",
+      "chegada": "18:30",
       "data": "2026-12-18",
       "de": "GIG",
-      "numero": "G3 2082",
+      "numero": "G3 2026",
       "para": "CNF",
-      "saida": "16:15"
+      "saida": "17:20"
      }
     ]
    },
@@ -601,7 +601,7 @@
     "paradas": 0,
     "preco": 1432,
     "preco_cartao": null,
-    "preco_direto": 1566,
+    "preco_direto": 1633,
     "preco_usd": null,
     "saida": "06:45",
     "trechos": [
@@ -711,12 +711,12 @@
       "saida": "13:25"
      },
      {
-      "chegada": "17:35",
+      "chegada": "20:50",
       "data": "2026-12-18",
       "de": "CGH",
-      "numero": "G3 1314",
+      "numero": "G3 1318",
       "para": "CNF",
-      "saida": "16:15"
+      "saida": "19:30"
      }
     ]
    },
@@ -1187,12 +1187,12 @@
       "saida": "08:50"
      },
      {
-      "chegada": "18:30",
+      "chegada": "16:55",
       "data": "2026-12-18",
       "de": "CGH",
-      "numero": "G3 1634",
+      "numero": "G3 1632",
       "para": "SSA",
-      "saida": "16:05"
+      "saida": "14:30"
      }
     ]
    },
@@ -1225,12 +1225,20 @@
       "saida": "09:50"
      },
      {
-      "chegada": "18:30",
+      "chegada": "13:55",
       "data": "2026-12-18",
       "de": "CGH",
-      "numero": "G3 1634",
+      "numero": "G3 1310",
+      "para": "CNF",
+      "saida": "12:35"
+     },
+     {
+      "chegada": "20:35",
+      "data": "2026-12-18",
+      "de": "CNF",
+      "numero": "G3 1951",
       "para": "SSA",
-      "saida": "16:05"
+      "saida": "18:55"
      }
     ]
    },
@@ -1293,15 +1301,15 @@
    "ida|LATAM|20:45|BSB|VCP": 1231,
    "volta|Azul|08:10|VCP|BSB": 842,
    "volta|Azul|18:00|VCP|BSB": 1107,
-   "volta|Azul|20:20|CGH|BSB": 1498,
    "volta|Azul|22:10|VCP|BSB": 1107,
    "volta|Azul|23:15|VCP|BSB": 842,
    "volta|GOL|18:00|VCP|BSB": 905,
    "volta|GOL|20:25|CGH|BSB": 1426,
    "volta|GOL|21:55|GRU|BSB": 1228,
-   "volta|LATAM|21:00|CGH|BSB": 1177
+   "volta|LATAM|21:00|CGH|BSB": 1177,
+   "volta|LATAM|23:40|GRU|BSB": 1240
   },
-  "quando": "2026-12-07T23:09:39-03:00",
+  "quando": "2026-12-07T23:24:11-03:00",
   "volta": [
    {
     "bilhete_ate": "",
@@ -1742,6 +1750,44 @@
       "numero": "G3 1844",
       "para": "VIX",
       "saida": "13:00"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "PMW",
+    "bilhete_nome": "",
+    "chegada": "01:25",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "GRU",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 4535",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1240,
+    "preco_cartao": null,
+    "preco_direto": 1567,
+    "preco_usd": null,
+    "saida": "23:40",
+    "trechos": [
+     {
+      "chegada": "01:25",
+      "data": "2026-12-20",
+      "de": "GRU",
+      "numero": "LA 4535",
+      "para": "BSB",
+      "saida": "23:40"
+     },
+     {
+      "chegada": "10:50",
+      "data": "2026-12-22",
+      "de": "BSB",
+      "numero": "LA 3572",
+      "para": "PMW",
+      "saida": "09:35"
      }
     ]
    },
@@ -2268,27 +2314,6 @@
     "preco_direto": 1567,
     "preco_usd": null,
     "saida": "21:00",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "01:25",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "GRU",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
-    "milhas": false,
-    "numero": "LA 4535",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1555,
-    "preco_cartao": 1585,
-    "preco_direto": 1567,
-    "preco_usd": null,
-    "saida": "23:40",
     "trechos": []
    },
    {
