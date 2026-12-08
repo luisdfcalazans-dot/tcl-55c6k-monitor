@@ -2,7 +2,7 @@
  "enviado": {
   "cmp": {
    "ida|Azul|19:20|BSB|VCP": 1043,
-   "ida|GOL|06:50|BSB|CGH": "US17200",
+   "ida|GOL|06:50|BSB|CGH": 988,
    "ida|GOL|19:25|BSB|CGH": 1471,
    "ida|GOL|20:35|BSB|CGH": 1471,
    "ida|GOL|21:35|BSB|GRU": 1327,
@@ -16,14 +16,14 @@
    "volta|Azul|22:10|VCP|BSB": 1138,
    "volta|Azul|23:15|VCP|BSB": 842,
    "volta|GOL|18:00|VCP|BSB": "US15900",
-   "volta|GOL|20:25|CGH|BSB": 1499,
    "volta|GOL|21:55|GRU|BSB": "US21400",
-   "volta|LATAM|21:00|CGH|BSB": 1179
+   "volta|LATAM|21:00|CGH|BSB": 1179,
+   "volta|LATAM|23:40|GRU|BSB": 1240
   },
   "ida": [
    {
     "bilhete_ate": "UDI",
-    "bilhete_nome": "Uberlândia",
+    "bilhete_nome": "",
     "chegada": "08:35",
     "cia": "GOL",
     "data": "2026-12-18",
@@ -35,10 +35,10 @@
     "numero": "G3 1401",
     "para": "CGH",
     "paradas": 0,
-    "preco": 990,
+    "preco": 988,
     "preco_cartao": null,
     "preco_direto": 1634,
-    "preco_usd": 17200,
+    "preco_usd": null,
     "saida": "06:50",
     "trechos": [
      {
@@ -1403,7 +1403,7 @@
   ],
   "precos": {
    "ida|Azul|19:20|BSB|VCP": 1043,
-   "ida|GOL|06:50|BSB|CGH": 990,
+   "ida|GOL|06:50|BSB|CGH": 988,
    "ida|GOL|19:25|BSB|CGH": 1471,
    "ida|GOL|20:35|BSB|CGH": 1471,
    "ida|GOL|21:35|BSB|GRU": 1327,
@@ -1417,11 +1417,11 @@
    "volta|Azul|22:10|VCP|BSB": 1138,
    "volta|Azul|23:15|VCP|BSB": 842,
    "volta|GOL|18:00|VCP|BSB": 915,
-   "volta|GOL|20:25|CGH|BSB": 1499,
    "volta|GOL|21:55|GRU|BSB": 1231,
-   "volta|LATAM|21:00|CGH|BSB": 1179
+   "volta|LATAM|21:00|CGH|BSB": 1179,
+   "volta|LATAM|23:40|GRU|BSB": 1240
   },
-  "quando": "2026-12-08T11:17:01-03:00",
+  "quando": "2026-12-08T11:32:02-03:00",
   "volta": [
    {
     "bilhete_ate": "",
@@ -1505,7 +1505,7 @@
    },
    {
     "bilhete_ate": "PMW",
-    "bilhete_nome": "Palmas",
+    "bilhete_nome": "",
     "chegada": "07:35",
     "cia": "LATAM",
     "data": "2026-12-20",
@@ -1517,10 +1517,10 @@
     "numero": "LA 3237",
     "para": "BSB",
     "paradas": 0,
-    "preco": 955,
+    "preco": 953,
     "preco_cartao": null,
     "preco_direto": 1363,
-    "preco_usd": 16600,
+    "preco_usd": null,
     "saida": "06:00",
     "trechos": [
      {
@@ -1866,6 +1866,44 @@
     ]
    },
    {
+    "bilhete_ate": "PMW",
+    "bilhete_nome": "",
+    "chegada": "01:25",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "GRU",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 4535",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1240,
+    "preco_cartao": null,
+    "preco_direto": 1634,
+    "preco_usd": null,
+    "saida": "23:40",
+    "trechos": [
+     {
+      "chegada": "01:25",
+      "data": "2026-12-20",
+      "de": "GRU",
+      "numero": "LA 4535",
+      "para": "BSB",
+      "saida": "23:40"
+     },
+     {
+      "chegada": "10:50",
+      "data": "2026-12-22",
+      "de": "BSB",
+      "numero": "LA 3572",
+      "para": "PMW",
+      "saida": "09:35"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "GYN",
     "bilhete_nome": "Goiânia",
     "chegada": "07:55",
@@ -2203,44 +2241,6 @@
     "trechos": []
    },
    {
-    "bilhete_ate": "PMW",
-    "bilhete_nome": "",
-    "chegada": "01:25",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "GRU",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 4535",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1565,
-    "preco_cartao": null,
-    "preco_direto": 1634,
-    "preco_usd": null,
-    "saida": "23:40",
-    "trechos": [
-     {
-      "chegada": "01:25",
-      "data": "2026-12-20",
-      "de": "GRU",
-      "numero": "LA 4535",
-      "para": "BSB",
-      "saida": "23:40"
-     },
-     {
-      "chegada": "10:50",
-      "data": "2026-12-21",
-      "de": "BSB",
-      "numero": "LA 3572",
-      "para": "PMW",
-      "saida": "09:30"
-     }
-    ]
-   },
-   {
     "bilhete_ate": "",
     "bilhete_nome": "",
     "chegada": "14:50",
@@ -2511,16 +2511,16 @@
   "ida|LATAM|18:40|BSB|CGH": "US26200",
   "ida|LATAM|19:30|BSB|CGH": 1929,
   "ida|LATAM|20:30|BSB|GRU": "US24800",
-  "ida|LATAM|20:45|BSB|VCP": 1231,
+  "ida|LATAM|20:45|BSB|VCP": "US21700",
   "volta|Azul|08:10|VCP|BSB": 842,
   "volta|Azul|18:00|VCP|BSB": 1138,
   "volta|Azul|20:20|CGH|BSB": 1456,
   "volta|Azul|22:10|VCP|BSB": 1138,
   "volta|Azul|23:15|VCP|BSB": 842,
   "volta|GOL|18:00|VCP|BSB": "US15900",
-  "volta|GOL|20:25|CGH|BSB": 1499,
   "volta|GOL|21:55|GRU|BSB": "US21400",
-  "volta|LATAM|21:00|CGH|BSB": 1179
+  "volta|LATAM|21:00|CGH|BSB": 1179,
+  "volta|LATAM|23:40|GRU|BSB": 1240
  },
  "taxa_dolar": {
   "desde": "08/12 10:47",
