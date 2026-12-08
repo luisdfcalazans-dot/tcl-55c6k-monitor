@@ -1,7 +1,7 @@
 {
  "enviado": {
   "cmp": {
-   "ida|Azul|19:20|BSB|VCP": 1139,
+   "ida|Azul|19:20|BSB|VCP": 1043,
    "ida|GOL|05:40|BSB|GRU": "US17900",
    "ida|GOL|19:25|BSB|CGH": 1471,
    "ida|GOL|20:35|BSB|CGH": 1471,
@@ -152,6 +152,82 @@
     ]
    },
    {
+    "bilhete_ate": "NVT",
+    "bilhete_nome": "",
+    "chegada": "10:05",
+    "cia": "Azul",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "AD 4048",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1043,
+    "preco_cartao": null,
+    "preco_direto": 1364,
+    "preco_usd": null,
+    "saida": "08:25",
+    "trechos": [
+     {
+      "chegada": "10:05",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "AD 4048",
+      "para": "VCP",
+      "saida": "08:25"
+     },
+     {
+      "chegada": "15:25",
+      "data": "2026-12-18",
+      "de": "VCP",
+      "numero": "AD 4558",
+      "para": "NVT",
+      "saida": "14:15"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "NVT",
+    "bilhete_nome": "",
+    "chegada": "21:00",
+    "cia": "Azul",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "AD 4525",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1043,
+    "preco_cartao": null,
+    "preco_direto": 1364,
+    "preco_usd": null,
+    "saida": "19:20",
+    "trechos": [
+     {
+      "chegada": "21:00",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "AD 4525",
+      "para": "VCP",
+      "saida": "19:20"
+     },
+     {
+      "chegada": "07:20",
+      "data": "2026-12-19",
+      "de": "VCP",
+      "numero": "AD 4910",
+      "para": "NVT",
+      "saida": "06:10"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "",
     "bilhete_nome": "",
     "chegada": "10:45",
@@ -288,48 +364,6 @@
     "preco_direto": 1364,
     "preco_usd": null,
     "saida": "06:05",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "10:05",
-    "cia": "Azul",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/BSBSAO261218/1/0/0/Y/",
-    "milhas": false,
-    "numero": "AD 4048",
-    "para": "VCP",
-    "paradas": 0,
-    "preco": 1139,
-    "preco_cartao": 1206,
-    "preco_direto": 1364,
-    "preco_usd": null,
-    "saida": "08:25",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "21:00",
-    "cia": "Azul",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/BSBSAO261218/1/0/0/Y/",
-    "milhas": false,
-    "numero": "AD 4525",
-    "para": "VCP",
-    "paradas": 0,
-    "preco": 1139,
-    "preco_cartao": 1206,
-    "preco_direto": 1364,
-    "preco_usd": null,
-    "saida": "19:20",
     "trechos": []
    },
    {
@@ -1290,7 +1324,7 @@
    }
   ],
   "precos": {
-   "ida|Azul|19:20|BSB|VCP": 1139,
+   "ida|Azul|19:20|BSB|VCP": 1043,
    "ida|GOL|05:40|BSB|GRU": 1013,
    "ida|GOL|19:25|BSB|CGH": 1471,
    "ida|GOL|20:35|BSB|CGH": 1471,
@@ -1309,7 +1343,7 @@
    "volta|GOL|21:55|GRU|BSB": 1328,
    "volta|LATAM|21:00|CGH|BSB": 1179
   },
-  "quando": "2026-12-08T08:20:56-03:00",
+  "quando": "2026-12-08T08:30:29-03:00",
   "volta": [
    {
     "bilhete_ate": "",
