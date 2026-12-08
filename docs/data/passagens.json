@@ -6,19 +6,19 @@
    "ida|GOL|19:25|BSB|CGH": 1471,
    "ida|GOL|20:35|BSB|CGH": 1471,
    "ida|GOL|21:35|BSB|GRU": 1327,
-   "ida|LATAM|18:40|BSB|CGH": 1691,
+   "ida|LATAM|18:40|BSB|CGH": "US26500",
    "ida|LATAM|19:30|BSB|CGH": 1929,
    "ida|LATAM|20:30|BSB|GRU": "US24400",
-   "ida|LATAM|20:45|BSB|VCP": 1364,
+   "ida|LATAM|20:45|BSB|VCP": "US21900",
    "volta|Azul|08:10|VCP|BSB": 842,
    "volta|Azul|18:00|VCP|BSB": 1138,
-   "volta|Azul|20:20|CGH|BSB": 1513,
    "volta|Azul|22:10|VCP|BSB": 1138,
    "volta|Azul|23:15|VCP|BSB": 1138,
-   "volta|GOL|18:00|VCP|BSB": "US15900",
-   "volta|GOL|20:25|CGH|BSB": "US25100",
+   "volta|GOL|18:00|VCP|BSB": "US17600",
    "volta|GOL|21:55|GRU|BSB": "US21600",
-   "volta|LATAM|21:00|CGH|BSB": "US20700"
+   "volta|LATAM|21:00|CGH|BSB": "US20700",
+   "volta|LATAM|21:00|GRU|BSB": "US21700",
+   "volta|LATAM|23:40|GRU|BSB": "US21700"
   },
   "ida": [
    {
@@ -56,6 +56,52 @@
       "numero": "G3 1376",
       "para": "GIG",
       "saida": "13:45"
+     },
+     {
+      "chegada": "22:20",
+      "data": "2026-12-18",
+      "de": "GIG",
+      "numero": "G3 2030",
+      "para": "CNF",
+      "saida": "21:10"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "CNF",
+    "bilhete_nome": "Belo Horizonte",
+    "chegada": "08:35",
+    "cia": "GOL",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "G3 1401",
+    "para": "CGH",
+    "paradas": 0,
+    "preco": 1007,
+    "preco_cartao": null,
+    "preco_direto": 1634,
+    "preco_usd": 17800,
+    "saida": "06:50",
+    "trechos": [
+     {
+      "chegada": "08:35",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "G3 1401",
+      "para": "CGH",
+      "saida": "06:50"
+     },
+     {
+      "chegada": "12:15",
+      "data": "2026-12-18",
+      "de": "CGH",
+      "numero": "G3 1446",
+      "para": "GIG",
+      "saida": "11:10"
      },
      {
       "chegada": "17:25",
@@ -96,27 +142,19 @@
       "saida": "11:45"
      },
      {
-      "chegada": "18:05",
+      "chegada": "17:45",
       "data": "2026-12-18",
       "de": "GRU",
-      "numero": "G3 1358",
-      "para": "GIG",
-      "saida": "17:00"
-     },
-     {
-      "chegada": "22:20",
-      "data": "2026-12-18",
-      "de": "GIG",
-      "numero": "G3 2030",
+      "numero": "G3 1486",
       "para": "CNF",
-      "saida": "21:10"
+      "saida": "16:30"
      }
     ]
    },
    {
     "bilhete_ate": "NVT",
     "bilhete_nome": "",
-    "chegada": "10:05",
+    "chegada": "12:05",
     "cia": "Azul",
     "data": "2026-12-18",
     "de": "BSB",
@@ -124,22 +162,22 @@
     "fonte": "",
     "link": "",
     "milhas": false,
-    "numero": "AD 4048",
+    "numero": "AD 4395",
     "para": "VCP",
     "paradas": 0,
     "preco": 1043,
     "preco_cartao": null,
     "preco_direto": 1364,
     "preco_usd": null,
-    "saida": "08:25",
+    "saida": "10:25",
     "trechos": [
      {
-      "chegada": "10:05",
+      "chegada": "12:05",
       "data": "2026-12-18",
       "de": "BSB",
-      "numero": "AD 4048",
+      "numero": "AD 4395",
       "para": "VCP",
-      "saida": "08:25"
+      "saida": "10:25"
      },
      {
       "chegada": "15:25",
@@ -148,6 +186,44 @@
       "numero": "AD 4558",
       "para": "NVT",
       "saida": "14:15"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "NVT",
+    "bilhete_nome": "",
+    "chegada": "14:55",
+    "cia": "Azul",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "AD 4397",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1043,
+    "preco_cartao": null,
+    "preco_direto": 1364,
+    "preco_usd": null,
+    "saida": "13:15",
+    "trechos": [
+     {
+      "chegada": "14:55",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "AD 4397",
+      "para": "VCP",
+      "saida": "13:15"
+     },
+     {
+      "chegada": "19:05",
+      "data": "2026-12-18",
+      "de": "VCP",
+      "numero": "AD 4958",
+      "para": "NVT",
+      "saida": "17:55"
      }
     ]
    },
@@ -251,6 +327,44 @@
    {
     "bilhete_ate": "MVD",
     "bilhete_nome": "Montevideo",
+    "chegada": "06:50",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 4527",
+    "para": "CGH",
+    "paradas": 0,
+    "preco": 1114,
+    "preco_cartao": null,
+    "preco_direto": 1812,
+    "preco_usd": 19700,
+    "saida": "05:10",
+    "trechos": [
+     {
+      "chegada": "06:50",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "LA 4527",
+      "para": "CGH",
+      "saida": "05:10"
+     },
+     {
+      "chegada": "16:25",
+      "data": "2026-12-18",
+      "de": "GRU",
+      "numero": "LA 762",
+      "para": "MVD",
+      "saida": "13:45"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "MVD",
+    "bilhete_nome": "Montevideo",
     "chegada": "08:30",
     "cia": "LATAM",
     "data": "2026-12-18",
@@ -315,12 +429,12 @@
       "saida": "09:20"
      },
      {
-      "chegada": "17:50",
+      "chegada": "01:20",
       "data": "2026-12-18",
       "de": "GRU",
-      "numero": "LA 8110",
+      "numero": "LA 8016",
       "para": "MVD",
-      "saida": "15:10"
+      "saida": "22:40"
      }
     ]
    },
@@ -359,44 +473,6 @@
       "numero": "LA 8016",
       "para": "MVD",
       "saida": "22:40"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "SDU",
-    "bilhete_nome": "Rio de Janeiro",
-    "chegada": "08:35",
-    "cia": "GOL",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "G3 1401",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 1126,
-    "preco_cartao": null,
-    "preco_direto": 1634,
-    "preco_usd": 19900,
-    "saida": "06:50",
-    "trechos": [
-     {
-      "chegada": "08:35",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "G3 1401",
-      "para": "CGH",
-      "saida": "06:50"
-     },
-     {
-      "chegada": "10:35",
-      "data": "2026-12-18",
-      "de": "CGH",
-      "numero": "G3 1012",
-      "para": "SDU",
-      "saida": "09:30"
      }
     ]
    },
@@ -445,7 +521,7 @@
    {
     "bilhete_ate": "",
     "bilhete_nome": "",
-    "chegada": "12:05",
+    "chegada": "10:05",
     "cia": "Azul",
     "data": "2026-12-18",
     "de": "BSB",
@@ -453,35 +529,14 @@
     "fonte": "vp",
     "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/BSBSAO261218/1/0/0/Y/",
     "milhas": false,
-    "numero": "AD 4395",
+    "numero": "AD 4048",
     "para": "VCP",
     "paradas": 0,
     "preco": 1139,
     "preco_cartao": 1206,
     "preco_direto": 1364,
     "preco_usd": null,
-    "saida": "10:25",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "14:55",
-    "cia": "Azul",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/BSBSAO261218/1/0/0/Y/",
-    "milhas": false,
-    "numero": "AD 4397",
-    "para": "VCP",
-    "paradas": 0,
-    "preco": 1139,
-    "preco_cartao": 1206,
-    "preco_direto": 1364,
-    "preco_usd": null,
-    "saida": "13:15",
+    "saida": "08:25",
     "trechos": []
    },
    {
@@ -572,12 +627,12 @@
       "saida": "09:10"
      },
      {
-      "chegada": "13:20",
+      "chegada": "14:55",
       "data": "2026-12-18",
       "de": "CGH",
-      "numero": "AD 2782",
+      "numero": "AD 6068",
       "para": "SDU",
-      "saida": "12:20"
+      "saida": "13:50"
      }
     ]
    },
@@ -658,6 +713,44 @@
     ]
    },
    {
+    "bilhete_ate": "MVD",
+    "bilhete_nome": "Montevideo",
+    "chegada": "22:25",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3384",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1239,
+    "preco_cartao": null,
+    "preco_direto": 1364,
+    "preco_usd": 21900,
+    "saida": "20:45",
+    "trechos": [
+     {
+      "chegada": "22:25",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "LA 3384",
+      "para": "VCP",
+      "saida": "20:45"
+     },
+     {
+      "chegada": "17:50",
+      "data": "2026-12-19",
+      "de": "GRU",
+      "numero": "LA 8110",
+      "para": "MVD",
+      "saida": "15:10"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "",
     "bilhete_nome": "",
     "chegada": "23:10",
@@ -679,25 +772,42 @@
     "trechos": []
    },
    {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "22:25",
+    "bilhete_ate": "MVD",
+    "bilhete_nome": "Montevideo",
+    "chegada": "17:15",
     "cia": "LATAM",
     "data": "2026-12-18",
     "de": "BSB",
-    "duracao": "1 h 40 min",
+    "duracao": "",
     "fonte": "",
     "link": "",
     "milhas": false,
-    "numero": "LA 3384",
-    "para": "VCP",
+    "numero": "LA 3015",
+    "para": "CGH",
     "paradas": 0,
-    "preco": 1364,
+    "preco": 1369,
     "preco_cartao": null,
-    "preco_direto": null,
-    "preco_usd": null,
-    "saida": "20:45",
-    "trechos": []
+    "preco_direto": 1812,
+    "preco_usd": 24200,
+    "saida": "15:30",
+    "trechos": [
+     {
+      "chegada": "17:15",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "LA 3015",
+      "para": "CGH",
+      "saida": "15:30"
+     },
+     {
+      "chegada": "01:20",
+      "data": "2026-12-18",
+      "de": "GRU",
+      "numero": "LA 8016",
+      "para": "MVD",
+      "saida": "22:40"
+     }
+    ]
    },
    {
     "bilhete_ate": "MVD",
@@ -738,8 +848,46 @@
     ]
    },
    {
+    "bilhete_ate": "ASU",
+    "bilhete_nome": "Assunção",
+    "chegada": "19:35",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3009",
+    "para": "CGH",
+    "paradas": 0,
+    "preco": 1414,
+    "preco_cartao": null,
+    "preco_direto": 1812,
+    "preco_usd": 25000,
+    "saida": "17:50",
+    "trechos": [
+     {
+      "chegada": "19:35",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "LA 3009",
+      "para": "CGH",
+      "saida": "17:50"
+     },
+     {
+      "chegada": "10:35",
+      "data": "2026-12-19",
+      "de": "GRU",
+      "numero": "LA 1300",
+      "para": "ASU",
+      "saida": "08:20"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "UDI",
-    "bilhete_nome": "",
+    "bilhete_nome": "Uberlândia",
     "chegada": "10:40",
     "cia": "LATAM",
     "data": "2026-12-18",
@@ -751,10 +899,10 @@
     "numero": "LA 4768",
     "para": "GRU",
     "paradas": 0,
-    "preco": 1441,
+    "preco": 1431,
     "preco_cartao": null,
     "preco_direto": 1714,
-    "preco_usd": null,
+    "preco_usd": 25300,
     "saida": "08:55",
     "trechos": [
      {
@@ -776,46 +924,8 @@
     ]
    },
    {
-    "bilhete_ate": "UDI",
-    "bilhete_nome": "Uberlândia",
-    "chegada": "06:50",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 4527",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 1465,
-    "preco_cartao": null,
-    "preco_direto": 1812,
-    "preco_usd": 25900,
-    "saida": "05:10",
-    "trechos": [
-     {
-      "chegada": "06:50",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "LA 4527",
-      "para": "CGH",
-      "saida": "05:10"
-     },
-     {
-      "chegada": "15:25",
-      "data": "2026-12-18",
-      "de": "GRU",
-      "numero": "LA 3626",
-      "para": "UDI",
-      "saida": "14:05"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "UDI",
-    "bilhete_nome": "Uberlândia",
+    "bilhete_ate": "MVD",
+    "bilhete_nome": "Montevideo",
     "chegada": "08:30",
     "cia": "LATAM",
     "data": "2026-12-18",
@@ -827,10 +937,10 @@
     "numero": "LA 3707",
     "para": "CGH",
     "paradas": 0,
-    "preco": 1465,
+    "preco": 1437,
     "preco_cartao": null,
     "preco_direto": 1812,
-    "preco_usd": 25900,
+    "preco_usd": 25400,
     "saida": "06:45",
     "trechos": [
      {
@@ -842,12 +952,50 @@
       "saida": "06:45"
      },
      {
-      "chegada": "15:25",
+      "chegada": "17:50",
       "data": "2026-12-18",
       "de": "GRU",
-      "numero": "LA 3626",
-      "para": "UDI",
-      "saida": "14:05"
+      "numero": "LA 8110",
+      "para": "MVD",
+      "saida": "15:10"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "CNF",
+    "bilhete_nome": "Belo Horizonte",
+    "chegada": "15:15",
+    "cia": "GOL",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "G3 1411",
+    "para": "CGH",
+    "paradas": 0,
+    "preco": 1454,
+    "preco_cartao": null,
+    "preco_direto": 2399,
+    "preco_usd": 25700,
+    "saida": "13:25",
+    "trechos": [
+     {
+      "chegada": "15:15",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "G3 1411",
+      "para": "CGH",
+      "saida": "13:25"
+     },
+     {
+      "chegada": "17:35",
+      "data": "2026-12-18",
+      "de": "CGH",
+      "numero": "G3 1314",
+      "para": "CNF",
+      "saida": "16:15"
      }
     ]
    },
@@ -932,8 +1080,84 @@
     ]
    },
    {
+    "bilhete_ate": "ASU",
+    "bilhete_nome": "Assunção",
+    "chegada": "20:25",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3019",
+    "para": "CGH",
+    "paradas": 0,
+    "preco": 1499,
+    "preco_cartao": null,
+    "preco_direto": 1812,
+    "preco_usd": 26500,
+    "saida": "18:40",
+    "trechos": [
+     {
+      "chegada": "20:25",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "LA 3019",
+      "para": "CGH",
+      "saida": "18:40"
+     },
+     {
+      "chegada": "10:35",
+      "data": "2026-12-19",
+      "de": "GRU",
+      "numero": "LA 1300",
+      "para": "ASU",
+      "saida": "08:20"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "UDI",
     "bilhete_nome": "Uberlândia",
+    "chegada": "14:15",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 4578",
+    "para": "GRU",
+    "paradas": 0,
+    "preco": 1550,
+    "preco_cartao": null,
+    "preco_direto": 1633,
+    "preco_usd": 27400,
+    "saida": "12:30",
+    "trechos": [
+     {
+      "chegada": "14:15",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "LA 4578",
+      "para": "GRU",
+      "saida": "12:30"
+     },
+     {
+      "chegada": "15:25",
+      "data": "2026-12-19",
+      "de": "GRU",
+      "numero": "LA 3626",
+      "para": "UDI",
+      "saida": "14:10"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "MVD",
+    "bilhete_nome": "Montevideo",
     "chegada": "15:10",
     "cia": "LATAM",
     "data": "2026-12-18",
@@ -945,10 +1169,10 @@
     "numero": "LA 3017",
     "para": "CGH",
     "paradas": 0,
-    "preco": 1584,
+    "preco": 1561,
     "preco_cartao": null,
     "preco_direto": 1812,
-    "preco_usd": 28000,
+    "preco_usd": 27600,
     "saida": "13:25",
     "trechos": [
      {
@@ -960,19 +1184,19 @@
       "saida": "13:25"
      },
      {
-      "chegada": "15:25",
+      "chegada": "17:50",
       "data": "2026-12-19",
       "de": "GRU",
-      "numero": "LA 3626",
-      "para": "UDI",
-      "saida": "14:10"
+      "numero": "LA 8110",
+      "para": "MVD",
+      "saida": "15:10"
      }
     ]
    },
    {
-    "bilhete_ate": "UDI",
-    "bilhete_nome": "Uberlândia",
-    "chegada": "17:15",
+    "bilhete_ate": "ASU",
+    "bilhete_nome": "Assunção",
+    "chegada": "19:00",
     "cia": "LATAM",
     "data": "2026-12-18",
     "de": "BSB",
@@ -980,37 +1204,37 @@
     "fonte": "",
     "link": "",
     "milhas": false,
-    "numero": "LA 3015",
+    "numero": "LA 3011",
     "para": "CGH",
     "paradas": 0,
     "preco": 1584,
     "preco_cartao": null,
     "preco_direto": 1812,
     "preco_usd": 28000,
-    "saida": "15:30",
+    "saida": "17:15",
     "trechos": [
      {
-      "chegada": "17:15",
+      "chegada": "19:00",
       "data": "2026-12-18",
       "de": "BSB",
-      "numero": "LA 3015",
+      "numero": "LA 3011",
       "para": "CGH",
-      "saida": "15:30"
+      "saida": "17:15"
      },
      {
-      "chegada": "15:25",
-      "data": "2026-12-19",
+      "chegada": "01:25",
+      "data": "2026-12-18",
       "de": "GRU",
-      "numero": "LA 3626",
-      "para": "UDI",
-      "saida": "14:10"
+      "numero": "LA 1302",
+      "para": "ASU",
+      "saida": "23:15"
      }
     ]
    },
    {
-    "bilhete_ate": "UDI",
-    "bilhete_nome": "Uberlândia",
-    "chegada": "19:35",
+    "bilhete_ate": "MVD",
+    "bilhete_nome": "Montevideo",
+    "chegada": "09:50",
     "cia": "LATAM",
     "data": "2026-12-18",
     "de": "BSB",
@@ -1018,36 +1242,36 @@
     "fonte": "",
     "link": "",
     "milhas": false,
-    "numero": "LA 3009",
+    "numero": "LA 3845",
     "para": "CGH",
     "paradas": 0,
-    "preco": 1584,
+    "preco": 1607,
     "preco_cartao": null,
     "preco_direto": 1812,
-    "preco_usd": 28000,
-    "saida": "17:50",
+    "preco_usd": 28400,
+    "saida": "08:05",
     "trechos": [
      {
-      "chegada": "19:35",
+      "chegada": "09:50",
       "data": "2026-12-18",
       "de": "BSB",
-      "numero": "LA 3009",
+      "numero": "LA 3845",
       "para": "CGH",
-      "saida": "17:50"
+      "saida": "08:05"
      },
      {
-      "chegada": "18:50",
-      "data": "2026-12-19",
+      "chegada": "01:20",
+      "data": "2026-12-18",
       "de": "GRU",
-      "numero": "LA 3210",
-      "para": "UDI",
-      "saida": "17:30"
+      "numero": "LA 8016",
+      "para": "MVD",
+      "saida": "22:40"
      }
     ]
    },
    {
     "bilhete_ate": "UDI",
-    "bilhete_nome": "Uberlândia",
+    "bilhete_nome": "",
     "chegada": "09:20",
     "cia": "GOL",
     "data": "2026-12-18",
@@ -1059,10 +1283,10 @@
     "numero": "G3 1403",
     "para": "CGH",
     "paradas": 0,
-    "preco": 1607,
+    "preco": 1619,
     "preco_cartao": null,
     "preco_direto": 2716,
-    "preco_usd": 28400,
+    "preco_usd": null,
     "saida": "07:35",
     "trechos": [
      {
@@ -1086,170 +1310,6 @@
    {
     "bilhete_ate": "",
     "bilhete_nome": "",
-    "chegada": "14:15",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/BSBSAO261218/1/0/0/Y/",
-    "milhas": false,
-    "numero": "LA 4578",
-    "para": "GRU",
-    "paradas": 0,
-    "preco": 1616,
-    "preco_cartao": 1648,
-    "preco_direto": 1633,
-    "preco_usd": null,
-    "saida": "12:30",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "VIX",
-    "bilhete_nome": "Vitória",
-    "chegada": "15:15",
-    "cia": "GOL",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "G3 1411",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 1641,
-    "preco_cartao": null,
-    "preco_direto": 2399,
-    "preco_usd": 29000,
-    "saida": "13:25",
-    "trechos": [
-     {
-      "chegada": "15:15",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "G3 1411",
-      "para": "CGH",
-      "saida": "13:25"
-     },
-     {
-      "chegada": "18:30",
-      "data": "2026-12-18",
-      "de": "CGH",
-      "numero": "G3 1634",
-      "para": "SSA",
-      "saida": "16:05"
-     },
-     {
-      "chegada": "01:30",
-      "data": "2026-12-18",
-      "de": "SSA",
-      "numero": "G3 1938",
-      "para": "VIX",
-      "saida": "23:50"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "UDI",
-    "bilhete_nome": "Uberlândia",
-    "chegada": "09:50",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 3845",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 1663,
-    "preco_cartao": null,
-    "preco_direto": 1812,
-    "preco_usd": 29400,
-    "saida": "08:05",
-    "trechos": [
-     {
-      "chegada": "09:50",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "LA 3845",
-      "para": "CGH",
-      "saida": "08:05"
-     },
-     {
-      "chegada": "15:25",
-      "data": "2026-12-18",
-      "de": "GRU",
-      "numero": "LA 3626",
-      "para": "UDI",
-      "saida": "14:05"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "RAO",
-    "bilhete_nome": "",
-    "chegada": "20:25",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 3019",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 1691,
-    "preco_cartao": null,
-    "preco_direto": 1812,
-    "preco_usd": null,
-    "saida": "18:40",
-    "trechos": [
-     {
-      "chegada": "20:25",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "LA 3019",
-      "para": "CGH",
-      "saida": "18:40"
-     },
-     {
-      "chegada": "15:20",
-      "data": "2026-12-19",
-      "de": "CGH",
-      "numero": "LA 3784",
-      "para": "RAO",
-      "saida": "14:20"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "19:00",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "1 h 45 min",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 3011",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 1812,
-    "preco_cartao": null,
-    "preco_direto": null,
-    "preco_usd": null,
-    "saida": "17:15",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
     "chegada": "21:10",
     "cia": "LATAM",
     "data": "2026-12-18",
@@ -1267,6 +1327,82 @@
     "preco_usd": null,
     "saida": "19:30",
     "trechos": []
+   },
+   {
+    "bilhete_ate": "SSA",
+    "bilhete_nome": "Salvador",
+    "chegada": "10:40",
+    "cia": "GOL",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "G3 1405",
+    "para": "CGH",
+    "paradas": 0,
+    "preco": 2297,
+    "preco_cartao": null,
+    "preco_direto": 3262,
+    "preco_usd": 40600,
+    "saida": "08:50",
+    "trechos": [
+     {
+      "chegada": "10:40",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "G3 1405",
+      "para": "CGH",
+      "saida": "08:50"
+     },
+     {
+      "chegada": "16:55",
+      "data": "2026-12-18",
+      "de": "CGH",
+      "numero": "G3 1632",
+      "para": "SSA",
+      "saida": "14:30"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "SSA",
+    "bilhete_nome": "Salvador",
+    "chegada": "11:35",
+    "cia": "GOL",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "G3 1407",
+    "para": "CGH",
+    "paradas": 0,
+    "preco": 2297,
+    "preco_cartao": null,
+    "preco_direto": 3262,
+    "preco_usd": 40600,
+    "saida": "09:50",
+    "trechos": [
+     {
+      "chegada": "11:35",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "G3 1407",
+      "para": "CGH",
+      "saida": "09:50"
+     },
+     {
+      "chegada": "16:55",
+      "data": "2026-12-18",
+      "de": "CGH",
+      "numero": "G3 1632",
+      "para": "SSA",
+      "saida": "14:30"
+     }
+    ]
    },
    {
     "bilhete_ate": "SSA",
@@ -1305,82 +1441,6 @@
       "saida": "22:05"
      }
     ]
-   },
-   {
-    "bilhete_ate": "JOI",
-    "bilhete_nome": "",
-    "chegada": "11:35",
-    "cia": "GOL",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "G3 1407",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 2564,
-    "preco_cartao": null,
-    "preco_direto": 3262,
-    "preco_usd": null,
-    "saida": "09:50",
-    "trechos": [
-     {
-      "chegada": "11:35",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "G3 1407",
-      "para": "CGH",
-      "saida": "09:50"
-     },
-     {
-      "chegada": "16:00",
-      "data": "2026-12-18",
-      "de": "CGH",
-      "numero": "G3 1312",
-      "para": "JOI",
-      "saida": "14:55"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "VIX",
-    "bilhete_nome": "Vitória",
-    "chegada": "10:40",
-    "cia": "GOL",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "G3 1405",
-    "para": "CGH",
-    "paradas": 0,
-    "preco": 2840,
-    "preco_cartao": null,
-    "preco_direto": 3262,
-    "preco_usd": 50200,
-    "saida": "08:50",
-    "trechos": [
-     {
-      "chegada": "10:40",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "G3 1405",
-      "para": "CGH",
-      "saida": "08:50"
-     },
-     {
-      "chegada": "17:25",
-      "data": "2026-12-18",
-      "de": "CGH",
-      "numero": "G3 1348",
-      "para": "VIX",
-      "saida": "15:50"
-     }
-    ]
    }
   ],
   "precos": {
@@ -1389,21 +1449,21 @@
    "ida|GOL|19:25|BSB|CGH": 1471,
    "ida|GOL|20:35|BSB|CGH": 1471,
    "ida|GOL|21:35|BSB|GRU": 1327,
-   "ida|LATAM|18:40|BSB|CGH": 1691,
+   "ida|LATAM|18:40|BSB|CGH": 1499,
    "ida|LATAM|19:30|BSB|CGH": 1929,
    "ida|LATAM|20:30|BSB|GRU": 1380,
-   "ida|LATAM|20:45|BSB|VCP": 1364,
+   "ida|LATAM|20:45|BSB|VCP": 1239,
    "volta|Azul|08:10|VCP|BSB": 842,
    "volta|Azul|18:00|VCP|BSB": 1138,
-   "volta|Azul|20:20|CGH|BSB": 1513,
    "volta|Azul|22:10|VCP|BSB": 1138,
    "volta|Azul|23:15|VCP|BSB": 1138,
-   "volta|GOL|18:00|VCP|BSB": 899,
-   "volta|GOL|20:25|CGH|BSB": 1420,
+   "volta|GOL|18:00|VCP|BSB": 996,
    "volta|GOL|21:55|GRU|BSB": 1222,
-   "volta|LATAM|21:00|CGH|BSB": 1171
+   "volta|LATAM|21:00|CGH|BSB": 1171,
+   "volta|LATAM|21:00|GRU|BSB": 1228,
+   "volta|LATAM|23:40|GRU|BSB": 1228
   },
-  "quando": "2026-12-08T10:06:20-03:00",
+  "quando": "2026-12-08T10:21:49-03:00",
   "volta": [
    {
     "bilhete_ate": "",
@@ -1427,8 +1487,8 @@
     "trechos": []
    },
    {
-    "bilhete_ate": "CNF",
-    "bilhete_nome": "Belo Horizonte",
+    "bilhete_ate": "SDU",
+    "bilhete_nome": "Rio de Janeiro",
     "chegada": "19:35",
     "cia": "GOL",
     "data": "2026-12-20",
@@ -1440,10 +1500,10 @@
     "numero": "G3 1725",
     "para": "BSB",
     "paradas": 0,
-    "preco": 899,
+    "preco": 996,
     "preco_cartao": null,
     "preco_direto": 1230,
-    "preco_usd": 15900,
+    "preco_usd": 17600,
     "saida": "18:00",
     "trechos": [
      {
@@ -1455,12 +1515,12 @@
       "saida": "18:00"
      },
      {
-      "chegada": "22:50",
+      "chegada": "22:25",
       "data": "2026-12-20",
       "de": "BSB",
-      "numero": "G3 1768",
-      "para": "CNF",
-      "saida": "21:30"
+      "numero": "G3 1812",
+      "para": "SDU",
+      "saida": "20:45"
      }
     ]
    },
@@ -1503,82 +1563,6 @@
     ]
    },
    {
-    "bilhete_ate": "CNF",
-    "bilhete_nome": "Belo Horizonte",
-    "chegada": "13:15",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "VCP",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 3281",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1047,
-    "preco_cartao": null,
-    "preco_direto": 1496,
-    "preco_usd": 18500,
-    "saida": "11:40",
-    "trechos": [
-     {
-      "chegada": "13:15",
-      "data": "2026-12-20",
-      "de": "VCP",
-      "numero": "LA 3281",
-      "para": "BSB",
-      "saida": "11:40"
-     },
-     {
-      "chegada": "22:05",
-      "data": "2026-12-20",
-      "de": "BSB",
-      "numero": "LA 3724",
-      "para": "CNF",
-      "saida": "20:50"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "CNF",
-    "bilhete_nome": "Belo Horizonte",
-    "chegada": "19:20",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "VCP",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 3323",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1047,
-    "preco_cartao": null,
-    "preco_direto": 1363,
-    "preco_usd": 18500,
-    "saida": "17:45",
-    "trechos": [
-     {
-      "chegada": "19:20",
-      "data": "2026-12-20",
-      "de": "VCP",
-      "numero": "LA 3323",
-      "para": "BSB",
-      "saida": "17:45"
-     },
-     {
-      "chegada": "22:05",
-      "data": "2026-12-20",
-      "de": "BSB",
-      "numero": "LA 3724",
-      "para": "CNF",
-      "saida": "20:50"
-     }
-    ]
-   },
-   {
     "bilhete_ate": "GYN",
     "bilhete_nome": "Goiânia",
     "chegada": "07:35",
@@ -1613,6 +1597,44 @@
       "numero": "LA 3755",
       "para": "GYN",
       "saida": "08:10"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "GYN",
+    "bilhete_nome": "Goiânia",
+    "chegada": "13:15",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "VCP",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3281",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1131,
+    "preco_cartao": null,
+    "preco_direto": 1496,
+    "preco_usd": 20000,
+    "saida": "11:40",
+    "trechos": [
+     {
+      "chegada": "13:15",
+      "data": "2026-12-20",
+      "de": "VCP",
+      "numero": "LA 3281",
+      "para": "BSB",
+      "saida": "11:40"
+     },
+     {
+      "chegada": "21:50",
+      "data": "2026-12-20",
+      "de": "BSB",
+      "numero": "LA 3756",
+      "para": "GYN",
+      "saida": "21:05"
      }
     ]
    },
@@ -1716,6 +1738,44 @@
     "preco_usd": null,
     "saida": "23:15",
     "trechos": []
+   },
+   {
+    "bilhete_ate": "SDU",
+    "bilhete_nome": "Rio de Janeiro",
+    "chegada": "19:20",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "VCP",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3323",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1148,
+    "preco_cartao": null,
+    "preco_direto": 1363,
+    "preco_usd": 20300,
+    "saida": "17:45",
+    "trechos": [
+     {
+      "chegada": "19:20",
+      "data": "2026-12-20",
+      "de": "VCP",
+      "numero": "LA 3323",
+      "para": "BSB",
+      "saida": "17:45"
+     },
+     {
+      "chegada": "22:10",
+      "data": "2026-12-20",
+      "de": "BSB",
+      "numero": "LA 3796",
+      "para": "SDU",
+      "saida": "20:25"
+     }
+    ]
    },
    {
     "bilhete_ate": "PMW",
@@ -1848,6 +1908,120 @@
     ]
    },
    {
+    "bilhete_ate": "PMW",
+    "bilhete_nome": "Palmas",
+    "chegada": "08:35",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "GRU",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 4676",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1228,
+    "preco_cartao": null,
+    "preco_direto": 1634,
+    "preco_usd": 21700,
+    "saida": "06:55",
+    "trechos": [
+     {
+      "chegada": "08:35",
+      "data": "2026-12-20",
+      "de": "GRU",
+      "numero": "LA 4676",
+      "para": "BSB",
+      "saida": "06:55"
+     },
+     {
+      "chegada": "14:00",
+      "data": "2026-12-21",
+      "de": "BSB",
+      "numero": "LA 9018",
+      "para": "PMW",
+      "saida": "12:40"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "PMW",
+    "bilhete_nome": "Palmas",
+    "chegada": "22:45",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "GRU",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3608",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1228,
+    "preco_cartao": null,
+    "preco_direto": 1634,
+    "preco_usd": 21700,
+    "saida": "21:00",
+    "trechos": [
+     {
+      "chegada": "22:45",
+      "data": "2026-12-20",
+      "de": "GRU",
+      "numero": "LA 3608",
+      "para": "BSB",
+      "saida": "21:00"
+     },
+     {
+      "chegada": "10:50",
+      "data": "2026-12-22",
+      "de": "BSB",
+      "numero": "LA 3572",
+      "para": "PMW",
+      "saida": "09:35"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "PMW",
+    "bilhete_nome": "Palmas",
+    "chegada": "01:25",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "GRU",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 4535",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1228,
+    "preco_cartao": null,
+    "preco_direto": 1634,
+    "preco_usd": 21700,
+    "saida": "23:40",
+    "trechos": [
+     {
+      "chegada": "01:25",
+      "data": "2026-12-20",
+      "de": "GRU",
+      "numero": "LA 4535",
+      "para": "BSB",
+      "saida": "23:40"
+     },
+     {
+      "chegada": "10:50",
+      "data": "2026-12-22",
+      "de": "BSB",
+      "numero": "LA 3572",
+      "para": "PMW",
+      "saida": "09:35"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "GYN",
     "bilhete_nome": "Goiânia",
     "chegada": "07:55",
@@ -1954,6 +2128,82 @@
      {
       "chegada": "14:00",
       "data": "2026-12-20",
+      "de": "BSB",
+      "numero": "LA 9018",
+      "para": "PMW",
+      "saida": "12:40"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "PMW",
+    "bilhete_nome": "Palmas",
+    "chegada": "11:00",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "GRU",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3263",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1414,
+    "preco_cartao": null,
+    "preco_direto": 1634,
+    "preco_usd": 25000,
+    "saida": "09:15",
+    "trechos": [
+     {
+      "chegada": "11:00",
+      "data": "2026-12-20",
+      "de": "GRU",
+      "numero": "LA 3263",
+      "para": "BSB",
+      "saida": "09:15"
+     },
+     {
+      "chegada": "10:50",
+      "data": "2026-12-21",
+      "de": "BSB",
+      "numero": "LA 3572",
+      "para": "PMW",
+      "saida": "09:30"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "PMW",
+    "bilhete_nome": "Palmas",
+    "chegada": "19:45",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "GRU",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3529",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1414,
+    "preco_cartao": null,
+    "preco_direto": 1634,
+    "preco_usd": 25000,
+    "saida": "17:55",
+    "trechos": [
+     {
+      "chegada": "19:45",
+      "data": "2026-12-20",
+      "de": "GRU",
+      "numero": "LA 3529",
+      "para": "BSB",
+      "saida": "17:55"
+     },
+     {
+      "chegada": "14:00",
+      "data": "2026-12-21",
       "de": "BSB",
       "numero": "LA 9018",
       "para": "PMW",
@@ -2206,6 +2456,98 @@
     ]
    },
    {
+    "bilhete_ate": "VIX",
+    "bilhete_nome": "Vitória",
+    "chegada": "16:15",
+    "cia": "Azul",
+    "data": "2026-12-20",
+    "de": "CGH",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "AD 6004",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1448,
+    "preco_cartao": null,
+    "preco_direto": 1678,
+    "preco_usd": 25600,
+    "saida": "14:25",
+    "trechos": [
+     {
+      "chegada": "16:15",
+      "data": "2026-12-20",
+      "de": "CGH",
+      "numero": "AD 6004",
+      "para": "BSB",
+      "saida": "14:25"
+     },
+     {
+      "chegada": "21:00",
+      "data": "2026-12-20",
+      "de": "BSB",
+      "numero": "AD 4148",
+      "para": "CNF",
+      "saida": "19:45"
+     },
+     {
+      "chegada": "00:40",
+      "data": "2026-12-20",
+      "de": "CNF",
+      "numero": "AD 4412",
+      "para": "VIX",
+      "saida": "23:35"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "VIX",
+    "bilhete_nome": "Vitória",
+    "chegada": "22:05",
+    "cia": "Azul",
+    "data": "2026-12-20",
+    "de": "CGH",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "AD 6008",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1448,
+    "preco_cartao": null,
+    "preco_direto": 1678,
+    "preco_usd": 25600,
+    "saida": "20:20",
+    "trechos": [
+     {
+      "chegada": "22:05",
+      "data": "2026-12-20",
+      "de": "CGH",
+      "numero": "AD 6008",
+      "para": "BSB",
+      "saida": "20:20"
+     },
+     {
+      "chegada": "06:55",
+      "data": "2026-12-21",
+      "de": "BSB",
+      "numero": "AD 2604",
+      "para": "CNF",
+      "saida": "05:35"
+     },
+     {
+      "chegada": "09:35",
+      "data": "2026-12-21",
+      "de": "CNF",
+      "numero": "AD 2759",
+      "para": "VIX",
+      "saida": "08:30"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "PMW",
     "bilhete_nome": "Palmas",
     "chegada": "11:10",
@@ -2284,86 +2626,6 @@
    {
     "bilhete_ate": "",
     "bilhete_nome": "",
-    "chegada": "16:15",
-    "cia": "Azul",
-    "data": "2026-12-20",
-    "de": "CGH",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
-    "milhas": false,
-    "numero": "AD 6004",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1513,
-    "preco_cartao": 1602,
-    "preco_direto": 1678,
-    "preco_usd": null,
-    "saida": "14:25",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "22:05",
-    "cia": "Azul",
-    "data": "2026-12-20",
-    "de": "CGH",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
-    "milhas": false,
-    "numero": "AD 6008",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1513,
-    "preco_cartao": 1602,
-    "preco_direto": 1678,
-    "preco_usd": null,
-    "saida": "20:20",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "PMW",
-    "bilhete_nome": "Palmas",
-    "chegada": "01:25",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "GRU",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 4535",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1550,
-    "preco_cartao": null,
-    "preco_direto": 1634,
-    "preco_usd": 27400,
-    "saida": "23:40",
-    "trechos": [
-     {
-      "chegada": "01:25",
-      "data": "2026-12-20",
-      "de": "GRU",
-      "numero": "LA 4535",
-      "para": "BSB",
-      "saida": "23:40"
-     },
-     {
-      "chegada": "10:50",
-      "data": "2026-12-21",
-      "de": "BSB",
-      "numero": "LA 3572",
-      "para": "PMW",
-      "saida": "09:30"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
     "chegada": "14:50",
     "cia": "Azul",
     "data": "2026-12-20",
@@ -2380,48 +2642,6 @@
     "preco_direto": 1906,
     "preco_usd": null,
     "saida": "13:15",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "08:35",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "GRU",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
-    "milhas": false,
-    "numero": "LA 4676",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1618,
-    "preco_cartao": 1650,
-    "preco_direto": 1634,
-    "preco_usd": null,
-    "saida": "06:55",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "11:00",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "GRU",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
-    "milhas": false,
-    "numero": "LA 3263",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1618,
-    "preco_cartao": 1650,
-    "preco_direto": 1634,
-    "preco_usd": null,
-    "saida": "09:15",
     "trechos": []
    },
    {
@@ -2446,67 +2666,42 @@
     "trechos": []
    },
    {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "19:45",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "GRU",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
-    "milhas": false,
-    "numero": "LA 3529",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1618,
-    "preco_cartao": 1650,
-    "preco_direto": 1634,
-    "preco_usd": null,
-    "saida": "17:55",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "22:45",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "GRU",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
-    "milhas": false,
-    "numero": "LA 3608",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1618,
-    "preco_cartao": 1650,
-    "preco_direto": 1634,
-    "preco_usd": null,
-    "saida": "21:00",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
+    "bilhete_ate": "PMW",
+    "bilhete_nome": "Palmas",
     "chegada": "20:10",
     "cia": "LATAM",
     "data": "2026-12-20",
     "de": "CGH",
-    "duracao": "1 h 45 min",
+    "duracao": "",
     "fonte": "",
     "link": "",
     "milhas": false,
     "numero": "LA 3581",
     "para": "BSB",
     "paradas": 0,
-    "preco": 1840,
+    "preco": 1805,
     "preco_cartao": null,
-    "preco_direto": null,
-    "preco_usd": null,
+    "preco_direto": 1840,
+    "preco_usd": 31900,
     "saida": "18:25",
-    "trechos": []
+    "trechos": [
+     {
+      "chegada": "20:10",
+      "data": "2026-12-20",
+      "de": "CGH",
+      "numero": "LA 3581",
+      "para": "BSB",
+      "saida": "18:25"
+     },
+     {
+      "chegada": "14:00",
+      "data": "2026-12-21",
+      "de": "BSB",
+      "numero": "LA 9018",
+      "para": "PMW",
+      "saida": "12:40"
+     }
+    ]
    },
    {
     "bilhete_ate": "",
