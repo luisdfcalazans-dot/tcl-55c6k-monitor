@@ -18,7 +18,7 @@
    "volta|GOL|20:25|CGH|BSB": 1419,
    "volta|GOL|21:55|GRU|BSB": 1472,
    "volta|LATAM|21:00|GRU|BSB": 1618,
-   "volta|LATAM|23:40|GRU|BSB": "US27400"
+   "volta|LATAM|23:40|GRU|BSB": 1551
   },
   "ida": [
    {
@@ -1325,9 +1325,9 @@
    "volta|GOL|20:25|CGH|BSB": 1419,
    "volta|GOL|21:55|GRU|BSB": 1472,
    "volta|LATAM|21:00|GRU|BSB": 1618,
-   "volta|LATAM|23:40|GRU|BSB": 1561
+   "volta|LATAM|23:40|GRU|BSB": 1551
   },
-  "quando": "2026-12-09T04:02:49-03:00",
+  "quando": "2026-12-09T04:22:09-03:00",
   "volta": [
    {
     "bilhete_ate": "",
@@ -1962,6 +1962,44 @@
     ]
    },
    {
+    "bilhete_ate": "PMW",
+    "bilhete_nome": "",
+    "chegada": "01:25",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "GRU",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 4535",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1551,
+    "preco_cartao": null,
+    "preco_direto": 1634,
+    "preco_usd": null,
+    "saida": "23:40",
+    "trechos": [
+     {
+      "chegada": "01:25",
+      "data": "2026-12-20",
+      "de": "GRU",
+      "numero": "LA 4535",
+      "para": "BSB",
+      "saida": "23:40"
+     },
+     {
+      "chegada": "10:50",
+      "data": "2026-12-22",
+      "de": "BSB",
+      "numero": "LA 3572",
+      "para": "PMW",
+      "saida": "09:35"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "",
     "bilhete_nome": "",
     "chegada": "14:50",
@@ -1981,44 +2019,6 @@
     "preco_usd": null,
     "saida": "13:15",
     "trechos": []
-   },
-   {
-    "bilhete_ate": "PMW",
-    "bilhete_nome": "Palmas",
-    "chegada": "01:25",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "GRU",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 4535",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1561,
-    "preco_cartao": null,
-    "preco_direto": 1634,
-    "preco_usd": 27400,
-    "saida": "23:40",
-    "trechos": [
-     {
-      "chegada": "01:25",
-      "data": "2026-12-20",
-      "de": "GRU",
-      "numero": "LA 4535",
-      "para": "BSB",
-      "saida": "23:40"
-     },
-     {
-      "chegada": "10:50",
-      "data": "2026-12-21",
-      "de": "BSB",
-      "numero": "LA 3572",
-      "para": "PMW",
-      "saida": "09:30"
-     }
-    ]
    },
    {
     "bilhete_ate": "",
