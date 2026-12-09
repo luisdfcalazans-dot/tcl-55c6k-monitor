@@ -7,9 +7,9 @@
    "ida|GOL|20:35|BSB|CGH": 1391,
    "ida|GOL|21:35|BSB|GRU": 1255,
    "ida|LATAM|18:40|BSB|CGH": "US26500",
-   "ida|LATAM|19:30|BSB|CGH": "US37400",
+   "ida|LATAM|19:30|BSB|CGH": 1938,
    "ida|LATAM|20:30|BSB|GRU": "US25100",
-   "ida|LATAM|20:45|BSB|VCP": 1231,
+   "ida|LATAM|20:45|BSB|VCP": 1364,
    "volta|Azul|08:10|VCP|BSB": 840,
    "volta|Azul|18:00|VCP|BSB": 1052,
    "volta|Azul|20:20|CGH|BSB": 1291,
@@ -289,7 +289,7 @@
     "paradas": 0,
     "preco": 1133,
     "preco_cartao": null,
-    "preco_direto": 1231,
+    "preco_direto": 1364,
     "preco_usd": 19700,
     "saida": "09:20",
     "trechos": [
@@ -327,7 +327,7 @@
     "paradas": 0,
     "preco": 1133,
     "preco_cartao": null,
-    "preco_direto": 1231,
+    "preco_direto": 1364,
     "preco_usd": 19700,
     "saida": "15:25",
     "trechos": [
@@ -512,27 +512,6 @@
    {
     "bilhete_ate": "",
     "bilhete_nome": "",
-    "chegada": "22:25",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "1 h 40 min",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 3384",
-    "para": "VCP",
-    "paradas": 0,
-    "preco": 1231,
-    "preco_cartao": null,
-    "preco_direto": null,
-    "preco_usd": null,
-    "saida": "20:45",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
     "chegada": "23:10",
     "cia": "GOL",
     "data": "2026-12-18",
@@ -634,6 +613,27 @@
    {
     "bilhete_ate": "",
     "bilhete_nome": "",
+    "chegada": "22:25",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "1 h 40 min",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3384",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1364,
+    "preco_cartao": null,
+    "preco_direto": null,
+    "preco_usd": null,
+    "saida": "20:45",
+    "trechos": []
+   },
+   {
+    "bilhete_ate": "",
+    "bilhete_nome": "",
     "chegada": "22:20",
     "cia": "GOL",
     "data": "2026-12-18",
@@ -668,7 +668,7 @@
     "paradas": 0,
     "preco": 1432,
     "preco_cartao": null,
-    "preco_direto": 1566,
+    "preco_direto": 1633,
     "preco_usd": null,
     "saida": "04:35",
     "trechos": [
@@ -706,7 +706,7 @@
     "paradas": 0,
     "preco": 1432,
     "preco_cartao": null,
-    "preco_direto": 1566,
+    "preco_direto": 1633,
     "preco_usd": null,
     "saida": "06:45",
     "trechos": [
@@ -820,7 +820,7 @@
     "paradas": 0,
     "preco": 1444,
     "preco_cartao": null,
-    "preco_direto": 1566,
+    "preco_direto": 1633,
     "preco_usd": 25100,
     "saida": "20:30",
     "trechos": [
@@ -934,7 +934,7 @@
     "paradas": 0,
     "preco": 1550,
     "preco_cartao": 1581,
-    "preco_direto": 1566,
+    "preco_direto": 1633,
     "preco_usd": null,
     "saida": "12:30",
     "trechos": []
@@ -955,7 +955,7 @@
     "paradas": 0,
     "preco": 1550,
     "preco_cartao": 1581,
-    "preco_direto": 1566,
+    "preco_direto": 1639,
     "preco_usd": null,
     "saida": "17:05",
     "trechos": []
@@ -1014,7 +1014,7 @@
     "paradas": 0,
     "preco": 1603,
     "preco_cartao": null,
-    "preco_direto": 1633,
+    "preco_direto": 1716,
     "preco_usd": null,
     "saida": "08:55",
     "trechos": [
@@ -1172,8 +1172,8 @@
     "trechos": []
    },
    {
-    "bilhete_ate": "ASU",
-    "bilhete_nome": "Assunção",
+    "bilhete_ate": "LDB",
+    "bilhete_nome": "",
     "chegada": "21:10",
     "cia": "LATAM",
     "data": "2026-12-18",
@@ -1185,10 +1185,10 @@
     "numero": "LA 3021",
     "para": "CGH",
     "paradas": 0,
-    "preco": 2152,
+    "preco": 1938,
     "preco_cartao": null,
     "preco_direto": 2207,
-    "preco_usd": 37400,
+    "preco_usd": null,
     "saida": "19:30",
     "trechos": [
      {
@@ -1200,12 +1200,12 @@
       "saida": "19:30"
      },
      {
-      "chegada": "01:25",
+      "chegada": "12:40",
       "data": "2026-12-19",
-      "de": "GRU",
-      "numero": "LA 1302",
-      "para": "ASU",
-      "saida": "23:15"
+      "de": "CGH",
+      "numero": "LA 3120",
+      "para": "LDB",
+      "saida": "11:25"
      }
     ]
    },
@@ -1339,9 +1339,9 @@
    "ida|GOL|20:35|BSB|CGH": 1391,
    "ida|GOL|21:35|BSB|GRU": 1255,
    "ida|LATAM|18:40|BSB|CGH": 1525,
-   "ida|LATAM|19:30|BSB|CGH": 2152,
+   "ida|LATAM|19:30|BSB|CGH": 1938,
    "ida|LATAM|20:30|BSB|GRU": 1444,
-   "ida|LATAM|20:45|BSB|VCP": 1231,
+   "ida|LATAM|20:45|BSB|VCP": 1364,
    "volta|Azul|08:10|VCP|BSB": 840,
    "volta|Azul|18:00|VCP|BSB": 1052,
    "volta|Azul|20:20|CGH|BSB": 1291,
@@ -1352,7 +1352,7 @@
    "volta|GOL|21:55|GRU|BSB": 1225,
    "volta|LATAM|23:40|GRU|BSB": 1516
   },
-  "quando": "2026-12-08T23:31:05-03:00",
+  "quando": "2026-12-08T23:40:29-03:00",
   "volta": [
    {
     "bilhete_ate": "",
@@ -1429,7 +1429,7 @@
     "paradas": 0,
     "preco": 1035,
     "preco_cartao": null,
-    "preco_direto": 1230,
+    "preco_direto": 1363,
     "preco_usd": null,
     "saida": "06:00",
     "trechos": [
@@ -1568,7 +1568,7 @@
     "paradas": 0,
     "preco": 1064,
     "preco_cartao": null,
-    "preco_direto": 1230,
+    "preco_direto": 1363,
     "preco_usd": 18500,
     "saida": "17:45",
     "trechos": [
@@ -1883,7 +1883,7 @@
     "paradas": 0,
     "preco": 1331,
     "preco_cartao": null,
-    "preco_direto": 1662,
+    "preco_direto": 1840,
     "preco_usd": null,
     "saida": "07:00",
     "trechos": [
@@ -1921,7 +1921,7 @@
     "paradas": 0,
     "preco": 1363,
     "preco_cartao": null,
-    "preco_direto": 1662,
+    "preco_direto": 1840,
     "preco_usd": 23700,
     "saida": "08:15",
     "trechos": [
@@ -2022,7 +2022,7 @@
     "paradas": 0,
     "preco": 1490,
     "preco_cartao": null,
-    "preco_direto": 1662,
+    "preco_direto": 1840,
     "preco_usd": 25900,
     "saida": "10:40",
     "trechos": [
@@ -2374,7 +2374,7 @@
   "ida|LATAM|18:40|BSB|CGH": "US26500",
   "ida|LATAM|19:30|BSB|CGH": 1938,
   "ida|LATAM|20:30|BSB|GRU": "US25100",
-  "ida|LATAM|20:45|BSB|VCP": 1231,
+  "ida|LATAM|20:45|BSB|VCP": 1364,
   "volta|Azul|08:10|VCP|BSB": 840,
   "volta|Azul|18:00|VCP|BSB": 1052,
   "volta|Azul|20:20|CGH|BSB": 1291,
