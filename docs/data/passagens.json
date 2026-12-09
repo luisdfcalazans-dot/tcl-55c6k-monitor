@@ -18,7 +18,7 @@
    "volta|GOL|18:00|VCP|BSB": "US15900",
    "volta|GOL|20:25|CGH|BSB": 1419,
    "volta|GOL|21:55|GRU|BSB": "US21300",
-   "volta|LATAM|21:00|GRU|BSB": 1551
+   "volta|LATAM|23:40|GRU|BSB": 1516
   },
   "ida": [
    {
@@ -946,7 +946,7 @@
     "paradas": 0,
     "preco": 1603,
     "preco_cartao": null,
-    "preco_direto": 1633,
+    "preco_direto": 1716,
     "preco_usd": null,
     "saida": "08:55",
     "trechos": [
@@ -1299,9 +1299,9 @@
    "volta|GOL|18:00|VCP|BSB": 915,
    "volta|GOL|20:25|CGH|BSB": 1419,
    "volta|GOL|21:55|GRU|BSB": 1225,
-   "volta|LATAM|21:00|GRU|BSB": 1551
+   "volta|LATAM|23:40|GRU|BSB": 1516
   },
-  "quando": "2026-12-08T22:36:35-03:00",
+  "quando": "2026-12-08T22:50:45-03:00",
   "volta": [
    {
     "bilhete_ate": "",
@@ -1994,6 +1994,44 @@
     ]
    },
    {
+    "bilhete_ate": "PMW",
+    "bilhete_nome": "",
+    "chegada": "01:25",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "GRU",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 4535",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1516,
+    "preco_cartao": null,
+    "preco_direto": 1567,
+    "preco_usd": null,
+    "saida": "23:40",
+    "trechos": [
+     {
+      "chegada": "01:25",
+      "data": "2026-12-20",
+      "de": "GRU",
+      "numero": "LA 4535",
+      "para": "BSB",
+      "saida": "23:40"
+     },
+     {
+      "chegada": "14:00",
+      "data": "2026-12-21",
+      "de": "BSB",
+      "numero": "LA 9018",
+      "para": "PMW",
+      "saida": "12:40"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "",
     "bilhete_nome": "",
     "chegada": "08:35",
@@ -2096,27 +2134,6 @@
     "preco_direto": 1567,
     "preco_usd": null,
     "saida": "21:00",
-    "trechos": []
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "01:25",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "GRU",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
-    "milhas": false,
-    "numero": "LA 4535",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1551,
-    "preco_cartao": 1582,
-    "preco_direto": 1567,
-    "preco_usd": null,
-    "saida": "23:40",
     "trechos": []
    },
    {
