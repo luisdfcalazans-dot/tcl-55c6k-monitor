@@ -17,7 +17,7 @@
    "volta|Azul|23:15|VCP|BSB": 1052,
    "volta|GOL|18:00|VCP|BSB": "US15900",
    "volta|GOL|20:25|CGH|BSB": 1419,
-   "volta|GOL|21:55|GRU|BSB": "US20200",
+   "volta|GOL|21:55|GRU|BSB": "US21300",
    "volta|LATAM|21:00|GRU|BSB": 1551
   },
   "ida": [
@@ -150,12 +150,12 @@
       "saida": "13:45"
      },
      {
-      "chegada": "18:30",
+      "chegada": "22:20",
       "data": "2026-12-18",
       "de": "GIG",
-      "numero": "G3 2026",
+      "numero": "G3 2030",
       "para": "CNF",
-      "saida": "17:20"
+      "saida": "21:10"
      }
     ]
    },
@@ -1298,10 +1298,10 @@
    "volta|Azul|23:15|VCP|BSB": 1052,
    "volta|GOL|18:00|VCP|BSB": 915,
    "volta|GOL|20:25|CGH|BSB": 1419,
-   "volta|GOL|21:55|GRU|BSB": 1162,
+   "volta|GOL|21:55|GRU|BSB": 1225,
    "volta|LATAM|21:00|GRU|BSB": 1551
   },
-  "quando": "2026-12-08T22:15:49-03:00",
+  "quando": "2026-12-08T22:36:35-03:00",
   "volta": [
    {
     "bilhete_ate": "",
@@ -1580,44 +1580,6 @@
    {
     "bilhete_ate": "VIX",
     "bilhete_nome": "Vitória",
-    "chegada": "23:35",
-    "cia": "GOL",
-    "data": "2026-12-20",
-    "de": "GRU",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "G3 1462",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1162,
-    "preco_cartao": null,
-    "preco_direto": 1399,
-    "preco_usd": 20200,
-    "saida": "21:55",
-    "trechos": [
-     {
-      "chegada": "23:35",
-      "data": "2026-12-20",
-      "de": "GRU",
-      "numero": "G3 1462",
-      "para": "BSB",
-      "saida": "21:55"
-     },
-     {
-      "chegada": "11:20",
-      "data": "2026-12-21",
-      "de": "BSB",
-      "numero": "G3 1750",
-      "para": "VIX",
-      "saida": "09:35"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "VIX",
-    "bilhete_nome": "Vitória",
     "chegada": "10:55",
     "cia": "GOL",
     "data": "2026-12-20",
@@ -1629,10 +1591,10 @@
     "numero": "G3 1456",
     "para": "BSB",
     "paradas": 0,
-    "preco": 1185,
+    "preco": 1225,
     "preco_cartao": null,
     "preco_direto": 1394,
-    "preco_usd": 20600,
+    "preco_usd": 21300,
     "saida": "09:15",
     "trechos": [
      {
@@ -1644,12 +1606,66 @@
       "saida": "09:15"
      },
      {
-      "chegada": "11:20",
+      "chegada": "13:10",
+      "data": "2026-12-20",
+      "de": "BSB",
+      "numero": "G3 1793",
+      "para": "GIG",
+      "saida": "11:30"
+     },
+     {
+      "chegada": "20:25",
+      "data": "2026-12-20",
+      "de": "GIG",
+      "numero": "G3 1848",
+      "para": "VIX",
+      "saida": "19:20"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "VIX",
+    "bilhete_nome": "Vitória",
+    "chegada": "23:35",
+    "cia": "GOL",
+    "data": "2026-12-20",
+    "de": "GRU",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "G3 1462",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1225,
+    "preco_cartao": null,
+    "preco_direto": 1399,
+    "preco_usd": 21300,
+    "saida": "21:55",
+    "trechos": [
+     {
+      "chegada": "23:35",
+      "data": "2026-12-20",
+      "de": "GRU",
+      "numero": "G3 1462",
+      "para": "BSB",
+      "saida": "21:55"
+     },
+     {
+      "chegada": "07:10",
       "data": "2026-12-21",
       "de": "BSB",
-      "numero": "G3 1750",
+      "numero": "G3 1830",
+      "para": "GIG",
+      "saida": "05:25"
+     },
+     {
+      "chegada": "10:00",
+      "data": "2026-12-21",
+      "de": "GIG",
+      "numero": "G3 2098",
       "para": "VIX",
-      "saida": "09:35"
+      "saida": "08:50"
      }
     ]
    },
