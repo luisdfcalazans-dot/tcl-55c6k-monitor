@@ -9,14 +9,14 @@
    "ida|LATAM|18:40|BSB|CGH": "US31600",
    "ida|LATAM|19:30|BSB|CGH": 2207,
    "ida|LATAM|20:30|BSB|GRU": "US25400",
-   "ida|LATAM|20:45|BSB|VCP": "US28000",
+   "ida|LATAM|20:45|BSB|VCP": "US22300",
    "volta|Azul|08:10|VCP|BSB": 840,
    "volta|Azul|18:00|VCP|BSB": 1221,
    "volta|Azul|22:10|VCP|BSB": 1221,
    "volta|Azul|23:15|VCP|BSB": 1221,
    "volta|GOL|18:00|VCP|BSB": "US15900",
    "volta|GOL|20:25|CGH|BSB": 1419,
-   "volta|GOL|21:55|GRU|BSB": "US21600",
+   "volta|GOL|21:55|GRU|BSB": "US24600",
    "volta|LATAM|21:00|GRU|BSB": "US27200",
    "volta|LATAM|23:40|GRU|BSB": "US27200"
   },
@@ -104,12 +104,12 @@
       "saida": "11:10"
      },
      {
-      "chegada": "14:25",
+      "chegada": "17:25",
       "data": "2026-12-18",
       "de": "GIG",
-      "numero": "G3 2074",
+      "numero": "G3 2082",
       "para": "CNF",
-      "saida": "13:15"
+      "saida": "16:15"
      }
     ]
    },
@@ -142,20 +142,126 @@
       "saida": "11:45"
      },
      {
-      "chegada": "18:05",
+      "chegada": "17:45",
       "data": "2026-12-18",
       "de": "GRU",
-      "numero": "G3 1358",
-      "para": "GIG",
-      "saida": "17:00"
+      "numero": "G3 1486",
+      "para": "CNF",
+      "saida": "16:30"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "MVD",
+    "bilhete_nome": "Montevideo",
+    "chegada": "11:00",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3280",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1145,
+    "preco_cartao": null,
+    "preco_direto": 1737,
+    "preco_usd": 20100,
+    "saida": "09:20",
+    "trechos": [
+     {
+      "chegada": "11:00",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "LA 3280",
+      "para": "VCP",
+      "saida": "09:20"
      },
      {
-      "chegada": "22:20",
+      "chegada": "01:20",
       "data": "2026-12-18",
-      "de": "GIG",
-      "numero": "G3 2030",
-      "para": "CNF",
-      "saida": "21:10"
+      "de": "GRU",
+      "numero": "LA 8016",
+      "para": "MVD",
+      "saida": "22:40"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "MVD",
+    "bilhete_nome": "Montevideo",
+    "chegada": "17:00",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3322",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1145,
+    "preco_cartao": null,
+    "preco_direto": 1737,
+    "preco_usd": 20100,
+    "saida": "15:25",
+    "trechos": [
+     {
+      "chegada": "17:00",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "LA 3322",
+      "para": "VCP",
+      "saida": "15:25"
+     },
+     {
+      "chegada": "01:20",
+      "data": "2026-12-18",
+      "de": "GRU",
+      "numero": "LA 8016",
+      "para": "MVD",
+      "saida": "22:40"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "MVD",
+    "bilhete_nome": "Montevideo",
+    "chegada": "22:25",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3384",
+    "para": "VCP",
+    "paradas": 0,
+    "preco": 1270,
+    "preco_cartao": null,
+    "preco_direto": 1737,
+    "preco_usd": 22300,
+    "saida": "20:45",
+    "trechos": [
+     {
+      "chegada": "22:25",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "LA 3384",
+      "para": "VCP",
+      "saida": "20:45"
+     },
+     {
+      "chegada": "16:25",
+      "data": "2026-12-19",
+      "de": "GRU",
+      "numero": "LA 762",
+      "para": "MVD",
+      "saida": "13:45"
      }
     ]
    },
@@ -203,44 +309,6 @@
    },
    {
     "bilhete_ate": "UDI",
-    "bilhete_nome": "Uberlândia",
-    "chegada": "06:25",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 3657",
-    "para": "GRU",
-    "paradas": 0,
-    "preco": 1441,
-    "preco_cartao": null,
-    "preco_direto": 1737,
-    "preco_usd": 25300,
-    "saida": "04:35",
-    "trechos": [
-     {
-      "chegada": "06:25",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "LA 3657",
-      "para": "GRU",
-      "saida": "04:35"
-     },
-     {
-      "chegada": "15:25",
-      "data": "2026-12-18",
-      "de": "GRU",
-      "numero": "LA 3626",
-      "para": "UDI",
-      "saida": "14:05"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "UDI",
     "bilhete_nome": "",
     "chegada": "08:30",
     "cia": "LATAM",
@@ -274,6 +342,44 @@
       "numero": "LA 3626",
       "para": "UDI",
       "saida": "14:05"
+     }
+    ]
+   },
+   {
+    "bilhete_ate": "ASU",
+    "bilhete_nome": "Assunção",
+    "chegada": "06:25",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 3657",
+    "para": "GRU",
+    "paradas": 0,
+    "preco": 1447,
+    "preco_cartao": null,
+    "preco_direto": 1737,
+    "preco_usd": 25400,
+    "saida": "04:35",
+    "trechos": [
+     {
+      "chegada": "06:25",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "LA 3657",
+      "para": "GRU",
+      "saida": "04:35"
+     },
+     {
+      "chegada": "10:35",
+      "data": "2026-12-18",
+      "de": "GRU",
+      "numero": "LA 1300",
+      "para": "ASU",
+      "saida": "08:25"
      }
     ]
    },
@@ -324,7 +430,7 @@
     "de": "BSB",
     "duracao": "",
     "fonte": "kiwi",
-    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HBSrscLSrHtLv12eIUyRtToYWdtYOBa0SQes9nqHAdH7mphwGYkcwhGy8AHpkSiL-TZXy6lmvpl81v3ahlFiPs9V1oAPIe4nONA6pFBr98kGWIF7AIsBClGZ0ilP74byhpKMxpzQxbyd6FvbS3CiN2jsnfaA41rlACKCQjsE-3T0UEPosHksVR4Mhut3qgs2x_BOPEUk0IqbR65yWEvhGK-GSvy5_JpZ_7n0ipDBDu6Z49exqQXH53iap1xSBa3AE-8duxDWIgZ6psjShBnkF4Gl7zmSZTlyTcpPxNvPKqFmMz2qXlKFtEhSpDT8KEGwnmGNGz4Uc-IXfF4iPYAjGFf825v44uzguQwLLxAqscK1HUxL8oqitMRSLNNbboCVd6MuLjbkx-hYnwRUYpMXQsUs6qHwXtmjERAtenijceTX3ct-01otgOWOuPoWLPWz1teqBXi3nI3Z10D6G8OSe4OYaLc-YecgTcBBp6hgyIl4jAjxI26d4WCKRNsVRMIlnKf0x-yxdDk_m84zxju58CeW6aUitsjl-TkGMzI_APtarbIejztBuT_hAmsUk53JtdIGJGTk6omi4kFdp_OAMGtx6mbC1UwuxxvesMReXf66w5uNfdXmnTZWgAqkCuZkK3WZtAuqMV0mxUUDjJcvqkqOrTpfq1AYJTmQjKJasyWQk3fa4x0ajilGu3gsF6vU4MWgFQKzUmyu_BW5k-1jQIn5EzEJ4UDODZgrn8jEyWMoN5jcoTWntlH4sy12L-7TmWjrvmG0jkl5jt6MljNvIk4LTifsJFW3TBcUDKIBlTWlcp_1wLvBAjCqknaKx68afpAAPncgV4KKb0HtuIuW87igf4zUqHV_PLGsRmoQad2oB0atNy4n4BY1GFoVG1SC9znQFIWCBtZTMFqECmAsUl_c1rUeBtInSVKkemnfUpcyKMRQM8MJKvcLD_DcmLgw8n-3BUI_WocxSWVq_GagqxOKbOD2gGwaSQyakcbMGnIEkNlYjas04x2lqfwm7IEckmvkckFUUv9LNZOSzlC3KBWVIo-9j1UjbgeTeqB5K-vTHBBujEcIbaS7_KIXr5HUhPAICMFv7RTFzQbqHbVM6qw%3D%3D&searchType=oneWay&searchBags=0.0",
+    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HNxVtddEzAFck7C02BNaijVg5y7L3fdD7s8F8BzDCclo6KxdgBNTMAyhfsqPRclzB_0BdHeiiinNZ_fintdUH305_IMU2Yr7_-QvKtJWePuepZfSL8szMSGglh05UPIlfyQ8tmYnqwlUezgls2wdaaFggDzHQiYkoNxY8yATEGdtuAsXGk7s8OE0Xc-P8Naf5EQKYAZmiHZVU-B_l2hwlb98d05Z45QHB1p4BivQUxGHaNCzKwT_5AdOhPaCcpig_Z3YbQgmLSDgUyS89lTc4mUrbFxIvswTJ3H0YFN0zjQpYUU6onDIkCDp2AtVJOVH86jXoW2BA5nuodPftpZb7oG3GfYsc8VzTcW2C2EZ2w1dVKgshOlCFmttJK4R3e2BwQiLJZN_CXIhmZO57FCeb9f7CW60AGqdbBpkUOhojiJUAlpBrj2j-XAFtIMYXyI5yQe2A9a2Qzh3o1BtHKq2TOAh-lFQSejW0E-lQ6umeyEDvvPdfnXJq96bmx9xcLxUMaNI5QXBMh9GHDUA242oukqxMLmZYKsqyXTJZnIEzH0cnxvc2ZJpu9FAJ7wafCSow7IAuiFQ4OG52MydFfmZ20F0Ga4Eca8_y_8xEk_r5UTbAM1uL_TtDEFINeJzGYAMbaH9k0kdl5enZ9imPQgZKxlz5xpmkjNA7LYFhI9za39ToAyF0NFO9U1GvCBqe-OWhmNt2fh1DT8ndf4TT-cAQOXF1lpjaxjiFjH0Z1-QIxVuUNme1e8A_mdDpUZtNfEkJLlhJ32q8mtJFI-i9uKFGTuyCUOMnIqAzqsm1ccqu2KVq0LBRoU2Zj3hN_tKZy43MiRjlsscxeGyuWmXxPFfA4xX83l0CYepWByYx_80CHRCOZB9OkNeUrVbWyp6rk3Xjvucr99DTCwtyBw2X-E86RauykhBuBlXaLfDnJVBPJUEfAxYeYEct2g0ITgiK4t9B_G8dGXRSt-5_j-p5v7uQTtXIFXrDW9O1jsJhdAWGM5TvBDt2hhjToS4h6xt5CUISWTAhdb7G7Nk-sS3hVoAxIe7Fe5knaNcxbBRw5cHl0wQHiPCo3cxwuXGPhqwiFCTk7SXahY8mEzYhsgHz4G6ARTZwrbW6GGy8RiEIryfxcUQ%3D&searchType=oneWay&searchBags=0.0",
     "milhas": false,
     "numero": "AD 5046",
     "para": "VCP",
@@ -345,7 +451,7 @@
     "de": "BSB",
     "duracao": "",
     "fonte": "kiwi",
-    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HGYmBxPAFyo49a1fT4aSzyDgocLo7TolgboDOzuj27_g4pwsAUtrZALi8L1UZOTnHKBG3Re0KsRKU14ZCcKQ_tjxEZ-eFvC0zPjG5H85AOhtjw6lC1zoQ-0AYzGQkVkO4jswgixkLjYdLom2bmkbnaHwmyl_tk1TAQeFrUwBHVuERGGG2EZyWSziqOPs-Ol1SS9SK6BEqXax_CE8pqJSpg8-DUU2SsEl_f7M_5vRvr2KCWwdLpuhlkqXSi0_Tr2MwDyiKgF1ctWBjXBODGvYFT3FAra2eQ-kAxWfC8fjpPENV5monuvwJ58nfr0DqNVxsdZEbrL9hQFzL54eBiV27wNFDDWvWwYwVD3oOsl0Y0erFzFlEAlzt5HbG3WaXfNPI6HANoyxV4SkjPEZZ0dP7ZKzfi3uV4qZNYDIz3sbR9KhwZuUBZwsIcCJGHrRD8JboKct5Qdsh3nnxlu-VdfZABP9yyiHU7N538gnr9wc-priBbFRVFbO26MrfUD4ao223w7Ih4f5nYoNPPv7wxMFHA36d-H5ATq_VCKFQW_jCIVFobATsm2PfTIE1lAt4yn32j4djTzXWSm9YgvSSUFOJIpTLRPYUS1Cl-fC9RZqbmH6dnvQe_u4eTe20mJKpYeSxJ1AdC_oosMCLX5KK1GrOzMNpiqTTFrNf46922vZGNHcClPBrUeWHQqwjQnxc1vBvyxsIXOeRw4BoosO-GW0AbaO2bi66qxRoyjcrYzc_7IQEPXqgyAdEFIyeHiX8JaVnc5Pkhq8AMTP0ny6Km-gOJKPkCQH-onYoklROnVZD86A7vZNaQ-6lC9lFZdlkz4rFm4uLJmOLVv8lXF37ylrmDDvvuOhUAqi0Fu9Pg-TYmMEjkqWv12Y6CjfhdYdA6eYCsd2y1vZpa1-l71G1bXTg0hsAS4Phoau2ujSintCZKnP6nAR3EKVP2f_w-j7jTt4vydBAhU4R78B45Q4qpryn5WMOQKb6f0MDXvmuUKiyUpcV9LQFUT3-wQPXcsW9KlrOf9xw-_JEyqXUO-XGO5ND_eEEY-tnsc8QFVTbPEMmR6P3bAHPmk05oo3HuEHYo8GEUw3AJglci9QayWBSlzxPqA%3D%3D&searchType=oneWay&searchBags=0.0",
+    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=Hj7657fzMoBFQ9NCWM9lqKL6TZN28UtrBZcLCroLHQAwLnBHcWOULPdAggbPHoxKVRHp-XdCJCNhhPFB25woKFYLCchnrkAZvvmr2-ubF0YKC9Uj9pYUdrPV20RNhkJv-ifDaYaE8IobxYceKhpRZdz4GY1ko780d6yRa02niR7Ttu62reuxSxFNWKlbqP-sXK3Cc3gHZLLYW9gIempce9m15Iz2NCQkFIgU200BdQfFWlLknwb8btAncxCyvd-tAHYMbhD7jazB-9dtif3re8a-LFZGJoX-_k7F71lF7BjkgWFw2YxtV-VYZEEOrS5MQXD7FL0ZTE40it3JbqJJLenPy0T99-dplWgCFamyw8WWas2CKwavsqJ2-rZFudN2J3VmmYto58rKVhtRxAV94PKimjpk3bmZHs0atp-FJrC0cnvhwrdtSuvI1eUlmwMq5NsCCxuGe4nO3ISVaKzTv-bh7pEwjZ_j-mwbDXdLB7FkUUl7JCyOiOcSs05lymIUjpvxhLcpssqm1ceXHlxml0B1mfnfGADH9TVpqJit4d1tu6nQW2A9AKzKl76NE0CgFjnPncNx2Ls7gd0wbMtupU-uUNrUVl40rkiCx24baMY0gXwBHa_bkBuI3n4ws8EzBXeDS7hFmZvpOUnCAYg7m7d5rxdCijr0oTNqmjfVE5AXywnT6Eqh1ne5J6oeTz_Fj_H3UGC2n1oMwWtn53Jonnxkg-BiEhiMktJDXgsqe6zJnIEgvEWrv0FersN0KqpqiPgA5Ve3wresYLODD9fw33Q1kAQVfgGa4TCkcpkDOO7vqlOCQc3JQkm1CtJwrZ10kWAMZZxrOqq7FbhX-WzQu_TFz-ux3l6m-kWBFWuewsIIVMIN3fZQIrIt21__i6kfsJPtKDjKHCKVUym9fkP7ctUWPX4lgGWNQrkworZnGJZfuqqITNqX_e5iwrP4lW-Jj6UwYDpL3uWNqlpDZg_iSlq-ZyKtUQ5kpHyHFsp0np5TX_CjcqoCgdlUZxwqV7ZIGWwgWeE2anmbxyG3cZ9tOto7RHU_y0k7MLh-ra92f3YluBlNhXQZaPODePk-y-mJ7yetODjZ-2V_5oS19pO2dlQG66zE4wv-cfKe_4sNLfU0%3D&searchType=oneWay&searchBags=0.0",
     "milhas": false,
     "numero": "AD 6596",
     "para": "VCP",
@@ -366,7 +472,7 @@
     "de": "BSB",
     "duracao": "",
     "fonte": "kiwi",
-    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=H6k0uEu7apwPvY0gGNimOSieD2eP05OmqoFs2C5uPt4jk5iMPlHg53pDlATmn_0l-NZwu7q1bk46g3X8zhkPjkKdEWnKkHdsUenz_0et78fMX3LYpIPEjJ0ajg5bRL2mcYdQvmpDIaIHbZEKFujDWII2gpZHqFY7XXmlTCaBfzggCUS4JTX0ZV_g4gbm3bcm_WWF7vwR-tVno1Y1QzqzayqO9X3WJKEUGIyrEoEvkxmoZdUSks0hoazXdedBnvWlMcy88kc_wNGVX6ibo0jx2gPRkvZI3z_bp6jPz6lCE7hih8vVBdgLS5rvHt0Qu6KE-L9_5VXp6298C9nO7R2bfTp7O9Gq4EkYmNJjbicLynvYaRcpefp7MxH9PhZbCyKOOBPkfr4W9Gu6lYPdCPlnsAsceJnurlBppa8sxTjiIu4pR6HAvSAz9NdfIaTB77ae1n94gXmqZ3Xd4EStd4EyLQom1WL3hHD_TZGZPn62YQBrIepy-UPL-Hg6Xgbc8jr2XoIltRdk9YbV5DayVncZuGDasnQ7Mmm-M2fJmhlTwkJPPQHnjKX-aWfnAauRPQxV7-vKQAF_tZK8X4dtkQTCYXc-EIOgPnGp3Jrimn9hu_h7DNLbXzG-L12TMqW_i3iSrp9fvoKpSSCC7CadK65ejSTyPEX8Amv7vUpOG3h-Hiko_WhiaUA63c-Pyu2mdAZFBhXrrPvlz1PqZywvq6x9FFx3WJdLcVnmqS0BYOnTuYhgvztNKLnqBZn0hpsJstdIOv4vXRu9hGKLaN11cVZOBLfagzfUQ-zoq9DYQcrUahVm0ioMuuI2TdKU1t3m64Jw_bqepSLqwhv-JUrO5TgLhTmk7gHdCGw_wFTlMpVtyJz9gaR7JYDYDdMmvcKW9To7LGcZSvWkgHLWxNMA2dwCZYuET4xE3n6cyl-Kw-CZkkOfDDHgVuw9E0OWuthsxT0MU4OyXnoxruQ8Q24U8O9VWvBgWGneS848sqp41ti4VwjIxa2OtMnewqBaRjuMhXdgPtIgi14Dg0NDj4bHtvKVJX6cVf9TZuObPFIoQttHpyOqr3uF5fVinnhdJ170z0WW04L2RKXad-Efd8Edj9tDeUg%3D%3D&searchType=oneWay&searchBags=0.0",
+    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=H9gvrr93W0-ie3K3RixsuXtEVzg27chP_yWlE0ZJRKXc82RoudBfQ2vqUfUmRBL8ibqygDuWJBcEKmW5SymaJXZRmN9ysCk7G1nJ0pjPRr_5RW-d6c4fP_8w8DDO0D5O-BJMorr32axYUjgXZUthfBTuI5N3WbPMHNcNcozK2H6IAgVDgX6LU5DKQulx6OFPnU0jpDDSfJED1F9hWUrlvcpBasbz5yFO4WN-EJjX670AI7ryNfi5QCp5C6qv3AJ6S7aSD0AtM87oYawmz8ZMG7Veh1EyjmM6Tn72ZRe1b8mrjS3B3ImSIWg9sMqPCuBNWdEdjzho2IP5-M5V11Obo-W7ubQsMlYcrf2xwB5s5fEIG0kg8nuWggofNDiu6bD3KLDkreRfOO3xX-PQWNplLfAQd9WQgGRNT5KVQWx7lA8uZ7ySG18-OW22vyJ7qZAsgmVWZ9xFRz9vAc5HHr8t3DdS1U8rzuQ9mQLtFXpqAg4mgqT3A6wrCSuFWxGc12Qm82fpfYcwCwUmCW0uRsEC3JGqx0hU6XZK5AYNv-eTOu8kJIrUJEbTnoo7CUBabuQm71U089jsksPy_egAlsZAWYTIv12wAwQMmqqjAEWfb-HNghDv2n9wYEDyf_S7cTHXvzsKd3qg2YUXny0lq-A17kXw9d3s_d0i3Y1UQ1zM8fEE74eiU79oq8a9XQI1K-u_DwI7s-Hfa4vszA0jySo-WXRbsx8W7lN2jazddike8MfqhsxAew_9zMGYvK3V_41i7NROnFM0fpLNAIKyLcR2NveIwkqt-flAqhEm2GSRIzAf9B2jfpsaE0PEZQAOf-BbmDMlDeJ3ixfQ1ET0yZwAfs8hULDQIHmvhGaZUmK26aJxNXsc2kZ0yW0fz8Pzz-GHPRRIV0gTH7tXOFoidQQHbVYCxicrBj2XF7BZ_6ZTHjztgtOm5ZdWl_usaj9zZVQT_blSmyRJXLQf3dbAyhmPE4-GW-ZP6-5m7-_kLM3I-IqZoW-Nr36ThQ5bOTb_KYizQdcTbuuwWDomHXNT9QxP3aFbEZlFgm-QvNds50iJYxvaP29vWDIOKW_e3s-ULugDJn-XCoapA8bGvIuIr5rhWl3BUT8Gqi795hTMbxqMYEbw%3D&searchType=oneWay&searchBags=0.0",
     "milhas": false,
     "numero": "AD 4048",
     "para": "VCP",
@@ -387,7 +493,7 @@
     "de": "BSB",
     "duracao": "",
     "fonte": "kiwi",
-    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HIVQ8BNWoyI4tyVcm2sVb3eErkKDvfbyuq-kYy8sMLKrwoY8S5nWMhIg_EgSThrkCdS5fEK5UithcbPURLC53MbG30CoGioIeU_zwN0dIQCf6n3tdXf_79ww4_S9ureFTArgZoWier_dlhghNYO5FJRDJTFotWNKp9XnePLHdJGJab9F1wvnksw9zJ78PkvS444x5k36BZ1vjcv5C7FRUeCubmmXVouQYzNj9ORrRBXtM1e72XyExIL6XeIl51jLFE_Oceu_1_GwdERsA5f3iUJJJVxBJxNwSBEDvzUN72_pMZM4_EfZK3y8EF38ICZHgN4eEKE1qP3ibU0CCYtIgGf_FG982foNvy9f0rwTanRlUvgyYcT9Yu1Wv6dzuxnugtShrBWBSd85xvP848bxp45iRK-AQPcpFPqlIIZ7b0Qk3KGaRy6gqY565fGiZc1tZEMeY4zAherWMCO79EzqcBZWEhe2SSnqcFN5JJhBq_xglHTARFhY4DmPB1KNL-jgfP2GWMPncYZHx035I2AVHJxDJzTjAQ4BuqLTIX4qy8U6f2FWGYgXypT-47z0H1z4SR01nqd5A7TGxytY3PkH6Uu2ZvFzrqPsc8zdhHd0Wxu_hT7FUrvlBke3jX9Ss92AkAEBse_1eTWuzff4HlNvk1EX0IJpdtSQMxmHYl124LW0WfmdCXNgEgWOJJIPSOH--Fj8WEMJafafY9zfpuLPA2GJOvHxgR0z_aXnY7U77WPNaeWtosfVHv-WeGGcxfMMgTgR9oJj1Vgk5qdmdNXnFE2VzkRU0JBqKvfbbNru--kLqsJvLEaukJjVlelQuk-lP0DIPM-bOn8fcpU84uVqKak5L-oDIsZ26UmylLOe1PQQSXhtYyjvJSFzV8m2vUDLhyE76O86WebeD4ZjzkLeOxWwmhJqfSzXXqg_iS15_msM92KgGBSst8xuZ8QqbXomPgPvv4jJovt8QtdeSUtBzmYPGwy42WWoOmhTZyFUu_wLvjHekbArIwPjNd07-Pd1mTZNLd--ZJOSqREJWCWEJ8fb0ejlgRlXtDk-9Opk1TF97zmIXez05DYPF-Cj3uStaEyxNpv4mjbXd9DeTIKQ5Ow%3D%3D&searchType=oneWay&searchBags=0.0",
+    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=H84zZ9opIBuNdY-ITPkgA7wp59zDn-6zpYPyjVggYjR92ZXCAMKuSol453zDF3NAFjNUqntF1nS7NQqE9z86kelzSm0TyiyOB4zXSiX2olCEhsq-J1nMbEMEU4JmkHntLwEqKPfb5KN9PhNTOp44wnbo_orS3xSrcULM1cgUaiKD7qu5uo_Q_nQMgYGcWTCSwYVhdiYMrgkH7eR0V4pR2D9Gb5T5hB2XcpeygI-UMijPZc8AtWJ0I6C7vH2p2Y54uafGzzfYa_ACgg1ksupjhm0AzIKfShRsBRXq0sHmVOxHw1sCRyPVGqwm095xywgQaE1JmiIhI5e-fc7Cyv23YLI9Gs1vMCO31ItSn2EQvWGciuOz8YSh2yDQcV5l873iPaCfo3thIwStczAB2_SY8-NSfGp3XYL8xI3q--pxqRFSygOi3dqzDIGkeUQNY4qoOaZY8os1IkythgET_uBAiEpbDaguDP3sbfXe55EqKADFTJ0L3H7MbkLywCxuM2lJnp_js-yeG8uKWfbj_PJr6pbNvBZXiiShaZkhKbAfB2Aup7EcozWwt31IbeXSsQ1Om0i9GMue_RdZjekMa9koFKq9mw2QqQX1uoKRsVIQ-Ih_LZcg3wUgHez3opF9i2Zp-Rc24hmFGCUijlYolfK_zYqU8gA5okQP4y23bopxELMcNa-wP23Z6kWgBNcfj7u184OgMX1hg4S4auhT2K4QCstfK9hdXf6ZLEVKG9p_QLm3JZ7vEAvxlnKIsSiaqOKZfMd9J5zXngBer3pisMaDatjtvI-F2z3zYITE2GUSNAeIDIJJTL9XaKYIOfTDSI-OtnD6rgSUZXBfGFALtiIjZmw9eePB-vM5UFWSW1aMcO2zdzHTftuJ7SCvgk-zX2Hm0XcNRsvkl_y9hfL8CH0CP3tx9nf5mj_j5CH9-BQ7xfsvDwd0UYzm38M3aPgcgmSu9gzaDe_0iwWADPgtB39fMgDyenB-WBFzXA5FaaB-fJ3AeJZa7ZkYi2GifXi-FY1ngOJQ-ZHLnXOgSsiFbVVq853a9rI36snHbFeXqjk0pchGye3TnmfqPtvX2x_PZQfUl5XxL66W6rAZhGWwKWvAUag%3D%3D&searchType=oneWay&searchBags=0.0",
     "milhas": false,
     "numero": "AD 4395",
     "para": "VCP",
@@ -408,7 +514,7 @@
     "de": "BSB",
     "duracao": "",
     "fonte": "kiwi",
-    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HCtK0J7wZ6xhqZFTiRJyfo514p-2XJtZwaJnMFi8bdvY7FKUGYWy1PcZ_bgwjjhIVR-BOnf7SCt463aIqL9e83wOU9Xkpx3gAPFVUWoadi1GE_RlK26MVnXJm5plnMHUS9BqMWxrBOO2k20KTo16P7PDy1rfxd_DiHKxKlhGxJAfR4sLRq94pFXYMySYtc6p7l78fElI5j1dgq8gJggh1NPKaaWZJ4BOoC_Kg_G5WGOSY1mR9CRCFuUnCA1AkSlZOe0yF0vXPJ2xY4MZ0ZnLNzd7SJJ9DSkx_IuEGaBOdE6VMSbYhdW2LxkEGHtiw_al4KASaFtAefNPu2lh3-WSwDPNTRX-2obuxpr8qeZjV5PRUhq4A2DwFEtX1JQB_OlSEKkJxHu4BHGAByVFP8mg1Zd_-mi7JcVRENwLFTTIayvvPYWyEfPun9lRg0eQYIPPvj1BgeFfAVl9M6zuftPK1WQnKOg_b0Fhalo_lXuuB-dYiAgkY0J1Qo8oCFNf60dOnIXd8tXMTe3PsQcrqM__U45fQriM9oehy-W85tdOLRRGQQqv0kIusqD1poDYVboyKR_vUGaYoBkGLZHPHstOkaD-Q0Qy_XURsHPJ7IupuPes3IBDccyUQ6Ok7G3z6AUnBnXokZREIubJjIIPAJpyBXi9XgeJB8m9hYrjp6wIpLM9Rij6Ey0ug6Nn8TTCUF4NynIllffDP-82mtV2Rd4ibNWRegoaiJHK4SeBFpDECmWvXTWawc4yftoKFpvwvcoDqCjMWoOTYFjG72M6p9_9te9d8yA31Xc6EWYcXJOv6AAodOtVomkiSLC7lUkpdQ5eKQth8s0RLh7hxIbQnj6EDdRokypbiO9Hw97-PMoo5NF4TKJjSYPLT91TuaJKyx3Uxrdk9PHgUY-GOwbOTI_avFf1EtJRDdcnxX9cDzqx7JKiTnXfkQ1XZC5o-_ZIlburRMfsxFsXXnmCvhTxeJQHaOAQg9rgRojDX1WWvzkSsX5TwBpDxxhSLgDqMxdzsZ0D5y6jrHcoShvU2FqaOBbk6rNV9RrM3Z28NkzwBYZ7GwNGpVquYzDI-WjgXZrX0-LTeBX7GfHaiSWf_qh3754eTsw%3D%3D&searchType=oneWay&searchBags=0.0",
+    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HpXtt68WqqTfifpia3Vzi6NhwDANLI2SM5Nq6TuO2y45d0dkBrBHc-bza7Za2dcFAdXrYWvY9sN_P7BfxYl8cHeTBUfgFQcv20SHzq_n4c77Yg9a5gr9Klgs3gkub5LJ153lhW13-8Yyt4_Kv-wBN3DARs148AipW7ur_l_lM4PCtrxyG1BaSoKxwshtZpa4k1WcUYHLVY1tftdhLgayCgCLgWtkKdGTGR32TN77BqS_EHWYz_VJ3qwzF3SSTaHEDxr_vlsr9nghBHzXzEbfs9MY3LJO2Ycx8BI_Ik_GY4c3DE-OKZWT7IqpcFydS8lRf_FMNAYY43eMSoNMyZVJB6FR5w1AaU9Vj-YagUz7skIGKyJ70WsSLHfCPc46ScltbSRrUlQCmfAsUfImOkZcOw5ATZF28Qx6h7iW9B_-NnQtllVnKgbuXqTqWl0J4U7KwWYDFa7Ws1OHm_j8IPuqOQrHYSQJaqAiTm66HNEFoRB2oVwaEG8joVEAsNlMOvxycC3XG0_O1b1w2AhBdHcgBj5gG_SeEw51H23LRfWAs6_ajfV_U11lKmFxSNQeUo-hGglw3TLlkRSFcVashiKlY_jgIkk8ne4HOgUAgvQEOjgtNS5jVtLUr1NMZhoVK3R9c_iiGOJkSS35JdC5YtIxKXeQWFhmJv6Sp9zK_9-u7__Zi4Ogvr0FJgEvnhhZbT1650aWqgC2-8PrwaR4jfyPvHbyx9UFF-pjCi9Nr_G32zS56_vqv7k0kVbMFsBZaTAiqUESWa0IgPzwnGQrxdn8wbE0HVCHnZamNdwKBKFvrbZcIntQeSqOVRAldgb5e3iziFtjhrZjphMyAep4kfkWL6H9-H0Rw_WtA3sysgGjutaPWvzV_0-Y7acf2AmyECBfymY8JPh9rlIgn8ru_Pcfy0tAEsk5eza_4wPlAbvdoJ13nqwiMbn499HCHxT5JMc2GxcWSABTPuVBJpGGmmQFcPkOfE7XFR1Ds9wf2SGw_zOS7ffxcvj1JwH92VS3jjDvYxoszlrew3NDCoxxDfT8Q6VoXHke7bucnAitZnDFAdpFfBuEEWmUgYkCcQxFxdLjicRY6njy_1-OYXwBGixVHOTzQ4VLlyyGb1qi7FeTKWpg%3D&searchType=oneWay&searchBags=0.0",
     "milhas": false,
     "numero": "AD 4397",
     "para": "VCP",
@@ -429,7 +535,7 @@
     "de": "BSB",
     "duracao": "",
     "fonte": "kiwi",
-    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HYdESiI0TmNM5bPbKQOdfQkDcQky2rAAS8wp0APCkb2J3DjL0y2YwiX1T-6cohP-nU7nu29xipgv6qFGMzHELMS6-TV-02UL8bbLSMO0weeBEQsndRBha9HFk3iC_tbmNrctn6b3KTXJs_lWknFbi5URsud7_4GRvdpsxbq_-F_EeV5VKrHyDr8jfBYwVt4Plz5oHK98c_zOLdxFwx48co60uQdeg7lPUefOkPZrVcIPVV-geUZInLH8VaIGFwPip6zwRziqgQ_J-6Sqimz-9YZwonFySOUNEaa3xGLUSsYnc4teNdRgAGgaG7poy6IpCja3r9KiSIsFnQ5b-aCYH7Pr1uGgy6_CJFTaL2P0k_bmVshzJ8K2u1lHhQw2GMw2NnyPdz7puSSBeZIa5JXa141qbOBJilo3tTXr3Ft10HOqxcQ6n6aTu5dSJln7zqBEGquB9ztJmFdNbruKLQ-0VlBoMMa8rvPuAx5rmQdJtESygbLQVfpZsL0k-ugq0DqcamMPE92WnqggdDbtKe0ShP4gHCtmsNGZT3jM4Oq6PVqhQFv0KtLUC9gk5-frnDW86mHQwiOM9M27fy7aa5t9qPYzIfx8nj2cFffWaTrPAFha0DTGkY2earWjjVRX1iasu1YFe3smPFSllxS9FUOY8oGi1vhZxgwPvuNAnXkQnEB1zX_IQdDRIEZlMRFvkIIrdBdfMX2hMN6Qnwx7pZu6A8VB2ZftgLqsvKl8C_pEH3WaD4qZ7hThP_IL6SLh8NMFmiPPp8GHVIBeUdU9YQwqchV7cSK7ee44irDjLMK_ZJqI72xOnpcOdFQwFeJY14YBtd5drrD3kHssS1JvyqanT8P30S_ej1qJFW3KHGFdZXuVwXLqsv9QB0cUkme6x87M-RDqHkH7w1oaaVIVTC557Im7EnnE6C20shOIYcCit6C2_BkjBMYeTEgEk70aAYe4t40Ejs6An8XnuclNnxW3Y1ShDHO9wWq6_xJthEliAfpDkQO0fRmkaXdiwDsThDZH-0zsAA705WbbS8bSf7p4sbPIcJ6Qhc4ePGLkpuuN-QTUywhjfpci5DDs_L5Z5GCJj1KBuioQlrK8IcS3Mq3FcNA%3D%3D&searchType=oneWay&searchBags=0.0",
+    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HGFFxbkZRXzzzvmbMLMH7nPdWHMlwj7_KdoXLV8zQPq6RVu0EsN1-U9h1-PyRNwtH5-ucY2FVsXO2VDlWB9QHJYr7jXr9hzyQao7VxFPdsYhqcz_ZiT5-S0SSUdtr19F0q8VUfajCbcmTQnTWb-zXczf1K0EwWW-O4HsWDEnwdUwnugkNlp_23Bd74vUC-LN-gMeibGDNSEd12m7_zyK09KgDLerU2tOqlmWTTTb2Y-BIVFCe9dxdCixSNY3262Yu06HgY0I8q2gQG614aZ07rKHvMjDr7aRWiBGvrauAcRbMO7BlBxKK-sfNyV8Lw_yw9tPz0USqtR7YOeAXn63hG3M4IgpUDpRXjNC5HwQU5mZgk26YkySprGNwXs3Yl7yOnBGn1Xs4Jm1GygpOeaMTGaAbXfuUiEotlj-Pm-DpL13ddBPGMH6SWAKUQJeBo8s7ujjktTVoBDX3y62vUTNnmCHwEnwyS6LLY4kORb0iNwQ4W4PmwEsJyfMHBTi6yg8uqQpsZZ-rAs8n6Z6oImY5cznRAjr4P487oMLlAKkOj9iiq4rAFlEzaFyywrPkQFUQSJRxzdgp51Aa3mpAvvAn54sByEptOrV0q7i-SUTcZQutEegGTxq5bPLU4vK23i4s2cOEa8Cm6oxWx5HGmS5uHY2SOa4uAYU8uk7Z14-m5Q--poJJj5FkPOSGL8dX8meb0xDGkZiHq_ARiid-FICw7k9nPQ3s5n3frbX16p1V_8LdRUghN1LilnhjMMTdEt4BLYhJqTT0ilevrnp6Dg1bndsVzT7adovM5mD8T4vADZhpO1TrHLuMrlIMtlvOVHMjlalOO4TyiCoP_UafU5bOGwwwRu7j51lkgZvAW8uBhYfHmWEDo6qTjU9b_8DsUHEYuuk9p2dwJIWDlxwCIBi2xCDBd8JvcYrZ3pYAe2b6H5OzifxYdP3pf2PAIQlWJzlKxtRj5CnIrYDjYkrHwm2V3_wBFJMS_xNpr9ecYOvetBXMbfz1isdqjXCgrMqQf6Hj0ZpdI0v_HhIo0TSnve9DrlgFTnwrToylAJ6Lzc0La4-VNmScREpbwXJ3ISLh-1Vly_Dq2rfDtV5A3Ia948UOKw%3D%3D&searchType=oneWay&searchBags=0.0",
     "milhas": false,
     "numero": "AD 4525",
     "para": "VCP",
@@ -450,7 +556,7 @@
     "de": "BSB",
     "duracao": "",
     "fonte": "kiwi",
-    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=H162RI25pibZ5O3uivpItyqpSFRkoVHZ5xJrwsy9kr65tbzw4AauHLQEp-hsTQHEn3924Glar-GayBhwHasffJYDUe7nvKBcFalcd9KGa8sxFIipXKYnRx9i5KICD6iDS2UBkMG8vaJdTXeKbnizWcZ8_JQcb7q84CP5owPH-HwaHZpRyQKFF2PPZTRAJWHB2lZ1xqKC5tnMs_XGvOyaZr2fp9AH9KIr0eS5dghkSCo3CYzu3xrGh1kbDI1W_Sk_7GIXBJrnUnlkqDV24_BmqJ6e5vXOhyXL0qjGE83dOaxSxXV9evVQ-0JRMVpKw8emY78DA-9YvINWXNcHn0a2fyi4OUq4tEQFg1Ev4a1JGZ1k3-ol1dBG2ggloikV2SklGrMoBiyISwDo8HESN0RGLSf5dLVQJn3Yiulj5ovMDNyllHLfDdGdTnpsq8uC5DLkA9LnWK4BK3v3lAVWQgZtUaK6gNRICQpOA7ot7NI2YLnmO615eUofpCKXGPXnqrku2FSVnDnfBnTjKpGjxy1XVs-baaC91yHcO-qu8UjmOlzVeujy_QK5SN6Q0xYOZSFWOll4MQdVGsDDXCMHS3c7JKuKjQHJ6UeXSrfd3zgBd1D-k-xpZoBlk0jdNcJgxEQ76SOZt2qWuty5J9r4huabx_7XKQV9lLeN6G5AXvGnntf0FHsWymjS1LYauV1tqFYnPyw84E1BBZVyodiyfkEBkfbQSwsRki0QpouLpWbPc-jAwEmNiiHN6h45rAMoY4MBIZgBQpLZDrHOXGHfAZ3PQd6XdIEVcjO0tBQgvsN6-369vcDBAyudPS7YTB6ArDbW1yNCoDPu43u_494juNqqG78ZCj6-au3xNY8o1yKQLaTUM2Novpirz0qdPjpyPHw6Z2H28YKv_5-uWOjcdftWfsIxUsqahjVOyXMXKS6qHUwqD3vJllIfCrRxPcdRWmDvKYysUCTEhqZ0OatEuWvKb35Pq57IICtEtwtVA83tDdlo_7RWDuqKlzdbfomMi9ynQVcmZjD0MBhTN5prwEadainK_nAuLuCL9OYDSYQquAyJQp0EHYs5O3kClvAz7N766h86B-DNtmwyESDyU536M_Q%3D%3D&searchType=oneWay&searchBags=0.0",
+    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HiPlh7R_UCMJXTTa7HKrU6WYNv3dZRSMS5tNvEJHKyCkvE3p71I1LDFq8MatuIKBh_CvBtP9mmcVXbBNKB5Yp0AJ0v5TTRA_yUcydma2pcd1oCKfgX2LXeWmL6eQgewiSa1yx3WkV6VVxeLMP3aav4IzBUuVByfC1WoZrNuQ68sq2JFaXIL4TT-cTEHckQTD5AXuKPDP5I_M77YU_y6TLQ2ACkADNLzL_xFax13V5CJF1c_Y1FurBJCurj6h5AuvVscIdoqXO4tN_Qy8-1HBxKEu1HZbDsWbIKkoTxV_0TswLG4Ax7QvR3Q-c7G2mwi91o8TedxbCtk1iE6S4Y4K72n54V1iyd1XjS0AMw0xmVRvB5UL-mOk9TBl9qL5spqwmzrBeFBCVIm1mYtPY8r3lYNBROUR8-CghxarA7s5bvB98VQY_oB5VWDwMaccFH_IDYaC99in4SU_ywA5teY8jKQydw0dXvsxZrxpTMt2TqPvKryKcsl8mdz65bFj5zZBpLI6D-hva5U9ogPNFumXSmR7YTsV2A5jwjpHtzjFyNg7S50MzL6dtOwkt4eTfvV0A6r5TEb9RcxdXoVDdC2dOBqsVwin3UsVOC6jN9qhLYOOB3MLGgOoa3SIA2YhElfgNQnyWi8ZdkRxcznQNi0Vs5ZQWiRFfhTWVU-55jgK1MHd05P7fgCDmihlShlS1raOFuZ3EtagFwYPYM0eQ716BSOc8rRt_m4FfAw0qwhkAX7FpIIJLijxSceaCRCHH1f2XF0zpVOdRKkkUwCPTNsm-62DjO4dK1vtCK3iFHDllFEjXhuuc0ehb478Y-uKthH7A6D7bHGJ8PxPEOTk3wzruGDBVxlD1Ff8s2MwoNzoaSzy1ZY37hg4TwNnk724JKtS-LzdPodERfafuv-4WxbZ85wvPeU2N5Yg31PaoyJRMmm6zHB23JHEe14vtVUV_gP5B7RYa3reJH4n-1t2K1LSPG9q5UTrZ9nsVct7gkM9lPAMSL2Twhvwl7uVE7cfsjGVFWtxYPgMl9uS3iwUEO4U2e9ip_9VCmFvrck2rkqrsIDIm1pp2CabcN8_9D-2RwTv55cutJVRW0Yw8ERvW04bkvw%3D%3D&searchType=oneWay&searchBags=0.0",
     "milhas": false,
     "numero": "AD 4696",
     "para": "VCP",
@@ -491,20 +597,12 @@
       "saida": "13:25"
      },
      {
-      "chegada": "19:10",
+      "chegada": "17:35",
       "data": "2026-12-18",
       "de": "CGH",
-      "numero": "G3 1450",
-      "para": "GIG",
-      "saida": "18:00"
-     },
-     {
-      "chegada": "22:20",
-      "data": "2026-12-18",
-      "de": "GIG",
-      "numero": "G3 2030",
+      "numero": "G3 1314",
       "para": "CNF",
-      "saida": "21:10"
+      "saida": "16:15"
      }
     ]
    },
@@ -591,120 +689,6 @@
    {
     "bilhete_ate": "UDI",
     "bilhete_nome": "Uberlândia",
-    "chegada": "14:15",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 4578",
-    "para": "GRU",
-    "paradas": 0,
-    "preco": 1561,
-    "preco_cartao": null,
-    "preco_direto": 1737,
-    "preco_usd": 27400,
-    "saida": "12:30",
-    "trechos": [
-     {
-      "chegada": "14:15",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "LA 4578",
-      "para": "GRU",
-      "saida": "12:30"
-     },
-     {
-      "chegada": "15:25",
-      "data": "2026-12-19",
-      "de": "GRU",
-      "numero": "LA 3626",
-      "para": "UDI",
-      "saida": "14:10"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "UDI",
-    "bilhete_nome": "Uberlândia",
-    "chegada": "18:55",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 3585",
-    "para": "GRU",
-    "paradas": 0,
-    "preco": 1561,
-    "preco_cartao": null,
-    "preco_direto": 1737,
-    "preco_usd": 27400,
-    "saida": "17:05",
-    "trechos": [
-     {
-      "chegada": "18:55",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "LA 3585",
-      "para": "GRU",
-      "saida": "17:05"
-     },
-     {
-      "chegada": "15:25",
-      "data": "2026-12-19",
-      "de": "GRU",
-      "numero": "LA 3626",
-      "para": "UDI",
-      "saida": "14:10"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "UDI",
-    "bilhete_nome": "Uberlândia",
-    "chegada": "17:00",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 3322",
-    "para": "VCP",
-    "paradas": 0,
-    "preco": 1595,
-    "preco_cartao": null,
-    "preco_direto": 1737,
-    "preco_usd": 28000,
-    "saida": "15:25",
-    "trechos": [
-     {
-      "chegada": "17:00",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "LA 3322",
-      "para": "VCP",
-      "saida": "15:25"
-     },
-     {
-      "chegada": "15:25",
-      "data": "2026-12-19",
-      "de": "GRU",
-      "numero": "LA 3626",
-      "para": "UDI",
-      "saida": "14:10"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "UDI",
-    "bilhete_nome": "Uberlândia",
     "chegada": "17:15",
     "cia": "LATAM",
     "data": "2026-12-18",
@@ -741,44 +725,6 @@
     ]
    },
    {
-    "bilhete_ate": "UDI",
-    "bilhete_nome": "Uberlândia",
-    "chegada": "22:25",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 3384",
-    "para": "VCP",
-    "paradas": 0,
-    "preco": 1595,
-    "preco_cartao": null,
-    "preco_direto": 1737,
-    "preco_usd": 28000,
-    "saida": "20:45",
-    "trechos": [
-     {
-      "chegada": "22:25",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "LA 3384",
-      "para": "VCP",
-      "saida": "20:45"
-     },
-     {
-      "chegada": "23:40",
-      "data": "2026-12-19",
-      "de": "GRU",
-      "numero": "LA 3618",
-      "para": "UDI",
-      "saida": "22:20"
-     }
-    ]
-   },
-   {
     "bilhete_ate": "",
     "bilhete_nome": "",
     "chegada": "08:25",
@@ -787,7 +733,7 @@
     "de": "BSB",
     "duracao": "",
     "fonte": "kiwi",
-    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HeKm0PkwhpWGY8Uw_f4UdtXAFQ5RnZ0JBDBvqZWBWBrXuiTlDiflat8WY4bbXVMXAn4-ZvNclCngivPMiiAJr0n0iVEkFvrdMkD6zbY66C5gaEtsxt0R4P3uUofWovodWnRAgBmhJPiMjA9Htos8YMsGiIDvcn311hkh4Lx_mC4fjUXCkecBfpKM0CorT9uMF7i9oN7MAdOOMjx6_Neamw2aR8MdPW15YF9s-k-qII3Vj62gx1LXPJT2GGrF3zxtkaQDsoh8O_OIqM3Q--Tq3GwwBte3xPduTeb2PBplHG9uWc1jZwAvheLcQ-yAniWQW3kcRq6yAxdYHoH2Zb9LyxjOjTOl-5l-h2HUbSD7-XROaXX2ly93ZyKQqk7DvGHwX6P8ppSHGczQ39zfRg8Osx1LRCLWZUjxah95NfsJ2a-WqVkfybrB5xMz9x85co9rUXwHvmQog3brwIgJGwVFtyv8yKvvdgMhgYHuawaMFVr7JmtfoBtJVsGHgi_FBF02yVUzIJmUC9OA-6xui_ZlRJshJL4iX1V3VjI5x239Ad5-eEdqUW6O1x-G8HYd4r0-juga_oPpNJa3sUlickFB-hA-q82TDZ-cOkSv07K7WltuaXm5uxZl1S86QfuaOhg3k32FUFyh05Mv1e3SskUAGFYLEIicZhopo_D20Ar0MYTfSB64cVI_0xlTwTGpfOsHqG_3qV1pV7QZXWSw5yqSgExXfGNFomcMdv6pI2xW2qgf7TP-ts0OVqtaxTUIdznDKVEZ8nQm7yEUOgRUYt0nVmCQtLPWIc24lqWyYqFxXQA4IWN-Z9ixTMhqf2PPFGL894dfPGnpEGjuP0OsJfszts_7Jx6pW3Pr6gCYobKAfZdiJxWGf_Fkh8odiXjyeqqAGGqe3T5dpr9GtKJp6YG2WhxY2AJNcS6tXXjtxSsy_n4z-Xv6v0DbbGwyindCwgaTbIhTngRqxEIlJ5aOGzec9OUpc9-kH6z1E50MvfCNjUP0OpJnfTOOG0mNYL8L2SqH5tZ5Ds5aARl7YQYtmEJD35W5Wf1inDvlYXsFSiK0WCymmRdbPZ1B5CvqzPwSJ6kPXgStecUXkgHAcnGs0knlREw%3D%3D&searchType=oneWay&searchBags=0.0",
+    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HoWvH7ZDv2mBWEuD1SX8YVVkXftTVVtdKm7Zzs7dGjtZrY3A0JBHyK_BmoYY-CLA6P3OIQ9IRZNi72rgBvEP6zd_08f7qK2Z2qXENPlvjEnXD2cBktqBZ6Vq4_jctPZN3ewU8sggYHr6mqDWrx7RMFbfE8CeNvcKPL457IHz3yEy_c-65BrXnlLS9pv9RCAbmyqdXqBv5FDu9Pfxrjajv3RtSiCrUsb2UdquPmuBGMH_sDTFGL15iCmFOl24n0ueXd8uH4Y1K0GoyCPsnYCpcfl6DY_oo0-whStyBrYKASxl8AhADFRcwjwFYx2th5gE-wUPieCi5FOmXp9lU7wWrhxEoNRBX7atSrTzAvDa7oiuQp4Qihg3_Dn3TPCNrBCUJVAPFw2G5o6yaAt15IQlp1HucLCkZqL-WMVuMD7r1bGE1bypH-VC6nJ7JXK7J9Be-5XsIPrq6JsJmhTO-gV7qQAaBvzDE62Huu4j3PGv2l_kgHzqubhyeCZTdKCugR3HqK1XZDY8mxetCizGALm-wVighiZYnDkJvqVFevemPjNPINey6rAIRusDsIdEUlKgNFGokDsGwgizu10b0jhsGcffQKfi-qA3TqaHPis7sMqRxMgbew61p9IBuqhMAWBBm0e-Bu7HGipzFjWKNWdaFYX2O1NwbZk_fCutNUdUF5MQ5hIRsTlT8GQ1qBwiO6sIJwO-zZXSuX0erNM__liyE2hhW8oF8xf46dkAjqDrXYW5WnUzQGZv-pRh45GfZtH0GPiN2O1iLq-In2toOmpMEVPLCXTN6iqInhcI6f1IYC_Lkh4-No4ChB7MLtOfYve2sF8wqE6J72DMMGY0vlC9OiYDF_HtyL_6zNLCzffkg-sALCJku3dgh_dlrCXJarA4hrNR7v5TRGkzeHPEVmfIfcYetV6kTjUbum8eXzhTfd9mCqA190UdgELzkqX6pytAC0q1qGshab3iDtpHw8asIIPJMrACLARmk5HB8Gb467GFaqOFYsV3yhOo5rkqQjCPGq1tu9shSTj13YylLaE_MEk_N2kBhFyFHIqYMmtBRxnTb4y7HDnxI8ETadgJ-WNMrBfhEzw1JBskUyQ9S4KfjJKaU-GY9mTaG_2DYdoCNsOY%3D&searchType=oneWay&searchBags=0.0",
     "milhas": false,
     "numero": "AD 6015",
     "para": "CGH",
@@ -808,7 +754,7 @@
     "de": "BSB",
     "duracao": "",
     "fonte": "kiwi",
-    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HsKYSGnzhz1j44_qZ_Z9p_ljoBbkt6HywnvlDrIpVMLL-N44P-Ae_p8qW68okhuIn3MiGHebBjKSHVfYKg8xUlAMty0m3eWLKkMERTe1JzlqQIh4MzkCVaRo0X4Op557EhkDWE9HsPj8RJR8To44FnQbXVkFUXl6GGLs0rx1RztrtUsOjbLuwx564-yKMuSRwaCBLZiVqPXLrMqRu6jywsNFoh3QIsm5mdJtOqJfoL76I8HAbzdVGBKTVfrLIBxu5kK_Jw0qS9J9mP8LVvx6At-zjUuXW6OLz6sY5Yg_GZ19JyOCOKgFcqINf3PSgW2OP26vnJzYMbjt1ehPildQryXCXH-f0X29EokzfOy8DBXXyOjGG5KlYHmcacV8Xx9oafg7i8KprlrxHX1cI27G7ojK7UDJ9b8pgvoIqOOR2WUctXYbAozK_cOG-YThX8ddie1pQJzOpNtUIUh5x62L_LW4FMgiAFdRYTxG5Fx2nfQ37xBsqra9YNDoFOVARH8_L_kVrpJCXDkSU6H3tQPj6rBXtD_NXhvVSKVl2gjF0mAMzabZq-wc-PngtCHo_LjZ99SQ9dIpsANMGSqt10CUgUABekQwW8qacr1dwUidG31tXT4Fz6fysa5wo2La8AVOtVWpDl97XmM7oGC49LFhOcOC6LWhUjxfP5kkdVH4sI39frhUrIKveudbPrEPImm7zW_S7OkbQtVPTL4M1c83RMBm-6XVJGq0f_G3iKZ6JmynX5hlncTIeJQD1CYXmZN5rPUz5RfGKBP89gH1f17FiRaHv7_REQW2wYsjESC5pRuDo807Ksje1s-IO4PlBLfyr-Xr_D1Ygr5__GeUBiUSC9rx4-hcUWZbRvsykwzacl-PpnNUgu_Vym3H-ZqZc0nWZhMhZeeC9ULfIj30ZvtdbNzCqvQil1DrEgJ9Rvv5wDmI-QMv0ZZTM8gpx_l1WaotTTytC3FR1AOyJU8gh7CkXdfAO8XflA-N0TtMGacz5yh2kj5ICwOhyS2ThIJh2vCWBOIeEI90aesGFm1jFwHGCRuKhJWEyURDXX4WT0QAT8ee-V3yW7OsyOyS6swa4tkGFrfzVIjJwA9papHPpVV92rQ%3D%3D&searchType=oneWay&searchBags=0.0",
+    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HAI0sxcrVJaq9HxdIujTNwVfrSJUunadKQAmr_8-J6FMPX9lpKZVeEnC39np8zOe21og1lNB8SHT0svOyACwZAQukrPqnCU0ra-_d-uIwkfmWrmvv8bupfVgNonqR9lGy2FfiHRGFMv44_eBR8hc0b6vkcLhPi8wgKHgcrZxtXq0bCKQx1bCygdJYkCiBgqmEQVC0Ov4A834ACF3FpmPjQFh27XCswal3aG6AieYxAOfyRfYFo84UUly6qb3_w2T2OAEprgjoazf7uo6hA1ZgM6x5IKeWC7_ADHMRm8ESe1WjQm-dsIyZ8YhA6fDFXfxJiWZLX1B41wQH_zkJ-Z0EMM2d_Z8Z9Zj6-kTIdbrdr3HhcjxCoMSP66rwhcW_ZfhV1l8VJHiykTinYsq9UmblsdEiEI-VFRmB4QXFDtxUcN1U0ek_aIr7xRC2kEC9_XOb7wVd33B7sM3cv-zCKghH5KjPPES71wm-K7ENTjq80eALSasURHUEhGoE4yftkA3GKZr64iSEw53x7A8D8nZNpZKkn2W-zkfD6s5kZJ8FGkkjrCdklQim2eN0mrHTxCIMx4_mKaADVVfCj9miCgpY1S5AnLU53CVAXRY2Uq_Lq4h9moZXFwfnWEIQKj6hDN7lMnE47tbvEFWrirGS4HEEGWFpkSsEHQfz7Xho4RRHL5SEUn6MfJ5tPGNfnrDm68Y5JFGlrfyAVV71VsUjl-zxRW7clTvbOleuB8f9FB17AIX5VzAgr7IuXCtAMxH4Z3e5bh6Y8gldtNXeaAgWV_dZdYi5s1Hqquu5bxZFoFGQ3PJS4MaLflppJtYD0pn7FZUP4pdmLyWMhyOwHKLOdNpauCDfcnUMb4X_slpod1OzwrK9Yv6bGdAlF6LKySnq6E4aIxJ0yJAx-GEMvP-yqjSb6tsDnGFApV3SBDNRpXHfhe6oI51FUthQg5LHXZPEGMNSPqLiwXWbnpKWYtIylPzvCIetVC3891G4Rc1aFuf9kRxSqFcfIijuDh2Lks3QYer6kJBPfYG2ZLbJ7v1BEvOcdZRatb7Bnp6v113VX3Ogfplq0t8PUslJGAEwcppml5IWA-6p6R_gSAn0NMKjrcwlqw%3D%3D&searchType=oneWay&searchBags=0.0",
     "milhas": false,
     "numero": "AD 6037",
     "para": "CGH",
@@ -859,65 +805,6 @@
     ]
    },
    {
-    "bilhete_ate": "UDI",
-    "bilhete_nome": "Uberlândia",
-    "chegada": "10:40",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 4768",
-    "para": "GRU",
-    "paradas": 0,
-    "preco": 1641,
-    "preco_cartao": null,
-    "preco_direto": 1822,
-    "preco_usd": 28800,
-    "saida": "08:55",
-    "trechos": [
-     {
-      "chegada": "10:40",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "LA 4768",
-      "para": "GRU",
-      "saida": "08:55"
-     },
-     {
-      "chegada": "15:25",
-      "data": "2026-12-18",
-      "de": "GRU",
-      "numero": "LA 3626",
-      "para": "UDI",
-      "saida": "14:05"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "11:00",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "kiwi",
-    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HntfFUn9ZqY4TBIH840DZQvyuYMpS12-aYS3SgxSqJtNkCbomcVhqQIWkpOXZqNFo5ZieXb3L-h1h7G9nNWdgQzPvSodcgRCbuvzB_bl2EZJ9pzEBrZs84eNO_5lnlYmvAM8PSZfv3DrZyuiY0kd7BFD4NcaTsN9ukgYaPg_LkSMs_Y4C6PuVZ5_6myrVQpYHNjKZZHrH-MgEy7WuqkA8jbmWlTa0O-h6Nk_HaNpCrtrTILCfbwh8B8JYT8XeCEZHiaU8nfLG0exCjnNicOZmZ4D2jUyPD3DV_2vq0epONRwnICacXXOcQJ0NhLq2VZttlE04ygnRhE132hT-tCkcok_U5BNO9s29Qwqchu3UlRUIUwckQKi4HMnqp5jYAl-F_g8SHPISc8m3N_j6vnWxzvUWzQgIF1vnz0RwlCUNehS65gqyINBGLe8PVOkwmEz7rajhlcAvfI44pw-O9S6gpvPir1PYz-KuK4Lw_EqwNQKKnQ0_zKLF5QCJSuVNtHUph6yeXvtw3p5IWiYjLfpyg5D1ixoC-jubGxmoYZSa3Vkbh7NBDkA_T-rd5gjq4pn2VOLpTNhUkzciHJrWSOL-9ZY81M132VxsMC5i-P2OD90R-5zIgnGu7_ikLRXqYgScQNN3IftQB6H3gjpcEeIBRE4ZRufThVS_NCLHBr6--MrcUNutXEw1OqijYG-qNl-VLnXsfbZDAQ2DiXN3lPNwbDTDL6jCc6MOl9GrnGKkWFlYhUd6BvC8SCrbgdNXqNZjS0QLNvJrB4D9FA8m-qtIA8WQRzbEEKNdCeqKnf-uRhXc8fz_C2yVU9FG_neKnI7jV6ODAJ9BurLsB7nkIpnXprAJ5cdxE3ExPhlvJbIiyTSlPp3mzWsPi1l7GRoWkjUn37y-NDNJoGYdHiAeAEuZM4dbInFzv3tHvjskOs79LMzx5ItNzU_y4miplbEtx4BFlZZksnN8WnSE2rGga1j4bp3_pt2wpHw2mVLHK7RNFgV2Ord6Y0G4WqAOjoq6_kZI8WnpVMB4PfiLcP1KVpCXockKJcGjcwqWNm9Geav_pLeLEldEV176l0IynPUwtvZlnRdMXIlNJgwIdENhnWjllYt3_vf0tW3uepGXgwW7MLM%3D&searchType=oneWay&searchBags=0.0",
-    "milhas": false,
-    "numero": "LA 3280",
-    "para": "VCP",
-    "paradas": 0,
-    "preco": 1642,
-    "preco_cartao": null,
-    "preco_direto": 1737,
-    "preco_usd": null,
-    "saida": "09:20",
-    "trechos": []
-   },
-   {
     "bilhete_ate": "",
     "bilhete_nome": "",
     "chegada": "13:25",
@@ -926,7 +813,7 @@
     "de": "BSB",
     "duracao": "",
     "fonte": "kiwi",
-    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HO80lzR-4fxGvGj04QTESOuTr3EW7RJg7bobV7cNwxizZZDTjwbVFabRL6SmdFxxotNEok57fj8oYtSb-9wR0bR94MbZiY1L1ag1mv_VV-mLftmM7mB3V2bROpmGNa28adhq-kN24mVWa3DPhFfvLhl5jItgPhWc1FB5MKt-aYVJAAWk0Xg8_HMYzw-_xBwenXZyMRRvxy9fPq3B5CmUx3cIolTkrWjnLLaAO_bkhJYyIwkYiPCk8cOHRPBIi2o5R4PreCVX5kCLyvqv-gsfGQBX1PqD8F-nZWntL44_T3naC4uOQx6qxKkJhts2EDqwYJDVyRQajBTB-NJHSGUGbkmmUsfVE_alspE1ATXb4yhKKGGEjttpbUNRrF1BP7UGWhCDhyqVpN7qWTDfw4dKlsyUwrmK3k7PtFkovt5hJ87vNyFzweaafSkPttzSAmket1FOT8w4jsAOP5hphEgLj-Oj0KbSUq1bghLFpwOv4U_FRhomDsIObAwIZQveeMxi7QpdLwbg7am8ys0ah1OlMUmtCNt3-ufBlBQB5CcqpA_Z3rTYIWHO6R59-ngUs9kR3uJ6G6cHEa5HRUkHdZ5QnjxcjIlguqeEj1h54tEzpW0sUzeegdVGmtmeeaPmkQD1g4VMpeQQ0eSB6w0aEQC44SvLZyfv1Gik4hQITWIGm4T-bSO6683zQcok1vdalgqdUvJS44bueTlo28yEMoTwtK34Rp0cpwNy-c_9UQTqht_R51D-AimjwVCVvTiFtXKcTlTL6mM8QSzrnPlA5tdOCLnfRe7AibTrDmfCdwwtLHFovHZA6f3Wo7hlLYynioWD0ArqlGNRDjfv9fQymffuguh2VMZvC_oAIlxSZeigE2m9rmHBFnr1Yv7HTTqVQg6o8rWUX-2K6rImUZtARbfOeQWC4fu40MDMdAu7MhN2ulwc8w7OA0mAgUKxz2tLdrzObq8bSOq2tAivzQb1rnfmt-JCOuZPkTAyYomWr7p1pl6N02RpDZznJPVrgv_zsuTuI27lfR_ArJR9R_9UzuLy4vGmCoPkf0B1k4r-MxWPPk556EFbPNrRPXhmdeyAOD0fpWoj4TJdFM70-INW93291yQ%3D%3D&searchType=oneWay&searchBags=0.0",
+    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=H9qtg5ueG4g_J3FEUwNKYZGZZkZmbthfP7ejc424Fre8U29A1LnpmSvzlWWxcy-YBPwPo3KI_9ps0b8aThemar1MDZNEsROwk7QB-rzaOaldZIhpK1oIG0O3aYMYVywqOR9j3_Zkjpz_VIPi0IWA3EWNWIk36aiiY3OmtNaruo7BkRcSQ3usphFS-9SLE0OSXDe6p05DUUz0nJPTfsqOhUtEWS-npp-cF7yaHgI8A4UAtxA_ZcmswWARZG3qwt1jba6E4UgYfxE4HX6Hp2rpeRBQLTGnKAt5nbSbZHCpRVXx_aInD4pyLpem1eECA4VihnyF1bL6QjG9RTvrKugWWfJR2fKSLQwmZTvb8IaErn0ZZ2qz8i3-yUK8azw1NLwjVoIGASZTSJpC5ruoKG3VrtwOW8YY6WNVjhdFNFSlLF_nOU-qBntEz0UcN5w_2WwAb3llh-ucAS7Mk_QKXC8VDCDCBoNDl6VMnuvIwKekfqkOx3LrNFiOz5PoO9dvgv6SSKWsCqyjeslfjhojqWO4TuFAh3h4sEW0fe_loaBp_VwH_So57z-_ximW_KOtdO6DjSHZuQBuXeLzJYj0ChEqir82gGfxAmw5C9TOPfwWnVQDQXhwlUl9aK1tr95zeA_R7ucfP1b2esrN1vjrc7etepVBG7Vz_mVLO1_g3B5L-jXwC1KnH4uXNJr9zdM83XJ2Hp8d1vD2IEWF8rTwxY9DxYwgJzHqC16u9wd1mHPDlWzztKWORKw0SWwYODR3DoekdxtGe2Qstsd0BfcLLzM-cWCOJKP5nDFdi4o2zE07gEj7lWcNfC5aurdEaTkV--yZX-x0M2z7tvQaZS8H2-r4KD43QZs46YGBUwqcCRqFSUwybJ6m8wj5Y3QPnX3l7IY0BrYw65UiJBphEhYoT9Vbgha5yoow24iFqxjjBoVs6OJCILYh6vXVGCkoed0exUcHd2xSHSM0zvsMwsStKrbEsdApOW7u0ABRcYev1MpiM5W95pI3Y9M1mKBXgSu4wpej56ZksOq4h5ve1WCNKfWn5eek2d6qebR-Il30oDo4czL-53vbmTpvPUNgqY2r5vDcLpoJ4s-EnQgdPhWGMTdz5ty7uAnQRxG_F9pwkMSOsww0%3D&searchType=oneWay&searchBags=0.0",
     "milhas": false,
     "numero": "AD 6012",
     "para": "CGH",
@@ -947,7 +834,7 @@
     "de": "BSB",
     "duracao": "",
     "fonte": "kiwi",
-    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=HOYUIUNj7KklDfzvzvv5xovQ9uCg0_gRwm8TzTo9FIb2fynCeHmxwBzl-I9z-KbwB2b6WdDm_HJkPYqe6RMLi1NXbMmDvot-rD0Hs7LdKVHqCq7WmFaM68hPst8llLWM_K-fBcGhavKOtNJCL-Kmnb_1lOFtjqGbiROM1Z2VVR22ZNJqc0i2vhxceEkg6jJi3DFVZCtGEQp7dBIDeVncSRTFZUdUIWMSTzSnq-RZnDaDE-BaiCnNLZsH0kAXOUXz1kRRMPtdk8xlqqkH0m17N2AhlJ9ypPq7kUUwC0MpTcAKDfcADqB_wZFFx4No8YjmfybJpuOYTbIT36qkhaz5DSLU-QuBnDPOGucReDwh7W_whReQBk2ZnMmuzwfHkC2Kf9Nk2eVh9TXaGhYFLvcDaV5cwFZkTefPKeCncMf8zpUow0_3x7TiVVE_jsQb9Yv3YCSJYXkKTlx9t-i6sBi1aBoxDiohZ72xFVKLYQW6EKKO9PmL0LB3adE2uPW8VunQh9cXpEx0qxJDbG88Nb3UanFWI1NjSJ-_91NiGMsEIZnvoAqLbvtvzvaHenIWeX20sT1vBx7-l67W0jOM71tMuBNYbt671jMcXub0ic1bDw9HS_Abjg3lySNRKp_iYZ8V5DVHgmUf4jRO4ZHA-SnnXIeSDhluuhUVzZsfGkxwTQ-hksWwVXqrkXp5RA9CiI_G9JmM8OfgYlH8Ob5MQIi1wTi8Iedsz0judXASk9-LHkan8Uf84f7HqNlFCO74wUadGqjxMPfyBH6K8Gpg0efWYo5g-96goQPD5FW0ksriqtmikCceB5cuVl2eYFgiktMgpkkbfT6ymiPu0n0EgjQjbtrZDU2M-0ITuv9ASBt-feFxNcFJ1FNMtuOtaj1p21BxuQxs_PdDKrIXpiMPDuK4B4AScACKbfDNmy-SB06t8ifrvOnH3yto1mTuDGE2p1OGINpTopOiEC6t6m5EFH8EELTIm0-jfN_-1A1vJUSDCYCQRGvqDDghCtPfKxFXAMt8-idlfyhsugnIZMwa3GM6HTaNGEbHltDZhHHETXBxqJ40835DJ3yuhrUUuvyYqC_QOcpBIjBNdUr9SPrYKDJVIUw%3D%3D&searchType=oneWay&searchBags=0.0",
+    "link": "https://www.kiwi.com/br/booking/?direct=true&locale=br&currency=brl&passengers=1-0-0&token=H8WoAoVhAkdsBDRmdk19au9pM7bH8Hw-UGCbPgJKsilONPHzm7XIJxEAgIolqA3gFQoAq8CgiBHi9-FxDvTrNU8xBZ2lHMx3exDmpiONOVApDXm3vZ6Tg1ucElRglzveonRriVfOp7wFBNhOSK17rUWu50dC1G9FxTxtOQnzwBJ-Qi9P0eSncAE8MRcAx1EkihjhXad16Yl4IvjBIDxG5q2esRXA2UKu_P_Qto0IhkROrwIO989f0dVx2u0mnpJOgOps6ZAOCLLnVaBdTRuyu9CJn58sIbqZ2WVdC8qANR7Wfuyb6bosveUIN__R_S1JXHhK5nBJ8FT6WebDvjL9lRenVOTlP566ZOAX_RGjVAXXUc2ybrDVlCnZnJkmMak0W-H4siR_ZpuLtAiBZRHFS4QKUXNOTpqmhqIf9Dci0kzf4y-aTgMIi8RFP-YIWew6LiXPD835kIjgwoFfKTmZhQWjSFz48mQWkLDHoJwHy98Eqx7R3AsstgmX5yZGODmRphZmP2-gsC-k4BI2lTEWzIabvlRNEfR-aTgBrWyrtNayX6_hhIEsnGJq-obGuvsOfW7CcTumW6Y6_q-iy9oInM_g1iZX3ujMH1caruC_TAsc9eoX7MF9Iym27oQrfBwm6JLtVvBCpkboVlXjT5te9piXWG2cqrVFB91LK-eL5kWF1PKSGJF7vvT1CeGsePSbELnR1jyykgl8zQ_Ukp1yj2QDI3pp3ZnBXQychLA4odwaaNwcZ-4B9uI2rGGBhckqkiF_Lu0sJIMOTAMu3pJ5spIO7oZb9-gbsrhTTrW3n5EO2jNcaqRXKXt9h-iMiSxXj6fdPbSGX_PxlX6AtDIbGNTZ0ERNQvYwGUGwBJ1tFLm5P3Dvire0aRVFJ3xscJAguFOXnVP7crdKP-mT9xI_5jNVTJW9TZSXpLCEAuig0ty7oRS5mWoaMDylH2OOSLuAncf-OeUiaUgsTvkZ3eN92sX0YyGj_UivbQRJ-v7_KqeCOmyVvWOUgag73D91Zpcr5EGxGu0pZxez7roY0hedVKKJlZna4N3fC8iVvCpzlVptLh33gIRiwCPC6DmCKzUUzQ5JTHCqCe6Uk9Uz2UrWhGhuqRVUOKq5Eg-gtCjePe9k%3D&searchType=oneWay&searchBags=0.0",
     "milhas": false,
     "numero": "AD 6017",
     "para": "CGH",
@@ -958,6 +845,44 @@
     "preco_usd": null,
     "saida": "16:50",
     "trechos": []
+   },
+   {
+    "bilhete_ate": "UDI",
+    "bilhete_nome": "",
+    "chegada": "10:40",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "LA 4768",
+    "para": "GRU",
+    "paradas": 0,
+    "preco": 1643,
+    "preco_cartao": null,
+    "preco_direto": 1822,
+    "preco_usd": null,
+    "saida": "08:55",
+    "trechos": [
+     {
+      "chegada": "10:40",
+      "data": "2026-12-18",
+      "de": "BSB",
+      "numero": "LA 4768",
+      "para": "GRU",
+      "saida": "08:55"
+     },
+     {
+      "chegada": "15:25",
+      "data": "2026-12-18",
+      "de": "GRU",
+      "numero": "LA 3626",
+      "para": "UDI",
+      "saida": "14:05"
+     }
+    ]
    },
    {
     "bilhete_ate": "UDI",
@@ -996,6 +921,48 @@
       "saida": "14:05"
      }
     ]
+   },
+   {
+    "bilhete_ate": "",
+    "bilhete_nome": "",
+    "chegada": "14:15",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "vp",
+    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/BSBSAO261218/1/0/0/Y/",
+    "milhas": false,
+    "numero": "LA 4578",
+    "para": "GRU",
+    "paradas": 0,
+    "preco": 1719,
+    "preco_cartao": 1753,
+    "preco_direto": 1737,
+    "preco_usd": null,
+    "saida": "12:30",
+    "trechos": []
+   },
+   {
+    "bilhete_ate": "",
+    "bilhete_nome": "",
+    "chegada": "18:55",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "vp",
+    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/BSBSAO261218/1/0/0/Y/",
+    "milhas": false,
+    "numero": "LA 3585",
+    "para": "GRU",
+    "paradas": 0,
+    "preco": 1719,
+    "preco_cartao": 1753,
+    "preco_direto": 1737,
+    "preco_usd": null,
+    "saida": "17:05",
+    "trechos": []
    },
    {
     "bilhete_ate": "UDI",
@@ -1064,12 +1031,12 @@
       "saida": "17:50"
      },
      {
-      "chegada": "18:50",
+      "chegada": "15:25",
       "data": "2026-12-19",
       "de": "GRU",
-      "numero": "LA 3210",
+      "numero": "LA 3626",
       "para": "UDI",
-      "saida": "17:30"
+      "saida": "14:10"
      }
     ]
    },
@@ -1102,12 +1069,12 @@
       "saida": "18:40"
      },
      {
-      "chegada": "15:25",
+      "chegada": "18:50",
       "data": "2026-12-19",
       "de": "GRU",
-      "numero": "LA 3626",
+      "numero": "LA 3210",
       "para": "UDI",
-      "saida": "14:10"
+      "saida": "17:30"
      }
     ]
    },
@@ -1315,18 +1282,18 @@
    "ida|LATAM|18:40|BSB|CGH": 1800,
    "ida|LATAM|19:30|BSB|CGH": 2207,
    "ida|LATAM|20:30|BSB|GRU": 1447,
-   "ida|LATAM|20:45|BSB|VCP": 1595,
+   "ida|LATAM|20:45|BSB|VCP": 1270,
    "volta|Azul|08:10|VCP|BSB": 840,
    "volta|Azul|18:00|VCP|BSB": 1221,
    "volta|Azul|22:10|VCP|BSB": 1221,
    "volta|Azul|23:15|VCP|BSB": 1221,
    "volta|GOL|18:00|VCP|BSB": 906,
    "volta|GOL|20:25|CGH|BSB": 1419,
-   "volta|GOL|21:55|GRU|BSB": 1231,
+   "volta|GOL|21:55|GRU|BSB": 1401,
    "volta|LATAM|21:00|GRU|BSB": 1550,
    "volta|LATAM|23:40|GRU|BSB": 1550
   },
-  "quando": "2026-12-09T02:30:33-03:00",
+  "quando": "2026-12-09T03:00:57-03:00",
   "volta": [
    {
     "bilhete_ate": "",
@@ -1416,12 +1383,12 @@
       "saida": "11:40"
      },
      {
-      "chegada": "22:05",
+      "chegada": "15:55",
       "data": "2026-12-20",
       "de": "BSB",
-      "numero": "LA 3724",
+      "numero": "LA 3722",
       "para": "CNF",
-      "saida": "20:50"
+      "saida": "14:40"
      }
     ]
    },
@@ -1464,8 +1431,8 @@
     ]
    },
    {
-    "bilhete_ate": "CNF",
-    "bilhete_nome": "Belo Horizonte",
+    "bilhete_ate": "GYN",
+    "bilhete_nome": "Goiânia",
     "chegada": "07:35",
     "cia": "LATAM",
     "data": "2026-12-20",
@@ -1477,10 +1444,10 @@
     "numero": "LA 3237",
     "para": "BSB",
     "paradas": 0,
-    "preco": 1094,
+    "preco": 1139,
     "preco_cartao": null,
     "preco_direto": 1363,
-    "preco_usd": 19200,
+    "preco_usd": 20000,
     "saida": "06:00",
     "trechos": [
      {
@@ -1492,12 +1459,12 @@
       "saida": "06:00"
      },
      {
-      "chegada": "15:55",
+      "chegada": "17:20",
       "data": "2026-12-20",
       "de": "BSB",
-      "numero": "LA 3722",
-      "para": "CNF",
-      "saida": "14:40"
+      "numero": "LA 4788",
+      "para": "GYN",
+      "saida": "16:30"
      }
     ]
    },
@@ -1603,96 +1570,25 @@
     "trechos": []
    },
    {
-    "bilhete_ate": "VIX",
-    "bilhete_nome": "Vitória",
+    "bilhete_ate": "",
+    "bilhete_nome": "",
     "chegada": "10:55",
     "cia": "GOL",
     "data": "2026-12-20",
     "de": "GRU",
     "duracao": "",
-    "fonte": "",
-    "link": "",
+    "fonte": "vp",
+    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
     "milhas": false,
     "numero": "G3 1456",
     "para": "BSB",
     "paradas": 0,
-    "preco": 1231,
-    "preco_cartao": null,
+    "preco": 1256,
+    "preco_cartao": 1340,
     "preco_direto": 1394,
-    "preco_usd": 21600,
+    "preco_usd": null,
     "saida": "09:15",
-    "trechos": [
-     {
-      "chegada": "10:55",
-      "data": "2026-12-20",
-      "de": "GRU",
-      "numero": "G3 1456",
-      "para": "BSB",
-      "saida": "09:15"
-     },
-     {
-      "chegada": "13:10",
-      "data": "2026-12-20",
-      "de": "BSB",
-      "numero": "G3 1793",
-      "para": "GIG",
-      "saida": "11:30"
-     },
-     {
-      "chegada": "20:25",
-      "data": "2026-12-20",
-      "de": "GIG",
-      "numero": "G3 1848",
-      "para": "VIX",
-      "saida": "19:20"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "VIX",
-    "bilhete_nome": "Vitória",
-    "chegada": "23:35",
-    "cia": "GOL",
-    "data": "2026-12-20",
-    "de": "GRU",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "G3 1462",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1231,
-    "preco_cartao": null,
-    "preco_direto": 1634,
-    "preco_usd": 21600,
-    "saida": "21:55",
-    "trechos": [
-     {
-      "chegada": "23:35",
-      "data": "2026-12-20",
-      "de": "GRU",
-      "numero": "G3 1462",
-      "para": "BSB",
-      "saida": "21:55"
-     },
-     {
-      "chegada": "07:10",
-      "data": "2026-12-21",
-      "de": "BSB",
-      "numero": "G3 1830",
-      "para": "GIG",
-      "saida": "05:25"
-     },
-     {
-      "chegada": "14:10",
-      "data": "2026-12-21",
-      "de": "GIG",
-      "numero": "G3 1844",
-      "para": "VIX",
-      "saida": "13:00"
-     }
-    ]
+    "trechos": []
    },
    {
     "bilhete_ate": "GYN",
@@ -1847,6 +1743,52 @@
     ]
    },
    {
+    "bilhete_ate": "CWB",
+    "bilhete_nome": "Curitiba",
+    "chegada": "23:35",
+    "cia": "GOL",
+    "data": "2026-12-20",
+    "de": "GRU",
+    "duracao": "",
+    "fonte": "",
+    "link": "",
+    "milhas": false,
+    "numero": "G3 1462",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1401,
+    "preco_cartao": null,
+    "preco_direto": 1634,
+    "preco_usd": 24600,
+    "saida": "21:55",
+    "trechos": [
+     {
+      "chegada": "23:35",
+      "data": "2026-12-20",
+      "de": "GRU",
+      "numero": "G3 1462",
+      "para": "BSB",
+      "saida": "21:55"
+     },
+     {
+      "chegada": "07:10",
+      "data": "2026-12-21",
+      "de": "BSB",
+      "numero": "G3 1830",
+      "para": "GIG",
+      "saida": "05:25"
+     },
+     {
+      "chegada": "10:20",
+      "data": "2026-12-21",
+      "de": "GIG",
+      "numero": "G3 2040",
+      "para": "CWB",
+      "saida": "08:45"
+     }
+    ]
+   },
+   {
     "bilhete_ate": "",
     "bilhete_nome": "",
     "chegada": "09:50",
@@ -1971,82 +1913,6 @@
     "preco_usd": null,
     "saida": "20:25",
     "trechos": []
-   },
-   {
-    "bilhete_ate": "PMW",
-    "bilhete_nome": "Palmas",
-    "chegada": "11:00",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "GRU",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 3263",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1424,
-    "preco_cartao": null,
-    "preco_direto": 1634,
-    "preco_usd": 25000,
-    "saida": "09:15",
-    "trechos": [
-     {
-      "chegada": "11:00",
-      "data": "2026-12-20",
-      "de": "GRU",
-      "numero": "LA 3263",
-      "para": "BSB",
-      "saida": "09:15"
-     },
-     {
-      "chegada": "10:50",
-      "data": "2026-12-21",
-      "de": "BSB",
-      "numero": "LA 3572",
-      "para": "PMW",
-      "saida": "09:30"
-     }
-    ]
-   },
-   {
-    "bilhete_ate": "PMW",
-    "bilhete_nome": "Palmas",
-    "chegada": "19:45",
-    "cia": "LATAM",
-    "data": "2026-12-20",
-    "de": "GRU",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 3529",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 1424,
-    "preco_cartao": null,
-    "preco_direto": 1634,
-    "preco_usd": 25000,
-    "saida": "17:55",
-    "trechos": [
-     {
-      "chegada": "19:45",
-      "data": "2026-12-20",
-      "de": "GRU",
-      "numero": "LA 3529",
-      "para": "BSB",
-      "saida": "17:55"
-     },
-     {
-      "chegada": "14:00",
-      "data": "2026-12-21",
-      "de": "BSB",
-      "numero": "LA 9018",
-      "para": "PMW",
-      "saida": "12:40"
-     }
-    ]
    },
    {
     "bilhete_ate": "PMW",
@@ -2207,6 +2073,27 @@
    {
     "bilhete_ate": "",
     "bilhete_nome": "",
+    "chegada": "11:00",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "GRU",
+    "duracao": "",
+    "fonte": "vp",
+    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
+    "milhas": false,
+    "numero": "LA 3263",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1618,
+    "preco_cartao": 1650,
+    "preco_direto": 1634,
+    "preco_usd": null,
+    "saida": "09:15",
+    "trechos": []
+   },
+   {
+    "bilhete_ate": "",
+    "bilhete_nome": "",
     "chegada": "15:45",
     "cia": "LATAM",
     "data": "2026-12-20",
@@ -2223,6 +2110,27 @@
     "preco_direto": 1634,
     "preco_usd": null,
     "saida": "13:55",
+    "trechos": []
+   },
+   {
+    "bilhete_ate": "",
+    "bilhete_nome": "",
+    "chegada": "19:45",
+    "cia": "LATAM",
+    "data": "2026-12-20",
+    "de": "GRU",
+    "duracao": "",
+    "fonte": "vp",
+    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
+    "milhas": false,
+    "numero": "LA 3529",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1618,
+    "preco_cartao": 1650,
+    "preco_direto": 1634,
+    "preco_usd": null,
+    "saida": "17:55",
     "trechos": []
    },
    {
@@ -2418,12 +2326,20 @@
       "saida": "16:35"
      },
      {
-      "chegada": "21:55",
+      "chegada": "22:45",
       "data": "2026-12-20",
       "de": "BSB",
-      "numero": "G3 1714",
+      "numero": "G3 1756",
+      "para": "PVH",
+      "saida": "20:55"
+     },
+     {
+      "chegada": "03:25",
+      "data": "2026-12-21",
+      "de": "PVH",
+      "numero": "G3 2131",
       "para": "CGB",
-      "saida": "21:15"
+      "saida": "01:35"
      }
     ]
    }
