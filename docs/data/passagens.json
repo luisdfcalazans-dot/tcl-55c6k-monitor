@@ -2,7 +2,7 @@
  "enviado": {
   "cmp": {
    "ida|Azul|19:20|BSB|VCP": 1555,
-   "ida|GOL|06:50|BSB|CGH": 1097,
+   "ida|GOL|05:40|BSB|GRU": 1097,
    "ida|GOL|19:25|BSB|CGH": 1480,
    "ida|GOL|20:35|BSB|CGH": 1480,
    "ida|GOL|21:35|BSB|GRU": 1334,
@@ -24,7 +24,7 @@
    {
     "bilhete_ate": "CNF",
     "bilhete_nome": "",
-    "chegada": "08:35",
+    "chegada": "07:20",
     "cia": "GOL",
     "data": "2026-12-18",
     "de": "BSB",
@@ -32,38 +32,38 @@
     "fonte": "",
     "link": "",
     "milhas": false,
-    "numero": "G3 1401",
-    "para": "CGH",
+    "numero": "G3 1463",
+    "para": "GRU",
     "paradas": 0,
     "preco": 1097,
     "preco_cartao": null,
-    "preco_direto": 1644,
+    "preco_direto": 1481,
     "preco_usd": null,
-    "saida": "06:50",
+    "saida": "05:40",
     "trechos": [
      {
-      "chegada": "08:35",
+      "chegada": "07:20",
       "data": "2026-12-18",
       "de": "BSB",
-      "numero": "G3 1401",
-      "para": "CGH",
-      "saida": "06:50"
+      "numero": "G3 1463",
+      "para": "GRU",
+      "saida": "05:40"
      },
      {
-      "chegada": "12:15",
+      "chegada": "14:50",
       "data": "2026-12-18",
-      "de": "CGH",
-      "numero": "G3 1446",
+      "de": "GRU",
+      "numero": "G3 1376",
       "para": "GIG",
-      "saida": "11:10"
+      "saida": "13:45"
      },
      {
-      "chegada": "14:25",
+      "chegada": "17:25",
       "data": "2026-12-18",
       "de": "GIG",
-      "numero": "G3 2074",
+      "numero": "G3 2082",
       "para": "CNF",
-      "saida": "13:15"
+      "saida": "16:15"
      }
     ]
    },
@@ -108,7 +108,7 @@
    {
     "bilhete_ate": "CNF",
     "bilhete_nome": "Belo Horizonte",
-    "chegada": "07:20",
+    "chegada": "08:35",
     "cia": "GOL",
     "data": "2026-12-18",
     "de": "BSB",
@@ -116,38 +116,38 @@
     "fonte": "",
     "link": "",
     "milhas": false,
-    "numero": "G3 1463",
-    "para": "GRU",
+    "numero": "G3 1401",
+    "para": "CGH",
     "paradas": 0,
     "preco": 1105,
     "preco_cartao": null,
-    "preco_direto": 1481,
+    "preco_direto": 1644,
     "preco_usd": 19400,
-    "saida": "05:40",
+    "saida": "06:50",
     "trechos": [
      {
-      "chegada": "07:20",
+      "chegada": "08:35",
       "data": "2026-12-18",
       "de": "BSB",
-      "numero": "G3 1463",
-      "para": "GRU",
-      "saida": "05:40"
+      "numero": "G3 1401",
+      "para": "CGH",
+      "saida": "06:50"
      },
      {
-      "chegada": "14:50",
+      "chegada": "12:15",
       "data": "2026-12-18",
-      "de": "GRU",
-      "numero": "G3 1376",
+      "de": "CGH",
+      "numero": "G3 1446",
       "para": "GIG",
-      "saida": "13:45"
+      "saida": "11:10"
      },
      {
-      "chegada": "22:20",
+      "chegada": "14:25",
       "data": "2026-12-18",
       "de": "GIG",
-      "numero": "G3 2030",
+      "numero": "G3 2074",
       "para": "CNF",
-      "saida": "21:10"
+      "saida": "13:15"
      }
     ]
    },
@@ -402,6 +402,27 @@
     "preco_direto": 1481,
     "preco_usd": null,
     "saida": "04:35",
+    "trechos": []
+   },
+   {
+    "bilhete_ate": "",
+    "bilhete_nome": "",
+    "chegada": "10:40",
+    "cia": "LATAM",
+    "data": "2026-12-18",
+    "de": "BSB",
+    "duracao": "",
+    "fonte": "vp",
+    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/BSBSAO261218/1/0/0/Y/",
+    "milhas": false,
+    "numero": "LA 4768",
+    "para": "GRU",
+    "paradas": 0,
+    "preco": 1466,
+    "preco_cartao": 1495,
+    "preco_direto": 1694,
+    "preco_usd": null,
+    "saida": "08:55",
     "trechos": []
    },
    {
@@ -718,57 +739,19 @@
     "cia": "LATAM",
     "data": "2026-12-18",
     "de": "BSB",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/BSBSAO261218/1/0/0/Y/",
+    "duracao": "1 h 45 min",
+    "fonte": "",
+    "link": "",
     "milhas": false,
     "numero": "LA 3015",
     "para": "CGH",
     "paradas": 0,
-    "preco": 1627,
-    "preco_cartao": 1660,
-    "preco_direto": 1644,
+    "preco": 1644,
+    "preco_cartao": null,
+    "preco_direto": null,
     "preco_usd": null,
     "saida": "15:30",
     "trechos": []
-   },
-   {
-    "bilhete_ate": "UDI",
-    "bilhete_nome": "",
-    "chegada": "10:40",
-    "cia": "LATAM",
-    "data": "2026-12-18",
-    "de": "BSB",
-    "duracao": "",
-    "fonte": "",
-    "link": "",
-    "milhas": false,
-    "numero": "LA 4768",
-    "para": "GRU",
-    "paradas": 0,
-    "preco": 1643,
-    "preco_cartao": null,
-    "preco_direto": 1694,
-    "preco_usd": null,
-    "saida": "08:55",
-    "trechos": [
-     {
-      "chegada": "10:40",
-      "data": "2026-12-18",
-      "de": "BSB",
-      "numero": "LA 4768",
-      "para": "GRU",
-      "saida": "08:55"
-     },
-     {
-      "chegada": "15:25",
-      "data": "2026-12-18",
-      "de": "GRU",
-      "numero": "LA 3626",
-      "para": "UDI",
-      "saida": "14:05"
-     }
-    ]
    },
    {
     "bilhete_ate": "UDI",
@@ -1173,7 +1156,7 @@
   ],
   "precos": {
    "ida|Azul|19:20|BSB|VCP": 1555,
-   "ida|GOL|06:50|BSB|CGH": 1097,
+   "ida|GOL|05:40|BSB|GRU": 1097,
    "ida|GOL|19:25|BSB|CGH": 1480,
    "ida|GOL|20:35|BSB|CGH": 1480,
    "ida|GOL|21:35|BSB|GRU": 1334,
@@ -1191,7 +1174,7 @@
    "volta|LATAM|21:00|GRU|BSB": 1380,
    "volta|LATAM|23:40|GRU|BSB": 1380
   },
-  "quando": "2026-12-10T01:39:05-03:00",
+  "quando": "2026-12-10T01:49:03-03:00",
   "volta": [
    {
     "bilhete_ate": "",
@@ -1722,7 +1705,7 @@
     "paradas": 0,
     "preco": 1419,
     "preco_cartao": 1512,
-    "preco_direto": 1572,
+    "preco_direto": null,
     "preco_usd": null,
     "saida": "08:05",
     "trechos": []
@@ -1743,7 +1726,7 @@
     "paradas": 0,
     "preco": 1419,
     "preco_cartao": 1512,
-    "preco_direto": 1572,
+    "preco_direto": null,
     "preco_usd": null,
     "saida": "11:50",
     "trechos": []
@@ -1827,7 +1810,7 @@
     "paradas": 0,
     "preco": 1419,
     "preco_cartao": 1512,
-    "preco_direto": 1572,
+    "preco_direto": null,
     "preco_usd": null,
     "saida": "20:25",
     "trechos": []
