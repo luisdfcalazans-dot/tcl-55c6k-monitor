@@ -10,7 +10,6 @@
    "ida|LATAM|19:30|BSB|CGH": 2207,
    "ida|LATAM|20:30|BSB|GRU": 1466,
    "ida|LATAM|20:45|BSB|VCP": "US21900",
-   "volta|Azul|08:10|VCP|BSB": 854,
    "volta|Azul|18:00|VCP|BSB": 1070,
    "volta|Azul|20:20|CGH|BSB": 1410,
    "volta|Azul|22:10|VCP|BSB": 1070,
@@ -672,7 +671,7 @@
     "paradas": 0,
     "preco": 1471,
     "preco_cartao": 1559,
-    "preco_direto": 1660,
+    "preco_direto": 1652,
     "preco_usd": null,
     "saida": "06:40",
     "trechos": []
@@ -693,7 +692,7 @@
     "paradas": 0,
     "preco": 1471,
     "preco_cartao": 1559,
-    "preco_direto": 1660,
+    "preco_direto": 1652,
     "preco_usd": null,
     "saida": "09:10",
     "trechos": []
@@ -714,7 +713,7 @@
     "paradas": 0,
     "preco": 1471,
     "preco_cartao": 1559,
-    "preco_direto": 1660,
+    "preco_direto": 1652,
     "preco_usd": null,
     "saida": "11:35",
     "trechos": []
@@ -735,7 +734,7 @@
     "paradas": 0,
     "preco": 1471,
     "preco_cartao": 1559,
-    "preco_direto": 1660,
+    "preco_direto": 1652,
     "preco_usd": null,
     "saida": "16:50",
     "trechos": []
@@ -1206,7 +1205,6 @@
    "ida|LATAM|19:30|BSB|CGH": 2207,
    "ida|LATAM|20:30|BSB|GRU": 1466,
    "ida|LATAM|20:45|BSB|VCP": 1248,
-   "volta|Azul|08:10|VCP|BSB": 854,
    "volta|Azul|18:00|VCP|BSB": 1070,
    "volta|Azul|20:20|CGH|BSB": 1410,
    "volta|Azul|22:10|VCP|BSB": 1070,
@@ -1216,29 +1214,8 @@
    "volta|GOL|21:55|GRU|BSB": 1322,
    "volta|LATAM|21:00|GRU|BSB": 1467
   },
-  "quando": "2026-12-10T14:22:03-03:00",
+  "quando": "2026-12-10T14:32:22-03:00",
   "volta": [
-   {
-    "bilhete_ate": "",
-    "bilhete_nome": "",
-    "chegada": "09:45",
-    "cia": "Azul",
-    "data": "2026-12-20",
-    "de": "VCP",
-    "duracao": "",
-    "fonte": "vp",
-    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
-    "milhas": true,
-    "numero": "AD 4702",
-    "para": "BSB",
-    "paradas": 0,
-    "preco": 854,
-    "preco_cartao": 893,
-    "preco_direto": 1281,
-    "preco_usd": null,
-    "saida": "08:10",
-    "trechos": []
-   },
    {
     "bilhete_ate": "CNF",
     "bilhete_nome": "Belo Horizonte",
@@ -1390,6 +1367,27 @@
       "saida": "20:50"
      }
     ]
+   },
+   {
+    "bilhete_ate": "",
+    "bilhete_nome": "",
+    "chegada": "09:45",
+    "cia": "Azul",
+    "data": "2026-12-20",
+    "de": "VCP",
+    "duracao": "",
+    "fonte": "vp",
+    "link": "https://www.vaidepromo.com.br/passagens-aereas/pesquisa/SAOBSB261220/1/0/0/Y/",
+    "milhas": false,
+    "numero": "AD 4702",
+    "para": "BSB",
+    "paradas": 0,
+    "preco": 1070,
+    "preco_cartao": 1133,
+    "preco_direto": 1281,
+    "preco_usd": null,
+    "saida": "08:10",
+    "trechos": []
    },
    {
     "bilhete_ate": "",
@@ -1735,7 +1733,7 @@
     "paradas": 0,
     "preco": 1410,
     "preco_cartao": 1492,
-    "preco_direto": 1588,
+    "preco_direto": 1580,
     "preco_usd": null,
     "saida": "14:25",
     "trechos": []
@@ -1756,7 +1754,7 @@
     "paradas": 0,
     "preco": 1410,
     "preco_cartao": 1492,
-    "preco_direto": 1588,
+    "preco_direto": 1580,
     "preco_usd": null,
     "saida": "20:20",
     "trechos": []
