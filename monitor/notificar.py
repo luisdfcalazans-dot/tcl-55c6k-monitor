@@ -19,7 +19,9 @@ def _sem_segredo(s: str) -> str:
     return re.sub(r"bot\d{6,}:[A-Za-z0-9_-]{20,}", "bot<token>", s)
 
 
-def enviar(texto: str, silencioso: bool = False) -> bool:
+def enviar(texto: str, silencioso: bool = False, limite: int = 4000) -> bool:
+    """limite: corte do texto com as marcações. O Telegram conta até 4096 caracteres SEM elas; quem já confere o texto
+    visível (monitor/galaxy_a57.py, com links longos) passa um limite maior."""
     token = config.TELEGRAM_BOT_TOKEN
     chats = [c.strip() for c in config.TELEGRAM_CHAT_ID.split(",") if c.strip()]
     if not token or not chats:
@@ -32,7 +34,7 @@ def enviar(texto: str, silencioso: bool = False) -> bool:
                 f"https://api.telegram.org/bot{token}/sendMessage",
                 json={
                     "chat_id": chat,
-                    "text": texto[:4000],
+                    "text": texto[:limite],
                     "parse_mode": "HTML",
                     "disable_web_page_preview": True,
                     "disable_notification": silencioso,
@@ -42,7 +44,7 @@ def enviar(texto: str, silencioso: bool = False) -> bool:
             if r.status_code == 429:
                 time.sleep(int(r.json().get("parameters", {}).get("retry_after", 3)) + 1)
                 r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
-                                  json={"chat_id": chat, "text": texto[:4000], "parse_mode": "HTML",
+                                  json={"chat_id": chat, "text": texto[:limite], "parse_mode": "HTML",
                                         "disable_web_page_preview": True}, timeout=20)
             if r.status_code != 200:
                 # tenta sem HTML (caso algum caractere tenha quebrado a marcação)

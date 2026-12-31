@@ -1,0 +1,87 @@
+name: Galaxy A57 128GB
+
+# Pedido de 30/12/2026: Samsung Galaxy A57 de 128 GB, até R$ 1.700 no Pix ou até R$ 1.900 parcelado, de preferência em
+# combo com relógio ou fone. O Telegram recebe só este produto (o monitor antigo, monitor.yml, continua desligado).
+# Cada execução fica em laço por ~5h40 conferindo a cada A57_INTERVALO_MIN minutos (padrão 5; cada loja tem o próprio
+# intervalo mínimo em monitor/galaxy_a57.py) e, no fim, dispara a próxima. O cron é só reserva, caso a corrente se
+# quebre: com cancel-in-progress desligado, um disparo durante a execução espera na fila.
+# Para parar: gh workflow disable galaxy.yml e cancelar a execução em andamento.
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+    inputs:
+      minutos:
+        description: "Minutos em laço (0 = uma leitura só)"
+        default: "340"
+      forcar:
+        description: "Enviar o resumo agora"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: galaxy
+  cancel-in-progress: false
+
+jobs:
+  galaxy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      A57_ALVO_PIX: ${{ vars.A57_ALVO_PIX }}
+      A57_ALVO_PARCELADO: ${{ vars.A57_ALVO_PARCELADO }}
+      A57_HORA_RESUMO: ${{ vars.A57_HORA_RESUMO }}
+      A57_INTERVALO_MIN: ${{ vars.A57_INTERVALO_MIN }}
+      MINUTOS: ${{ github.event.inputs.minutos || '340' }}
+      FORCAR: ${{ github.event.inputs.forcar }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Conferir preços (em laço)
+        run: |
+          git config user.name "monitor-bot"
+          git config user.email "monitor-bot@users.noreply.github.com"
+          intervalo=$(( ${A57_INTERVALO_MIN:-5} * 60 ))
+          fim=$(( $(date +%s) + ${MINUTOS:-340} * 60 ))
+          extra=""
+          [ "$FORCAR" = "true" ] && extra="--forcar"
+          while : ; do
+            inicio=$(date +%s)
+            timeout 600 python -m monitor.galaxy_a57 $extra || echo "leitura com problema (código $?)"
+            extra=""
+            if [ -f docs/data/galaxy_a57.json ]; then
+              git add docs/data/galaxy_a57.json
+              if ! git diff --cached --quiet; then
+                git commit -q -m "galaxy a57 $(date -u +'%Y-%m-%d %H:%M')"
+                for i in 1 2 3 4; do
+                  git pull --rebase --autostash -q && git push -q && break
+                  sleep $(( i * 5 ))
+                done
+              fi
+            fi
+            agora=$(date +%s)
+            [ "$agora" -ge "$fim" ] && break
+            dormir=$(( intervalo - (agora - inicio) ))
+            [ "$dormir" -lt 20 ] && dormir=20
+            [ $(( agora + dormir )) -ge "$fim" ] && break
+            sleep "$dormir"
+          done
+
+      - name: Encadear a próxima execução
+        if: ${{ !cancelled() && (github.event.inputs.minutos || '340') != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run galaxy.yml --ref "$GITHUB_REF_NAME"
