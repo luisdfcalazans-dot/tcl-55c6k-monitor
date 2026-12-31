@@ -340,13 +340,13 @@ def ler_kabum() -> list[Item]:
     return itens_kabum(get_html(URL_KABUM))
 
 
-# loja -> (endereço da API, endereço do site)
+# loja -> (endereço da API, endereço do site). A Casa&Video ficou de fora: recusa a leitura feita da nuvem (403) e o A57
+# dela é o mesmo da Webcontinental, lida direto
 LOJAS_VTEX = {
     "Americanas": ("https://www.americanas.com.br", "https://www.americanas.com.br"),
     "Mais Correios": ("https://www.maiscorreios.com.br", "https://www.maiscorreios.com.br"),
     "Fast Shop": (config.LOJAS_VTEX["Fast Shop"], "https://site.fastshop.com.br"),
     "Webcontinental": (config.LOJAS_VTEX["Webcontinental"], "https://www.webcontinental.com.br"),
-    "Casa&Video": ("https://www.casaevideo.com.br", "https://www.casaevideo.com.br"),
     "Angeloni": ("https://www.angeloni.com.br/eletro", "https://eletro.angeloni.com.br"),
 }
 
