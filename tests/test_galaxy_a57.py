@@ -398,6 +398,123 @@ def test_falha_no_envio_tenta_de_novo(telegram, monkeypatch):
     assert g.avisar([_post()], e, 2000) == 0 and not e.get("avisos")
 
 
+# ---------- combos (sem meta de preço) ----------
+
+def _combo(pix: float, *nomes: str, **k) -> g.Item:
+    return _item(id="-".join(nomes), url="https://x/p/" + "-".join(nomes), pix=pix, cartao=round(pix / 0.9, 2), combo=list(nomes), **k)
+
+
+def test_combo_sem_meta_avisa_quando_fica_mais_barato(telegram):
+    e: dict = {}
+    lojas = [_combo(2788.2, "Watch8"), _combo(2968.2, "Watch9")]
+    assert g.avisar_combos(lojas, e, 2000) == 0 and not telegram     # a primeira leitura só guarda
+    assert g.avisar_combos([_combo(2788.2, "Watch8"), _combo(2950.0, "Watch9")], e, 2000) == 0        # menos de 2%
+    promo = _post(id="c/8", pix=2193.0, combo=["Watch9"], cupom="XYZ10")
+    assert g.avisar_combos(lojas + [promo], e, 2000) == 1            # a Watch8 mais barata não esconde a queda do Watch9
+    texto, silencioso = telegram[-1]
+    assert silencioso and "Watch9" in texto and "antes: R$ 2.950,00" not in texto and "antes: R$ 2.968,20" in texto and "XYZ10" in texto and "Watch8" not in texto
+    assert g.avisar_combos(lojas + [promo, _post(id="d/1", pix=2190.0, combo=["Watch9"])], e, 2000) == 0
+    assert g.avisar_combos(lojas + [_post(id="d/2", pix=2100.0, combo=["Watch9"])], e, 2000) == 1     # caiu mais
+
+
+def _dia(n: int) -> str:
+    return (g.agora() - timedelta(days=n)).date().isoformat()
+
+
+def test_combo_compara_com_o_menor_preco_da_semana(telegram):
+    loja = _combo(2968.2, "Watch9")
+    # o menor preço venceu, mas o combo esteve a R$ 2.188 há 3 dias: R$ 2.255 não é novidade
+    e = {"combos": {"Watch9": {_dia(8): 2123.0, _dia(3): 2188.0, _dia(1): 2968.2}}}
+    assert g.avisar_combos([loja, _post(pix=2255.0, combo=["Watch9"])], e, 2000) == 0
+    assert _dia(8) not in e["combos"]["Watch9"]
+    assert g.avisar_combos([loja, _post(pix=2100.0, combo=["Watch9"])], e, 2000) == 1
+    assert "antes: R$ 2.188,00" in telegram[-1][0]
+    # a promoção acabou há mais de uma semana: a volta dela avisa
+    e = {"combos": {"Watch9": {_dia(9): 2123.0, _dia(1): 2968.2}}}
+    assert g.avisar_combos([loja, _post(pix=2255.0, combo=["Watch9"])], e, 2000) == 1
+    # quedas pequenas se somam
+    e = {"combos": {"Watch9": {_dia(1): 2968.2}}}
+    assert [g.avisar_combos([_combo(p, "Watch9")], e, 2000) for p in (2940.0, 2915.0, 2900.0)] == [0, 0, 1]
+
+
+def test_preco_errado_de_canal_nao_cala_o_combo(telegram):
+    e: dict = {}
+    loja = _combo(2968.2, "Watch9")
+    g.avisar_combos([loja], e, 2000)
+    assert g.avisar_combos([loja, _post(pix=1500.0, combo=["Watch9"])], e, 2000) == 0        # esse sai no 🎯
+    assert g.avisar_combos([loja, _post(pix=2213.0, combo=["Watch9"])], e, 2000) == 1
+
+
+def test_preco_do_relogio_sozinho_nao_e_do_combo():
+    for frase in ("Só o Watch9 sai por R$ 1.199", "Watch9 sozinho: R$ 1.199", "O Watch9 está R$ 1.199 na Amazon"):
+        itens = g.itens_do_texto(f"A57 5G (128GB) + Watch9 40mm\nR$ 2.193,00 no Pix\n{frase}", "telegram", "c/1", "u", "")
+        assert [(i.pix, i.combo) for i in itens] == [(2193.0, ["Watch9"])]
+
+
+def test_combo_da_loja_visto_pela_primeira_vez_nao_e_oferta(telegram, monkeypatch):
+    assert g.avisar_combos([_combo(7918.2, "Watch Ultra2")], {"combos": {}}, 2000) == 0
+    # o Magalu falhou na 1ª leitura: a comparação só começa quando ele responder
+    fontes = {"Magazine Luiza": (lambda: 1 / 0, 0), "Samsung": (lambda: [_combo(5668.2, "Watch8", loja="Samsung")], 0)}
+    monkeypatch.setattr(g, "FONTES", fontes)
+    g.rodar()
+    fontes["Magazine Luiza"] = (lambda: [_item(), _combo(2788.2, "Watch8")], 0)
+    g.rodar()
+    assert not any("🎁 <b>Combo do" in t for t, _ in telegram)
+    assert list(json.loads(g.ARQ_ESTADO.read_text(encoding="utf-8"))["combos"]["Watch8"].values()) == [2788.2]
+    # e parte dos preços de loja já publicados: a promoção que está no ar na estreia avisa
+    e = {"ofertas": g.foto([_combo(2788.2, "Watch8")])}
+    assert g.avisar_combos([_combo(2788.2, "Watch8"), _post(pix=2100.0, combo=["Watch8"])], e, 2000) == 1
+
+
+def test_resumo_nao_esconde_nenhum_combo_postado():
+    posts = [_post(id=f"c/{n}", pix=2128.0 + 15 * n, combo=["Watch9"], titulo="A57 128GB + Watch9 44mm") for n in range(6)]
+    t = g.mensagem_resumo([_item(), *posts, _post(id="c/99", pix=2989.0, combo=["Watch Ultra2"])], {}, [])
+    assert "2.989,00" in t and t.count("Watch9 44 mm") == 3
+    # o que falta para a meta é do celular, mesmo com um combo mais barato
+    t = g.mensagem_resumo([_item(), _combo(1749.0, "Fit3")], {}, [])
+    assert "faltam R$ 369,10" in t
+
+
+def test_combo_novo_e_combo_na_meta(telegram):
+    e: dict = {"combos": {}}
+    assert g.avisar_combos([_post(pix=3016.0, combo=["Watch Ultra2"])], e, 2000) == 1
+    assert g.avisar_combos([_combo(3010.0, "Watch Ultra")], e, 2000) == 0           # o mesmo relógio com outro nome
+    assert g.avisar_combos([_post(pix=1643.0, combo=["Fit3"])], e, 2000) == 0       # está na meta do celular: sai no 🎯
+    assert e["combos"]["Fit3"] == {_dia(0): 1643.0}
+    assert g.avisar_combos([_post(pix=2000.0, combo=["relogio"])], e, 2000) == 0    # sem o modelo não dá para comparar
+    assert g.avisar_combos([_combo(2000.0, "Watch8", vendedor="Z", vendedor_id="z")], e, 2000) == 0
+    assert g.avisar_combos([_post(pix=1990.0, combo=["Watch8"], condicao=["plano de troca"])], e, 2000) == 0
+
+
+def test_combo_que_nao_saiu_tenta_de_novo(telegram, monkeypatch):
+    e: dict = {}
+    g.avisar_combos([_combo(2968.2, "Watch9")], e, 2000)
+    ok = g.notificar.enviar
+    monkeypatch.setattr(g.notificar, "enviar", lambda *a, **k: False)
+    assert g.avisar_combos([_combo(2500.0, "Watch9")], e, 2000) == 0
+    monkeypatch.setattr(g.notificar, "enviar", ok)
+    assert g.avisar_combos([_combo(2500.0, "Watch9")], e, 2000) == 1
+
+
+def test_resumo_mostra_combo_de_qualquer_preco():
+    t = g.mensagem_resumo([_item(), _combo(5668.2, "Watch8"), _combo(7918.2, "Watch Ultra"),
+                           _post(pix=1950.0), _post(id="c/9", pix=3700.0, combo=["Watch9"])], {}, [])
+    assert "5.668,20" in t and "7.918,20" in t and "Combos postados" in t and "3.700,00" in t
+    assert "faltam R$ 369,10" in t
+
+
+def test_americanas_procura_os_combos_por_texto(monkeypatch):
+    def sku(nome, ean, iid):
+        return {"productName": nome, "linkText": "x", "items": [{"itemId": iid, "ean": ean, "sellers": [
+            {"sellerId": "1", "sellerName": "AMERICANAS SA", "commertialOffer": {"Price": 2900.0, "AvailableQuantity": 5}}]}]}
+    fone = sku("Smartphone Samsung Galaxy A57 128GB", "7892509149495", "1")
+    kit = sku("A57 5G (128GB) - Azul Escuro + Galaxy Watch8 40MM BT", "789189718054", "2")
+    monkeypatch.setattr(g, "get_json", lambda u: [fone, kit] if "ft=" in u else [fone])
+    assert [i.combo for i in g.ler_vtex("Americanas")] == [[]]
+    assert [i.combo for i in g.ler_vtex_combos("Americanas")] == [["Watch8"]]
+    assert "Americanas (combos)" in g.FONTES
+
+
 # ---------- menor preço, resumo e rodada ----------
 
 def test_menor_preco_so_avisa_queda_relevante(telegram):
@@ -520,4 +637,4 @@ def test_o_estado_publico_so_tem_precos(telegram, monkeypatch):
     monkeypatch.setattr(g, "FONTES", {"Magazine Luiza": (lambda: [_item()], 0)})
     g.rodar()
     assert set(json.loads(g.ARQ_ESTADO.read_text(encoding="utf-8"))) <= {
-        "avisos", "inicio", "minimo", "ofertas", "referencia", "resumo"}
+        "avisos", "combos", "inicio", "minimo", "ofertas", "referencia", "resumo"}

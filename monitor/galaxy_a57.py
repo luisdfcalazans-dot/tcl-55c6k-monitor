@@ -1,10 +1,12 @@
 """Monitor do Samsung Galaxy A57 5G de 128 GB, novo (pedido de 30/12/2026).
 
-Metas: até R$ 1.700 no Pix OU até R$ 1.900 no total parcelado sem juros. Qualquer cor. O combo com relógio, pulseira ou
-fone vale a mesma meta (e é ainda melhor). Pelo Telegram vai só este produto:
+Metas: até R$ 1.700 no Pix OU até R$ 1.900 no total parcelado sem juros. Qualquer cor. Os combos com relógio, pulseira ou
+fone não têm meta de preço: são acompanhados à parte (se um deles couber na meta do celular, sai o 🎯 também).
+Pelo Telegram vai só este produto:
 - 🎯 na hora em que uma loja ou uma postagem de promoção bate a meta;
 - 🟡 quando pode bater, mas falta confirmar algo (forma de pagamento, cupom, preço visto só no comparador), sem som;
-- 📉 quando o menor preço de uma loja conhecida cai de novo (silencioso);
+- 📉 quando o menor preço do celular numa loja conhecida cai de novo (silencioso);
+- 🎁 quando um combo fica mais barato que o menor preço visto nos últimos dias, em loja ou postagem (silencioso);
 - o resumo do dia, às 9h de Brasília, e na primeira leitura.
 
 Fontes de loja: Magazine Luiza (categoria "Galaxy A57": aparelho, loja oficial da marca e combos), vitrine oficial da
@@ -30,7 +32,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Callable, Iterable, Optional
 from urllib.parse import quote
@@ -59,7 +61,8 @@ QUEDA_MINIMA = 0.02          # 📉 só quando o menor preço cai pelo menos ist
 SILENCIO_H = 12              # a mesma oferta não repete aviso enquanto continua aparecendo (e por tanto tempo depois)
 FRACAO_SUSPEITA = 0.80       # vendedor desconhecido abaixo disto do menor preço confiável: aviso de cautela, sem 🎯
 VALIDADE_H = 3               # leitura guardada de uma fonte que falhou ainda entra no resumo por este tempo
-TETO_COMBO = 3500.0          # combo mais caro que isto não entra no resumo
+JANELA_COMBO_D = 7           # combo: compara com o menor preço visto nestes últimos dias
+FRACAO_ERRO = 0.60           # combo postado abaixo disto do preço de loja, e na meta do celular: provável erro do canal
 LIMITE_BRUTO = 12000         # tamanho da mensagem com os endereços dos links
 PISO = 700.0                 # nenhum preço real do aparelho novo fica abaixo disto
 
@@ -87,7 +90,8 @@ CONFIAVEIS = {
 CANAIS = _env("A57_CANAIS", "xaviertechpromo,tecnoarthardware,cacadordesmartphones,hardmob_promo,LOOPechinchas,promotop,"
               "linguicapromocoes,IskandarSouza,achadosdotb,escolhasegura,tecnanofertas,peperaiohardware,vrlofertas,"
               "pelandobr,ofertasmundoconectado,cupons_desconto,nerdofertas,pechinchou,promobyteoficial,"
-              "ctofertascelulares,ofertasadrenaline,urubupromo,promobugs1").split(",")
+              "ctofertascelulares,ofertasadrenaline,urubupromo,promobugs1,ofertasdodia,cacadoresofertas,"
+              "xaviertechpromogerais,cupomonline,promosnatela").split(",")
 
 
 # ------------------------------------------------------------------------------------------------
@@ -128,7 +132,7 @@ _ACESSORIO = re.compile(r"\b(?:capas?|capinhas?|case|bumper|peliculas?|protetor|
                         r"display|tampa|vidro|bateria|fonte|borrachinha|hidrogel|adesivo|lente|gaveta|slot|frontal|"
                         r"aro|chip)\b")
 _COMPATIVEL = re.compile(r"\bcompativel|\b(?:para|p/)\s*(?:celular |smartphone )?(?:samsung )?(?:galaxy )?a ?57")
-_COMBOS = (("Watch Ultra", r"watch ?ultra"), ("Watch9", r"watch ?9"), ("Watch8", r"watch ?8"),
+_COMBOS = (("Watch Ultra2", r"watch ?ultra ?2"), ("Watch Ultra", r"watch ?ultra"), ("Watch9", r"watch ?9"), ("Watch8", r"watch ?8"),
            ("Watch", r"smart ?watch|galaxy watch|\bwatch\b|\brelogio"), ("Fit3", r"\bfit ?3|smart ?band"),
            ("Buds3 FE", r"buds ?3 ?fe"), ("Buds Core", r"buds ?core"), ("Buds", r"\bbuds|\bfones?\b"))
 RELOGIOS = {"Watch Ultra", "Watch Ultra2", "Watch9", "Watch8", "Watch", "relogio"}
@@ -387,6 +391,14 @@ def ler_vtex(loja: str) -> list[Item]:
     return itens_vtex(get_json(f"{api}/api/catalog_system/pub/products/search?{q}&_from=0&_to=49"), loja, site, "vtex")
 
 
+def ler_vtex_combos(loja: str) -> list[Item]:
+    """Os combos têm outro código de barras: só aparecem na busca por texto."""
+    api, site = LOJAS_VTEX[loja]
+    q = quote("kit galaxy a57 128gb")
+    itens = itens_vtex(get_json(f"{api}/api/catalog_system/pub/products/search?ft={q}&_from=0&_to=49"), loja, site, "vtex")
+    return [i for i in itens if i.combo]
+
+
 URL_SAMSUNG = ("https://shop.samsung.com/br/api/io/_v/api/intelligent-search/product_search/"
                "?query=a57&count=50&page=1&locale=pt-BR&hideUnavailableItems=false")
 
@@ -643,6 +655,7 @@ FONTES: dict[str, tuple[Callable[[], list[Item]], int]] = {
     "Mercado Livre": (ler_mercadolivre, 8),
     "KaBuM!": (ler_kabum, 12),
     **{l: ((lambda l=l: ler_vtex(l)), 14) for l in LOJAS_VTEX},
+    "Americanas (combos)": (lambda: ler_vtex_combos("Americanas"), 14),    # única com combos cadastrados (30/12/2026)
     "Samsung": (ler_samsung, 55),
     "AliExpress": (ler_aliexpress, 28),
     "Zoom": (ler_zoom, 28),
@@ -771,11 +784,17 @@ def _grupo(i: Item) -> str:
     return "relogio" if set(i.combo) & RELOGIOS else "fone"
 
 
-GENERICOS = {"relogio", "fone", "Watch", "Buds"}       # a fonte não diz o modelo do acessório
+GENERICOS = {"Watch", "Buds"}       # a fonte não diz o modelo do acessório
+_IGUAIS = {"relogio": "Watch", "fone": "Buds", "Watch Ultra2": "Watch Ultra"}
+
+
+def _acessorios(combo: Iterable[str]) -> list[str]:
+    """Os nomes dos acessórios num padrão só (postagens e lojas escrevem de jeitos diferentes)."""
+    return sorted({_IGUAIS.get(c, c) for c in combo})
 
 
 def _mesmo_combo(a: dict, i: Item, preco_igual: bool) -> bool:
-    antes, agora_ = set(a.get("combo") or []), set(i.combo)
+    antes, agora_ = set(_acessorios(a.get("combo") or [])), set(_acessorios(i.combo))
     if antes == agora_:
         return True
     if not agora_:           # há canal que posta o combo sem citar o acessório: com o mesmo preço, é a mesma promoção
@@ -850,7 +869,9 @@ def _link(url: str, rotulo: str) -> str:
 def _nome_combo(i: Item) -> str:
     nomes = {"relogio": "relógio", "fone": "fone", "Watch": "relógio Galaxy Watch", "Buds": "fone Galaxy Buds",
              "Fit3": "pulseira Galaxy Fit3"}
-    return " + ".join(nomes.get(c, f"Galaxy {c}") for c in i.combo)
+    nome = " + ".join(nomes.get(c, f"Galaxy {c}") for c in i.combo)
+    mm = re.search(r"\b(4\d) ?mm\b", _na(i.titulo)) if set(i.combo) & RELOGIOS else None
+    return nome + (f" {mm.group(1)} mm" if mm else "")
 
 
 def _precos(i: Item) -> str:
@@ -891,18 +912,9 @@ def _origem(i: Item) -> str:
                                                                  "gatry": "Gatry"}.get(i.fonte, i.fonte)
 
 
-def mensagem_alerta(i: Item, niv: str) -> str:
-    combo = f" + {_nome_combo(i)}" if i.combo else ""
-    if niv == "certa":
-        qual = " e ".join({"pix": "Pix", "parcelado": "parcelado"}[m] for m in metas(i))
-        cab = f"🎯 <b>Galaxy A57 128GB{_e(combo)}: bateu a meta ({qual})</b>"
-    elif niv == "suspeita":
-        cab = f"⚠️ <b>Galaxy A57 128GB{_e(combo)}: preço baixo demais, desconfie</b>"
-    else:
-        cab = f"🟡 <b>Galaxy A57 128GB{_e(combo)}: pode bater a meta, confira</b>"
-    L = [cab, _precos(i)]
-    por = _vendido_por(i)
-    L.append(f"🏬 {_e(i.loja if i.loja != '?' else 'loja não identificada')}" + (f", vendido por {_e(por)}" if por else ""))
+def _como_chegar_no_preco(i: Item) -> list[str]:
+    """Cupom e outras condições do preço anunciado."""
+    L = []
     if i.cupom:
         L.append(f"🎟 Cupom: <code>{_e(i.cupom)}</code>")
     elif "cupom na página da postagem" in i.condicao:
@@ -915,6 +927,22 @@ def mensagem_alerta(i: Item, niv: str) -> str:
         L.append("💬 O cupom é pedido pelo WhatsApp do Magalu: veja como na postagem")
     if "so no app" in i.condicao:
         L.append("📲 Esse preço vale só no aplicativo da loja")
+    return L
+
+
+def mensagem_alerta(i: Item, niv: str) -> str:
+    combo = f" + {_nome_combo(i)}" if i.combo else ""
+    if niv == "certa":
+        qual = " e ".join({"pix": "Pix", "parcelado": "parcelado"}[m] for m in metas(i))
+        cab = f"🎯 <b>Galaxy A57 128GB{_e(combo)}: bateu a meta ({qual})</b>"
+    elif niv == "suspeita":
+        cab = f"⚠️ <b>Galaxy A57 128GB{_e(combo)}: preço baixo demais, desconfie</b>"
+    else:
+        cab = f"🟡 <b>Galaxy A57 128GB{_e(combo)}: pode bater a meta, confira</b>"
+    L = [cab, _precos(i)]
+    por = _vendido_por(i)
+    L.append(f"🏬 {_e(i.loja if i.loja != '?' else 'loja não identificada')}" + (f", vendido por {_e(por)}" if por else ""))
+    L += _como_chegar_no_preco(i)
     if i.combo and niv != "suspeita":
         L.append(f"🎁 Já vem com {_e(_nome_combo(i))}")
     notas = duvidas(i) + ([quase(i)] if quase(i) else [])
@@ -963,8 +991,7 @@ def mensagem_resumo(itens: list[Item], estado: dict, falhas: list[str], antigas:
     so_cel = [i for i in lojas if not i.combo]
     L = [f"📱 <b>Galaxy A57 128GB: resumo de {agora():%d/%m, %H:%M}</b>",
          f"🎯 Meta: até {_curto(ALVO_PIX)} no Pix ou até {_curto(ALVO_PARCELADO)} parcelado sem juros", ""]
-    posts = [i for i in itens if i.tipo == "post" and _idade_h(i.publicado) <= 24
-             and (_grupo(i) != "relogio" or (i.pix or i.cartao) <= TETO_COMBO)]
+    posts = [i for i in itens if i.tipo == "post" and _idade_h(i.publicado) <= 24]
     post_na_meta = [i for i in posts if nivel(i, ref) == "certa"]
     if antigas:
         L.append("⚠️ Nenhuma loja respondeu agora: os preços abaixo são da última leitura.")
@@ -973,8 +1000,9 @@ def mensagem_resumo(itens: list[Item], estado: dict, falhas: list[str], antigas:
     elif post_na_meta:
         L.append("✅ <b>Teve promoção na meta nas últimas 24 h</b> (veja em 📣, pode já ter acabado)")
     if lojas and not any(metas(i) for i in lojas):
-        p = min(lojas, key=lambda i: i.pix)
-        parc = min((i for i in lojas if parcelado_ok(i)), key=lambda i: i.cartao, default=None)
+        base = so_cel or lojas               # a meta é do celular: o combo não entra na conta do que falta
+        p = min(base, key=lambda i: i.pix)
+        parc = min((i for i in base if parcelado_ok(i)), key=lambda i: i.cartao, default=None)
         falta = f"{'Nas lojas ainda' if post_na_meta else 'Ainda'} não bateu: faltam {_curto(p.pix - ALVO_PIX)} no Pix"
         if parc:
             falta += f" ou {_curto(parc.cartao - ALVO_PARCELADO)} no parcelado"
@@ -988,11 +1016,11 @@ def mensagem_resumo(itens: list[Item], estado: dict, falhas: list[str], antigas:
             L.append(f"💳 Melhor parcelado: <b>{fmt_preco(parc.cartao)}</b> em {parc.parcelas}x, {_link(parc.url, parc.loja)}")
         L.append("")
     for titulo, grupo in (("🎧 <b>Com fone ou pulseira</b>", "fone"), ("⌚ <b>Com relógio</b>", "relogio")):
-        g = [i for i in lojas if _grupo(i) == grupo and i.pix <= TETO_COMBO]
+        g = [i for i in lojas if _grupo(i) == grupo]
         if not g:
             continue
         L.append(titulo)
-        for n, i in enumerate(_melhores(g, lambda i: i.pix, lambda i: tuple(i.combo), 3), 1):
+        for n, i in enumerate(_melhores(g, lambda i: i.pix, lambda i: tuple(_acessorios(i.combo)), 4), 1):
             L.append(f"{n}. + {_e(_nome_combo(i))}: {_precos(i)}\n    {_link(i.url, i.loja)}" +
                      (f" ({_e(_vendido_por(i))})" if _vendido_por(i) else ""))
             if i.valor_acessorio and i.cartao and i.cartao > i.valor_acessorio:
@@ -1001,15 +1029,21 @@ def mensagem_resumo(itens: list[Item], estado: dict, falhas: list[str], antigas:
         L.append("")
     # primeiro as que estão na meta, para não caírem fora do limite
     posts = _melhores(posts, lambda i: (nivel(i, ref) != "certa", i.pix or i.cartao),
-                      lambda i: (i.loja, tuple(i.combo), round((i.pix or i.cartao) / 10)), 5)
-    if posts:
-        L.append("📣 <b>Promoções postadas nas últimas 24 h</b>")
-        for i in posts:
+                      lambda i: (i.loja, tuple(_acessorios(i.combo)), round((i.pix or i.cartao) / 10)), 99)
+    kits = [i for i in posts if i.combo]     # primeiro o mais barato de cada acessório; o resto só completa as vagas
+    cada = _melhores(kits, lambda i: 0, _chave_combo, 99)
+    kits = sorted((cada + [i for i in kits if i not in cada])[:max(4, len(cada))], key=kits.index)
+    for titulo, lista in (("📣 <b>Promoções do celular postadas nas últimas 24 h</b>", [i for i in posts if not i.combo][:4]),
+                          ("📣 <b>Combos postados nas últimas 24 h</b>", kits)):
+        if lista:
+            L.append(titulo)
+        for i in lista:
             L.append(f"• {_precos(i)}{_e(' + ' + _nome_combo(i)) if i.combo else ''}, "
                      f"{_e(i.loja if i.loja != '?' else 'loja não identificada')}"
                      + (f", cupom <code>{_e(i.cupom)}</code>" if i.cupom else "")
                      + f" ({_link(i.url, _origem(i))}, {_quando(i.publicado)})")
-        L.append("")
+        if lista:
+            L.append("")
     zoom = [i for i in itens if i.tipo == "comparador" and not i.combo and so_cel and i.pix < min(x.pix for x in so_cel)]
     for i in _melhores(zoom, lambda i: i.pix, lambda i: i.loja, 1):
         L.append(f"👀 O comparador Zoom mostra {fmt_preco(i.pix)} na {_e(i.loja)}, não confirmado ({_link(i.url, 'ver')})")
@@ -1021,7 +1055,7 @@ def mensagem_resumo(itens: list[Item], estado: dict, falhas: list[str], antigas:
         L.append(f"⏳ Sem resposta agora: {_e(', '.join(falhas))}")
     if any(not confiavel(i) for i in _melhores(so_cel, lambda i: i.pix, lambda i: i.loja, 6)):
         L.append("🔎 = vendedor fora da minha lista de conhecidos")
-    L.append("Aviso na hora se bater a meta.")
+    L.append("Aviso na hora se bater a meta ou se um combo ficar mais barato (os combos não têm meta).")
     return _corta(L)
 
 
@@ -1155,14 +1189,11 @@ def avisar(itens: list[Item], estado: dict, ref: Optional[float]) -> int:
     return enviados
 
 
-NOME_GRUPO = {"aparelho": "só o celular", "fone": "com fone ou pulseira", "relogio": "com relógio"}
-
-
 def atualizar_minimos(itens: list[Item], estado: dict) -> list[str]:
-    """Atualiza o menor preço de cada grupo (só vendedor conhecido) e devolve as linhas do aviso 📉."""
+    """Atualiza o menor preço do celular sozinho (só vendedor conhecido) e devolve as linhas do aviso 📉."""
     minimo = estado.setdefault("minimo", {})
     linhas = []
-    for grupo in NOME_GRUPO:
+    for grupo in ("aparelho",):
         g = [i for i in itens if i.tipo == "loja" and i.pix and _grupo(i) == grupo and confiavel(i)]
         if not g:
             continue
@@ -1174,18 +1205,106 @@ def atualizar_minimos(itens: list[Item], estado: dict) -> list[str]:
         # quem já bateu a meta sai no 🎯; aqui só a queda que ainda não chegou lá
         if m and i.pix <= avisado * (1 - QUEDA_MINIMA):
             if not metas(i):
-                linhas.append(f"• {NOME_GRUPO[grupo].capitalize()}"
-                              + (f" ({_e(_nome_combo(i))})" if i.combo else "")
-                              + f": {_precos(i)} (era {fmt_preco(avisado)}), {_link(i.url, i.loja)}")
+                linhas.append(f"{_precos(i)} (era {fmt_preco(avisado)}), {_link(i.url, i.loja)}")
             avisado = i.pix
         minimo[grupo] = {"pix": i.pix, "loja": i.loja, "quando": f"{agora():%d/%m %H:%M}", "avisado": avisado}
     return linhas
 
 
+def combos_mais_baratos(itens: list[Item], estado: dict) -> list[tuple[str, Item, Optional[float]]]:
+    """Os combos que ficaram mais baratos: (acessório, oferta, menor preço da semana ou None se não havia nenhum).
+
+    Não há meta para combo. O estado guarda o menor preço de cada dia (loja conhecida ou postagem recente) e a comparação
+    é com o menor dos últimos JANELA_COMBO_D dias. O que está aqui só é gravado depois do envio (`gravar_combo`); o
+    resto é gravado na hora."""
+    primeira = "combos" not in estado
+    combos = estado.setdefault("combos", {})
+    if primeira:                              # começa dos preços de loja que o estado já conhece
+        for i in _da_foto(estado):
+            if i.combo and confiavel(i):
+                gravar_combo(estado, _chave_combo(i), i)
+    na_loja: dict[str, float] = {}
+    for i in itens:
+        if i.tipo == "loja" and i.combo and i.pix and confiavel(i):
+            na_loja[_chave_combo(i)] = min(i.pix, na_loja.get(_chave_combo(i), 9e9))
+    melhor: dict[str, Item] = {}
+    for i in itens:
+        if not i.combo or i.tipo == "comparador" or (i.tipo == "loja" and not (i.pix and confiavel(i))):
+            continue
+        k, p = _chave_combo(i), i.pix or i.cartao
+        if i.tipo == "post" and (_idade_h(i.publicado) > POST_MAX_H or not i.capacidade_ok
+                                 or {"plano de troca", "primeira compra", "conta nova"} & set(i.condicao)):
+            continue
+        if i.tipo == "post" and metas(i) and p < na_loja.get(k, 0) * FRACAO_ERRO:
+            continue                          # sai no 🎯, mas deve ser erro do canal: não serve de comparação
+        if k not in melhor or (p, i.tipo != "loja") < (melhor[k].pix or melhor[k].cartao, melhor[k].tipo != "loja"):
+            melhor[k] = i
+    limite = (agora() - timedelta(days=JANELA_COMBO_D)).date().isoformat()
+    for k in combos:
+        combos[k] = {d: v for d, v in combos[k].items() if d > limite}
+    novos = []
+    for k, i in sorted(melhor.items(), key=lambda x: x[1].pix or x[1].cartao):
+        p, menor = i.pix or i.cartao, min((combos.get(k) or {}).values(), default=None)
+        if menor and p <= menor * (1 - QUEDA_MINIMA):
+            novos.append((k, i, menor))
+        elif not menor and not primeira and i.tipo == "post" and k not in GENERICOS:
+            novos.append((k, i, None))
+        else:                                 # queda pequena não vira comparação: assim várias seguidas se somam
+            gravar_combo(estado, k, i, max(p, menor or p))
+    return novos
+
+
+def _chave_combo(i: Item) -> str:
+    return " + ".join(_acessorios(i.combo))
+
+
+def gravar_combo(estado: dict, k: str, i: Item, preco: Optional[float] = None) -> None:
+    """Anota o menor preço de hoje deste combo."""
+    dias, hoje, p = estado["combos"].setdefault(k, {}), agora().date().isoformat(), preco or i.pix or i.cartao
+    dias[hoje] = min(p, dias.get(hoje, p))
+
+
+def mensagem_combos(novos: list[tuple[str, Item, Optional[float]]], itens: Iterable[Item] = ()) -> str:
+    L = ["🎁 <b>Combo do Galaxy A57 128GB " + ("mais barato" if any(n[2] for n in novos) else "em oferta") + "</b>"]
+    for k, i, antes in novos:
+        por = _vendido_por(i)
+        na_loja = min((x.pix for x in itens if x.tipo == "loja" and x.pix and x is not i and confiavel(x)
+                       and _chave_combo(x) == k), default=None)
+        compara = ([f"Menor preço da semana antes: {fmt_preco(antes)}"] if antes else
+                   [f"Menor preço nas lojas: {fmt_preco(na_loja)}"] if na_loja else [])
+        L += ["", f"<b>+ {_e(_nome_combo(i))}</b>", _precos(i), *compara,
+              f"🏬 {_e(i.loja if i.loja != '?' else 'loja não identificada')}" + (f", vendido por {_e(por)}" if por else "")]
+        L += _como_chegar_no_preco(i) + [f"🔎 {_e(n[0].upper() + n[1:])}." for n in duvidas(i)]
+        if i.valor_acessorio and i.cartao and i.cartao > i.valor_acessorio:
+            L.append(f"Descontando o acessório ({_curto(i.valor_acessorio)} sozinho), o celular sai por "
+                     f"{_curto(i.cartao - i.valor_acessorio)} no cartão")
+        if i.tipo == "post":
+            L.append(f"📣 {_e(_origem(i))}, {_quando(i.publicado)}: confira na loja o preço final e quem vende")
+            L.append(" · ".join(([_link(i.link_loja, "🛒 abrir na loja")] if i.link_loja else []) +
+                                [_link(i.url, "ver a postagem")]))
+        else:
+            L.append(_link(i.url, "🛒 abrir na loja"))
+    return "\n".join(L)
+
+
+def avisar_combos(itens: list[Item], estado: dict, ref: Optional[float]) -> int:
+    """🎁 sem som para os combos que ficaram mais baratos. O que já saiu no 🎯/🟡 só atualiza a comparação."""
+    novos = combos_mais_baratos(itens, estado)
+    fora = [n for n in novos if not nivel(n[1], ref)][:5]
+    if fora and not notificar.enviar(mensagem_combos(fora, itens), silencioso=True, limite=LIMITE_BRUTO) and config.TELEGRAM_BOT_TOKEN:
+        return 0                              # não saiu: a próxima leitura tenta de novo
+    for k, i, antes in novos:
+        if (k, i, antes) in fora or nivel(i, ref):
+            gravar_combo(estado, k, i)
+    for _, i, _ in fora:
+        print(f"[a57] combo mais barato: {i.combo} {i.loja} {fmt_preco(i.pix or i.cartao)} {i.url}")
+    return len(fora)
+
+
 def foto(itens: list[Item]) -> list[dict]:
-    """O menor preço por loja e grupo, para o arquivo público de estado (muda só quando um preço muda)."""
+    """O menor preço por loja e combo, para o arquivo público de estado (muda só quando um preço muda)."""
     lojas = [i for i in itens if i.tipo == "loja" and i.pix and not reprovado(i)]
-    sel = _melhores(lojas, lambda i: i.pix, lambda i: (i.loja, _grupo(i)), 40)
+    sel = _melhores(lojas, lambda i: i.pix, lambda i: (i.loja, tuple(_acessorios(i.combo))), 40)
     return [{"loja": i.loja, "grupo": _grupo(i), "combo": i.combo, "pix": i.pix, "cartao": i.cartao,
              "parcelas": i.parcelas, "sem_juros": i.sem_juros, "vendedor": i.vendedor, "vendedor_id": i.vendedor_id,
              "url": i.url} for i in sel]
@@ -1234,7 +1353,10 @@ def rodar(forcar: bool = False) -> int:
     estado["avisos"] = [a for a in estado.get("avisos") or [] if _idade_h(a.get("visto")) <= 72]
     guardar_referencia(itens, estado)
     avisar(itens, estado, _referencia(itens, estado))
-    antes = {k: v["avisado"] for k, v in (estado.get("minimo") or {}).items()}
+    if "combos" in estado or "Magazine Luiza" not in falhas:       # a 1ª comparação precisa da loja que mais vende combos
+        avisar_combos(itens, estado, _referencia(itens, estado))
+    estado["minimo"] = {k: v for k, v in (estado.get("minimo") or {}).items() if k == "aparelho"}   # os combos têm lista própria
+    antes = {k: v["avisado"] for k, v in estado["minimo"].items()}
     linhas = atualizar_minimos(itens, estado)
     if linhas and not notificar.enviar("📉 <b>Galaxy A57 128GB: o menor preço caiu</b>\n" + "\n".join(linhas),
                                        silencioso=True) and config.TELEGRAM_BOT_TOKEN:

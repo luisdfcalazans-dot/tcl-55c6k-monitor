@@ -50,6 +50,12 @@ _PIX = re.compile(r"\bpix\b|\ba\s+vista\b")
 _DOIS_CUPONS = re.compile(r"\b([A-Z][A-Z0-9]{4,19}|[A-Z0-9]*[A-Z][A-Z0-9]{3,18})\s*(?:\+|\be\b)\s*([A-Z0-9]*[A-Z][A-Z0-9]{3,18})\b")
 
 
+def _so_acessorio(l):
+    """Linha com o preço do acessório vendido sozinho ("O Watch9 está R$ 1.199 na Amazon"), que não é oferta do combo."""
+    return bool((_VALOR.search(l) or _SEM_CIFRAO.search(l)) and any(re.search(r, l) for _, r in _COMBO) and not _A57.search(l)
+                and not re.search(r"\b(?:128|256)\s?gb|\+|\b(?:com|versao|combo|kit|celular)\b", l))
+
+
 def _num(s):
     if re.fullmatch(r"\d{5,}", s):            # "R$ 155400" = 1.554,00 sem a virgula
         v = float(s) / 100
@@ -182,7 +188,7 @@ def extrai(texto):
     cand = []
     for l in bloco:
         l_preco = l
-        if _COMPARACAO.search(l):             # "so o relogio custa R$ 1.500", "ja esteve R$ 1.798" / titulo com comparacao
+        if _COMPARACAO.search(l) or _so_acessorio(l):   # "so o relogio custa R$ 1.500", "ja esteve R$ 1.798" / titulo com comparacao
             continue
         m = _TOTAL_NX.search(l)
         if m and PISO <= _num(m.group(1)) <= TETO and int(m.group(2)) > 1:
@@ -256,9 +262,10 @@ def extrai_todas(texto):
     linhas, norm = _linhas(texto)
     if len([l for l in norm if re.search(r"\|\s*por\s+r\$", l)]) > 2:
         return [base]
-    tem_preco = lambda ls: any(_VALOR.search(x) or _SEM_CIFRAO.search(x) for x in ls if not _COMPARACAO.search(x))
+    tem_preco = lambda ls: any(_VALOR.search(x) or _SEM_CIFRAO.search(x) for x in ls if not (_COMPARACAO.search(x) or _so_acessorio(x)))
     # cabecalho de versao: linha com capacidade ou acessorio, que nao e a comparacao nem a linha do cupom
-    cab = [i for i, l in enumerate(norm) if any(_versao(l)) and not _COMPARACAO.search(l) and "cupom" not in l]
+    cab = [i for i, l in enumerate(norm) if any(_versao(l)) and not _COMPARACAO.search(l) and not _so_acessorio(l)
+           and "cupom" not in l]
     blocos = [(c, (cab + [len(norm)])[n + 1]) for n, c in enumerate(cab)]
     blocos = [(a, b) for a, b in blocos if tem_preco(norm[a:b])]
     if len(blocos) < 2 or len({_versao(norm[a]) for a, _ in blocos}) < 2:
