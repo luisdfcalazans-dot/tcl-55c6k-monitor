@@ -20,7 +20,8 @@ from . import Fonte, Resultado
 # Magalu; Mais Correios tem Ponto Frio, Casas Bahia...) vêm antes: o vendedor citado no texto não é a loja da compra
 _LOJAS_NO_TEXTO = [
     ("maiscorreios", "Mais Correios"), ("mais correios", "Mais Correios"), ("netshoes", "Netshoes"),
-    ("magazineluiza", "Magazine Luiza"), ("magalu", "Magazine Luiza"), ("amazon", "Amazon"), ("amzn.to", "Amazon"),
+    ("magazineluiza", "Magazine Luiza"), ("magazine luiza", "Magazine Luiza"), ("magazinevoce", "Magazine Luiza"),
+    ("magalu", "Magazine Luiza"), ("amazon", "Amazon"), ("amzn.to", "Amazon"),
     # meli.la: encurtador do Mercado Livre (todos os links de ML do @linguicapromocoes, 08/11/2026)
     ("mercadolivre", "Mercado Livre"), ("mercado livre", "Mercado Livre"), ("meli.la", "Mercado Livre"),
     ("kabum", "KaBuM!"),
@@ -39,7 +40,7 @@ _RE_LINHA_LOJA = re.compile(r"^\s*📍\s*(.+?)\s*$", re.M)
 # domínio de marketplace no link: a loja da compra é ele, mesmo que o texto cite o vendedor de dentro dele ("PS5 vendido
 # pela Magalu Store" com link s.click.aliexpress é AliExpress, não Magazine Luiza; revisão de 08/11/2026)
 _LOJAS_NO_LINK = (("aliexpress.", "AliExpress"), ("meli.la/", "Mercado Livre"), ("mercadolivre.com", "Mercado Livre"),
-                  ("shopee.com", "Shopee"), ("amzn.to/", "Amazon"), ("amazon.com", "Amazon"))
+                  ("shopee.com", "Shopee"), ("amzn.to/", "Amazon"), ("amazon.com", "Amazon"), ("link.amazon/", "Amazon"))
 
 
 def loja_no_texto(texto: str, links: list[str]) -> str:

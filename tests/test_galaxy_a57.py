@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import json
-from datetime import timedelta
+import subprocess
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -87,6 +88,40 @@ def test_vitrine_do_mercado_livre():
     assert (cinza.pix, cinza.cartao, cinza.parcelas, cinza.sem_juros) == (1998.9, 2221.0, 10, True)
     assert g.confiavel(cinza)
     assert "item_id%3AMLB5348390883" in cinza.url
+    # o cartão em destaque mostra o preço do cartão de crédito; o do Pix só vem nos metadados
+    destaque = itens["MLB5335962655"]
+    assert (destaque.pix, destaque.cartao, destaque.parcelas, destaque.sem_juros) == (1904.36, 2115.0, 10, True)
+
+
+def test_mercado_livre_com_cupom_no_anuncio():
+    card = next(c for c in g.cartoes_ml(_texto("a57_ml_vitrine_2026-12-30.html")) if c["metadata"].get("id") == "MLB5335962655")
+    trilha = card["metadata"]["tracks"]["price"]
+    trilha["price"] = 1650.0
+    trilha["promotions"][0]["campaigns"].append({"id": "1", "type": "SELLER_COUPON"})
+    i = g.item_ml(card)
+    assert (i.pix, i.pix_escrito) == (1650.0, True) and g.nivel(i, 2000) == "certa"
+    assert "ativar o cupom" in g.mensagem_alerta(i, "certa")
+    trilha["promotions"][0]["campaigns"] = [{"id": "1", "type": "SELLER_COUPON"}]
+    i = g.item_ml(card)
+    assert not i.pix_escrito and "no Pix" not in g.mensagem_alerta(i, "possivel") and "com cupom" in g._precos(i)
+
+
+def test_zoom_leva_a_oferta_da_busca():
+    produto = {"hits": [{"offer_id": 1, "name": "Samsung Galaxy A57 128GB", "seller": {"name": "Magazine Luiza", "id": 5},
+                         "sales_condition": {"price": 2100, "installments": [{"amount_months": 10}], "total_price": 2300}}]}
+    busca = {"hits": [{"type": "offer", "sourceId": 2, "name": "Samsung Galaxy A57 128GB", "merchantName": "Amazon",
+                       "merchantId": 9, "price": 1799, "url": "/lead?oid=2"}]}
+    a, b = g.itens_zoom(produto, busca)
+    assert a.url == g.PAG_ZOOM and b.url == "https://www.zoom.com.br/lead?oid=2"
+    assert g.nivel(a, 2000) == "" and g.nivel(b, 2000) == "possivel"      # não diz se vale parcelado
+    assert "pelo Zoom" in g.mensagem_alerta(b, "possivel")
+
+
+def test_vendedor_que_esconde_terceiros_nao_e_conhecido():
+    k = dict(fonte="vtex", vendedor_id="")
+    assert not g.confiavel(_item(loja="Casa&Video", vendedor="WEBCONTINENTAL MARKETPLACE", **k))
+    assert g.confiavel(_item(loja="Angeloni", vendedor="Loja Zema Oficial", **k))
+    assert g.confiavel(_item(vendedor="Lojas MM", vendedor_id="lojasmm"))
 
 
 def test_kabum():
@@ -132,6 +167,77 @@ def test_postagem_vira_nivel_certo():
     assert g.nivel(_da_postagem("IskandarSouza/201177")[0], 2000) == "possivel"       # usa moedas do AliExpress
     assert g.nivel(_da_postagem("hardmob_promo/505747")[0], 2000) == ""
     assert _da_postagem("xaviertechpromo/488596") == []                               # 256 GB
+
+
+@pytest.mark.parametrize("post,esperado", [
+    # (loja, pix, total parcelado, vezes, sem juros, o texto diz Pix?, nível)
+    ("pechinchou/243465", ("AliExpress", None, 1692.0, 12, None, False, "certa")),          # "R$ 1.692 Parcelado" + "12 VEZES"
+    ("ofertasmundoconectado/41709", ("?", 1676.0, 1676.0, 12, True, False, "certa")),       # "em até 12x sem juros!" embaixo
+    ("pelandobr/101874", ("Samsung", 1599.0, 1599.0, 18, True, False, "certa")),            # "[18x Sem Juros]" no título
+    ("nerdofertas/158077", ("AliExpress", 1672.0, 1672.0, 12, True, False, "possivel")),    # usa moedas
+    ("ctofertascelulares/32662", ("?", 1643.2, None, None, None, True, "certa")),           # "CUPOM + PIX" no título
+    ("ofertasmundoconectado/41972", ("Magazine Luiza", 1643.2, None, None, None, True, "certa")),        # "pagando no PIX!" embaixo
+    ("tecnanofertas/156562", ("Amazon", 1599.0, None, None, None, True, "certa")),          # "Bot de Moedas Ali" é propaganda
+    ("achadosdotb/13607", ("Magazine Luiza",)),
+])
+def test_pagamento_e_loja_em_outra_linha(post, esperado):
+    i = _da_postagem(post)[0]
+    assert (i.loja, i.pix, i.cartao, i.parcelas, i.sem_juros, i.pix_escrito, g.nivel(i, 2000))[:len(esperado)] == esperado
+
+
+def test_parcelado_sem_numero_de_vezes():
+    txt = "Galaxy A57 128GB\nPor: R$ 1.750,00 via Pix\nPor: R$ {} parcelado{}"
+    i = g.itens_do_texto(txt.format("1.890,00", ""), "telegram", "c/1", "u", "")[0]
+    assert g.metas(i) == ["parcelado"] and g.nivel(i, 2000) == "possivel" and "parcelado (confira" in g._precos(i)
+    i = g.itens_do_texto(txt.format("1.890,00", " sem juros"), "telegram", "c/1", "u", "")[0]
+    assert g.nivel(i, 2000) == "certa"
+    i = g._de_site("promobit", 1, "Galaxy A57 128GB parcelado sem juros", 1850, "Magalu", "u", "")[0]
+    assert g.nivel(i, 2000) == "certa"
+    # sem Pix no texto e na faixa do parcelado, "12x sem juros" em outra linha basta
+    i = g.itens_do_texto("Galaxy A57 128GB\nR$ 1.850 😱 12X Sem Juros", "telegram", "c/1", "u", "")[0]
+    assert g.metas(i) == ["parcelado"] and g.nivel(i, 2000) == "certa"
+    i = g.itens_do_texto("Galaxy A57 128GB | CUPOM + PIX\nR$ 1.750", "telegram", "c/1", "u", "")[0]
+    assert g.nivel(i, 2000) == ""
+
+
+@pytest.mark.parametrize("post,fim", [
+    ("cacadordesmartphones/5235", ["40iUb8POHq"]),                       # não a página de resgate de cupons
+    ("escolhasegura/25104", ["uqOInT"]),                                 # lista: o link da linha do A57
+    ("promobyteoficial/162445", ["23meALv"]),                            # a versão de 128 GB, não a de 256 GB
+    ("promobyteoficial/163001", ["2UCj6ZK", "1efwByu"]),                 # Watch8 e Watch9, cada um com o seu
+    ("xaviertechpromo/440908", ["tag=spy0f-20"]),                        # um link só, mesmo depois de "Resgate cupom"
+])
+def test_botao_abre_o_produto_certo(post, fim):
+    itens = _da_postagem(post)
+    assert len(itens) == len(fim) and all(i.link_loja.endswith(f) for i, f in zip(itens, fim))
+
+
+def test_condicoes_do_preco_aparecem_no_aviso():
+    m = lambda p: g.mensagem_alerta(_da_postagem(p)[0], "certa")
+    assert "WhatsApp do Magalu" in m("nerdofertas/155783")
+    assert "aplicativo da loja" in m("pechinchou/241095")
+    assert "aplicativo da loja" not in m("promobyteoficial/162622")      # "Clique e abra com App Magalu" é só o link
+    assert "resgatar ou aplicar um cupom" in m("cacadordesmartphones/5235")
+
+
+def test_dois_cupons_juntos_e_combo_com_buds3():
+    assert a57_posts.cupom("use o cupom MAISBLACK + BFMP100") == "MAISBLACK + BFMP100"
+    assert a57_posts.cupom("Use os cupons 300PAYDAY e PRESENTE320") == "300PAYDAY + PRESENTE320"
+    assert a57_posts.cupom("Use cupom: BLACKAE6 ou IFPWRFJB + 419 moedas") == "BLACKAE6"
+    i = g.itens_do_texto("Galaxy A57 5G (128GB) - Azul Escuro + Galaxy Buds3 FE\nR$ 1.690 no Pix", "telegram", "c/1", "u", "")[0]
+    assert i.combo == ["Buds3 FE"]
+
+
+def test_preco_de_outro_celular_nao_e_do_a57():
+    t = "Galaxy A37 128GB - R$ 1.299,00 no Pix\nGalaxy A57 {}GB - R$ 1.950,00 no Pix"
+    assert [i.pix for i in g.itens_do_texto(t.format(128), "telegram", "c/1", "u", "")] == [1950.0]
+    assert g.itens_do_texto(t.format(256), "telegram", "c/1", "u", "") == []
+    i = g.itens_do_texto("Galaxy A57 128GB\nR$ 1.650 no Pix\nMelhorias sutis em relação ao A56", "telegram", "c/1", "u", "")[0]
+    assert i.pix == 1650.0
+
+
+def test_nome_da_loja_de_parceiros():
+    assert g.loja_canonica("Magazine Você") == "Magazine Luiza"
 
 
 def test_postagem_de_site_com_parcelado_no_titulo():
@@ -180,7 +286,9 @@ def test_a_mesma_promocao_avisa_uma_vez(telegram):
     e: dict = {}
     assert g.avisar([_post(), _post(id="d/9", pix=1600.5), _post(id="e/2", loja="?")], e, 2000) == 1
     assert g.avisar([_post(id="f/3")], e, 2000) == 0                 # outro canal, mesmo preço
-    assert g.avisar([_post(id="g/4", combo=["Fit3"], pix=1601.0)], e, 2000) == 0   # o mesmo combo sem citar o acessório
+    assert g.avisar([_post(id="g/4", combo=["Fit3"], pix=1601.0)], e, 2000) == 1   # o combo interessa mais
+    assert g.avisar([_post(id="g/5", pix=1601.0), _post(id="g/6", combo=["fone"], pix=1601.0)], e, 2000) == 0
+    assert g.avisar([_post(id="g/7", combo=["Buds Core"], pix=1601.0)], e, 2000) == 1   # outro acessório
     assert g.avisar([_post(id="h/5", pix=1500.0)], e, 2000) == 1     # caiu mais
     assert g.avisar([_post(id="i/6", loja="Shopee", pix=1650.0)], e, 2000) == 1    # outra loja
     assert not any(silencioso for _, silencioso in telegram)
@@ -199,6 +307,84 @@ def test_volta_a_avisar_depois_do_silencio(telegram):
     g.avisar([_item(pix=1650.0)], e, 2000)
     e["avisos"][0]["visto"] = (g.agora() - timedelta(hours=g.SILENCIO_H + 1)).isoformat()
     assert g.avisar([_item(pix=1650.0)], e, 2000) == 1
+
+
+def _horas(h: float) -> str:
+    return (g.agora() - timedelta(hours=h)).isoformat()
+
+
+def _aviso(i: g.Item, h: float, niv: str = "certa", visto: float = 0) -> dict:
+    e: dict = {}
+    g.avisar([i], e, 2000)
+    a = e["avisos"][0]
+    return dict(a, nivel=niv, quando=_horas(h), visto=_horas(visto or h))
+
+
+def test_postagem_nao_cala_a_loja_por_dias(telegram):
+    e = {"avisos": [_aviso(_post(pix=1554.0, cupom="RELAMPAGO"), 7)]}
+    loja = _item(loja="Mercado Livre", vendedor="Loja oficial Samsung", vendedor_id="", pix=1690.0, cartao=1877.0)
+    assert g.avisar([loja], e, 2000) == 1                            # a loja oficial entrou na meta
+    assert g.avisar([loja], e, 2000) == 0
+    e = {"avisos": [_aviso(_post(pix=1690.0), 3)]}
+    assert g.avisar([loja], e, 2000) == 0                            # a postagem era deste mesmo preço
+    e = {"avisos": [_aviso(_post(pix=1690.0), 13, visto=1)]}
+    assert g.avisar([loja], e, 2000) == 1
+
+
+def test_cupom_novo_no_dia_seguinte_avisa(telegram):
+    a = _aviso(_post(cupom="ONTEM10"), 20, visto=3)
+    assert g.avisar([_post(cupom="HOJE10", publicado=_horas(1))], {"avisos": [dict(a)]}, 2000) == 1
+    assert g.avisar([_post(cupom="ONTEM10", publicado=_horas(1))], {"avisos": [dict(a)]}, 2000) == 0
+    assert g.avisar([_post(cupom="OUTRO10", publicado=_horas(9))], {"avisos": [dict(a)]}, 2000) == 0   # mesmo período
+
+
+def test_loja_nao_identificada_so_cala_o_mesmo_preco(telegram):
+    a = _aviso(_post(loja="?", pix=1640.0), 2)
+    assert g.avisar([_post(pix=1656.0)], {"avisos": [dict(a)]}, 2000) == 1
+    assert g.avisar([_post(pix=1641.0)], {"avisos": [dict(a)]}, 2000) == 0
+    assert g.avisar([_item(pix=1640.0, cartao=1833.0)], {"avisos": [dict(a)]}, 2000) == 1     # lido na loja: confirmado
+    assert g.avisar([_post(loja="AliExpress", pix=None, cartao=1849.0, parcelas=12, sem_juros=True)],
+                    {"avisos": [dict(a)]}, 2000) == 1
+
+
+def test_vendedor_desconhecido_nao_cala_a_propria_loja(telegram):
+    a = _aviso(_item(pix=1660.0, cartao=1844.0, vendedor="Loja Nova", vendedor_id="lojanova"), 1)
+    assert g.avisar([_item(pix=1690.0, cartao=1878.0)], {"avisos": [a]}, 2000) == 1
+
+
+def test_parcelado_bem_melhor_que_o_pix_avisado(telegram):
+    a = _aviso(_post(loja="AliExpress", pix=1690.0), 1)
+    novo = _post(loja="AliExpress", pix=None, cartao=1450.0, parcelas=12, sem_juros=True)
+    assert g.avisar([novo], {"avisos": [dict(a)]}, 2000) == 1
+    assert g.avisar([g.Item(**{**g.asdict(novo), "cartao": 1849.0})], {"avisos": [dict(a)]}, 2000) == 0
+
+
+def test_comparador_nao_cala_ninguem_e_combo_vem_primeiro(telegram):
+    a = _aviso(_item(fonte="zoom", tipo="comparador", loja="Amazon", pix=1799.0, cartao=None, parcelas=None, pix_escrito=False,
+                     vendedor="", vendedor_id=""), 1, niv="possivel")
+    assert g.avisar([_post(loja="Amazon", pix=1799.0, pix_escrito=False)], {"avisos": [a]}, 2000) == 1
+    e: dict = {}
+    assert g.avisar([_item(pix=1699.0, cartao=1888.0), _item(id="2", pix=1699.0, cartao=1888.0, combo=["Watch9"])], e, 2000) == 1
+    assert "Watch9" in telegram[-1][0]
+
+
+def test_cupom_maior_na_mesma_pagina(telegram):
+    pag = dict(pix=1890.0, cartao=2100.0)
+    e: dict = {}
+    assert g.avisar([_item(cupom="MAGALU200", desconto_cupom=("absolute", 200.0), **pag)], e, 2000) == 1
+    assert g.avisar([_item(cupom="MAGALU200", desconto_cupom=["absolute", 200.0], **pag)], e, 2000) == 0
+    assert g.avisar([_item(cupom="MAGALU500", desconto_cupom=("absolute", 500.0), **pag)], e, 2000) == 1
+
+
+def test_referencia_guardada_e_vendedor_sem_comparacao(telegram):
+    ruim = _item(pix=1605.0, cartao=1790.0, vendedor="Loja Nova", vendedor_id="lojanova")
+    assert g.nivel(ruim, None) == "possivel"                         # nenhuma loja conhecida para comparar
+    e: dict = {}
+    g.guardar_referencia([_item(pix=1998.9)], e)
+    g.guardar_referencia([_item(pix=2069.1)], e)                     # a mais barata não respondeu: a régua não muda
+    assert g._referencia([_item(pix=2069.1)], e) == 1998.9
+    e["referencia"]["quando"] = _horas(49)
+    assert g._referencia([_item(pix=2069.1)], e) == 2069.1
 
 
 def test_postagem_velha_nao_avisa(telegram):
@@ -240,6 +426,63 @@ def test_resumo_quando_a_meta_foi_batida():
     assert "Tem loja na meta agora" in g.mensagem_resumo([_item(pix=1650.0)], {}, [])
 
 
+def test_resumo_conta_a_promocao_postada_na_meta():
+    t = g.mensagem_resumo([_item(), _post(), _post(id="c/2", pix=1690.0, combo=["Watch9"]),
+                           _post(id="c/3", pix=2100.0, combo=["Watch8"])], {}, [])
+    assert "Teve promoção na meta" in t and "Nas lojas ainda não bateu: faltam R$ 369,10" in t
+    assert t.index("1.600,00") < t.index("Watch9") < t.index("Watch8")
+
+
+def test_resumo_espera_as_lojas(telegram, monkeypatch):
+    monkeypatch.setattr(g, "FONTES", {"Magazine Luiza": (lambda: [_item()], 0)})
+    g.rodar()
+    monkeypatch.setattr(g, "FONTES", {"Magazine Luiza": (lambda: 1 / 0, 0), "Gatry": (lambda: [_post(pix=2500.0)], 0)})
+    d = json.loads(g.ARQ_ESTADO.read_text(encoding="utf-8"))
+    d["resumo"]["dia"] = "2026-01-01"
+    g.ARQ_ESTADO.write_text(json.dumps(d), encoding="utf-8")
+    g.ARQ_TEMP.unlink()
+    hora = lambda h: monkeypatch.setattr(g, "agora", lambda: datetime(2026, 12, 31, h, 5, tzinfo=timezone(timedelta(hours=-3))))
+    hora(9)
+    g.rodar()
+    assert len(telegram) == 1                                        # nenhuma loja: espera
+    hora(10)
+    g.rodar()
+    assert len(telegram) == 2 and "última leitura" in telegram[1][0] and "2.069,10" in telegram[1][0]
+    assert json.loads(g.ARQ_ESTADO.read_text(encoding="utf-8"))["ofertas"]      # os preços conhecidos não se perdem
+
+
+def test_queda_que_nao_saiu_tenta_de_novo(telegram, monkeypatch):
+    preco = [2069.1]
+    monkeypatch.setattr(g, "FONTES", {"Magazine Luiza": (lambda: [_item(pix=preco[0])], 0)})
+    g.rodar()
+    ok = g.notificar.enviar
+    monkeypatch.setattr(g.notificar, "enviar", lambda *a, **k: False)
+    preco[0] = 1799.0
+    g.rodar()
+    monkeypatch.setattr(g.notificar, "enviar", ok)
+    g.rodar(), g.rodar()
+    assert ["menor preço caiu" in t for t, _ in telegram] == [False, True]
+
+
+def test_estado_quebrado_volta_ao_ultimo_commit(tmp_path, monkeypatch):
+    arq = tmp_path / "docs" / "galaxy_a57.json"
+    arq.parent.mkdir()
+    monkeypatch.setattr(g, "ARQ_ESTADO", arq)
+    assert g._ler_estado() == {}                                     # ainda não existe
+    arq.write_text('{"inicio": "30/12"}', encoding="utf-8")
+    git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=tmp_path, check=True,
+                                    capture_output=True)
+    git("init", "-q"), git("add", "."), git("commit", "-q", "-m", "x")
+    arq.write_text("<<<<<<< HEAD\n{", encoding="utf-8")
+    assert g._ler_estado() == {"inicio": "30/12"}
+
+
+def test_resumo_avulso_nao_mexe_no_estado(telegram, monkeypatch):
+    monkeypatch.setattr(g, "FONTES", {"Magazine Luiza": (lambda: [_item(pix=1650.0)], 0)})
+    assert g.so_resumo() == 0
+    assert len(telegram) == 1 and "resumo de" in telegram[0][0] and not g.ARQ_ESTADO.exists()
+
+
 def test_corta_por_linha_inteira():
     t = g._corta([f"<b>linha {n}</b> " + "x" * 90 for n in range(100)])
     assert g.visivel(t) <= 3900 and t.count("<b>") == t.count("</b>") and "linha 99" in t
@@ -276,4 +519,5 @@ def test_intervalo_por_fonte(telegram, monkeypatch):
 def test_o_estado_publico_so_tem_precos(telegram, monkeypatch):
     monkeypatch.setattr(g, "FONTES", {"Magazine Luiza": (lambda: [_item()], 0)})
     g.rodar()
-    assert set(json.loads(g.ARQ_ESTADO.read_text(encoding="utf-8"))) <= {"avisos", "inicio", "minimo", "ofertas", "resumo"}
+    assert set(json.loads(g.ARQ_ESTADO.read_text(encoding="utf-8"))) <= {
+        "avisos", "inicio", "minimo", "ofertas", "referencia", "resumo"}

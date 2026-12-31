@@ -398,6 +398,7 @@ def hora_lista_cupons() -> int:
 # Nomes canônicos de loja (usados para casar cupons com ofertas)
 LOJAS_CANONICAS = {
     "magazine luiza": "Magazine Luiza", "magalu": "Magazine Luiza", "magazineluiza": "Magazine Luiza",
+    "magazine voce": "Magazine Luiza", "magazinevoce": "Magazine Luiza",   # nome da loja de parceiros (sem acento: loja_canonica tira)
     "amazon": "Amazon", "amazon.com.br": "Amazon",
     "mercado livre": "Mercado Livre", "mercadolivre": "Mercado Livre", "mercado-livre": "Mercado Livre",
     "kabum": "KaBuM!", "kabum!": "KaBuM!",

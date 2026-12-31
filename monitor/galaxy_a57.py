@@ -15,7 +15,7 @@ A Amazon não é lida direto (o site recusa leitura automática): ela aparece pe
 Módulo à parte de propósito: o monitor antigo (monitor/run.py) continua desligado. O estado fica em
 docs/data/galaxy_a57.json (só preços e o que já foi avisado).
 
-Uso: python -m monitor.galaxy_a57 [--forcar]
+Uso: python -m monitor.galaxy_a57 [--forcar | --so-resumo]
 """
 
 from __future__ import annotations
@@ -25,6 +25,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -73,13 +74,14 @@ EANS_256 = frozenset(("7892509149181", "7892509149167", "7892509149174", "789250
 # vendedores conhecidos do celular, além dos que já estão em listas_confianca.json. No Magalu vale o id (o nome de
 # exibição é escolhido pelo vendedor); nas outras lojas, o nome.
 CONFIAVEIS = {
-    "Magazine Luiza": {"samsung", "lojaszema"},
+    "Magazine Luiza": {"samsung", "lojaszema", "lojasmm"},
     "KaBuM!": {"zema oficial", "samsung"},
     "Webcontinental": {"lojas edmil", "edmil", "zema", "lojas zema", "lojas mm", "mm"},
     "Mercado Livre": {"loja oficial samsung"},
     "Samsung": {"samsung"},
-    "Casa&Video": {"casa&video", "webcontinental marketplace"},
-    "Angeloni": {"angeloni", "webcontinental marketplace"},
+    # "Webcontinental Marketplace" fica de fora: o nome esconde lojistas de terceiros
+    "Casa&Video": {"casa&video"},
+    "Angeloni": {"angeloni", "loja zema oficial"},
 }
 
 CANAIS = _env("A57_CANAIS", "xaviertechpromo,tecnoarthardware,cacadordesmartphones,hardmob_promo,LOOPechinchas,promotop,"
@@ -104,7 +106,9 @@ class Item:
     cartao: Optional[float] = None     # total no cartão
     parcelas: Optional[int] = None
     sem_juros: Optional[bool] = None   # None = não informado
-    pix_escrito: bool = True           # False: a postagem não diz a forma de pagamento
+    pix_escrito: bool = True           # False: a fonte não diz a forma de pagamento
+    parcelado: bool = False            # a postagem diz que `cartao` é parcelado (mesmo sem o número de vezes)
+    total_exato: bool = False          # `cartao` é n x parcela: o total de verdade, com ou sem juros
     vendedor: str = ""
     vendedor_id: str = ""
     combo: list = field(default_factory=list)      # ["Fit3"], ["Watch9"], ["Buds Core"]...
@@ -265,7 +269,11 @@ def item_ml(card: dict) -> Optional[Item]:
     if not atual:
         return None
     no_pix = "pix" in _na(((p.get("discount_label") or {}).get("text") or "") + json.dumps(p, ensure_ascii=False))
-    exato = _preco(((md.get("tracks") or {}).get("price") or {}).get("price"))
+    trilha = (md.get("tracks") or {}).get("price") or {}
+    exato = _preco(trilha.get("price"))
+    campanhas = {str(k.get("type")) for x in trilha.get("promotions") or [] if isinstance(x, dict)
+                 for k in x.get("campaigns") or [] if isinstance(k, dict)}
+    com_cupom = "SELLER_COUPON" in campanhas
     inst = p.get("installments") or {}
     val = {x.get("key"): parse_preco((x.get("price") or {}).get("value")) for x in inst.get("values") or []
            if isinstance(x, dict)}
@@ -273,12 +281,16 @@ def item_ml(card: dict) -> Optional[Item]:
     sem_juros = bool(inst.get("no_interest"))
     total = val.get("price_total") or (atual if not no_pix else None)
     pix = exato if no_pix and exato and abs(exato - atual) < 1 else atual
+    if "PIX" in campanhas and exato and exato < atual - 1:
+        # cartão em destaque: o preço mostrado é o do cartão de crédito e o do Pix só vem nos metadados
+        pix, no_pix, total = exato, True, val.get("price_total") or atual
     url = "https://" + str(md.get("url") or "www.mercadolivre.com.br/loja/samsung/galaxy-a").replace("\\u002F", "/")
     if md.get("id"):
         url += f"?pdp_filters=item_id%3A{md['id']}"
     return Item("mercadolivre", "loja", "Mercado Livre", titulo, url, str(md.get("id") or md.get("product_id") or titulo),
                 pix=pix, cartao=round(total, 2) if total and sem_juros else None, parcelas=int(n.group(1)) if n else None,
-                sem_juros=sem_juros, vendedor="Loja oficial Samsung", combo=combo)
+                sem_juros=sem_juros, vendedor="Loja oficial Samsung", combo=combo,
+                pix_escrito=no_pix or not com_cupom, condicao=["cupom no anuncio"] if com_cupom else [])
 
 
 def ler_mercadolivre() -> list[Item]:
@@ -432,14 +444,16 @@ ZOOM_FORA = {"22906"}        # loja que aparece no comparador com o preço "de" 
 def itens_zoom(produto: dict, busca: dict) -> list[Item]:
     out: dict[str, Item] = {}
 
-    def junta(oid: object, nome: str, loja: str, lid: object, pix: object, par: dict, total: object) -> None:
+    def junta(oid: object, nome: str, loja: str, lid: object, pix: object, par: dict, total: object,
+              link: str = PAG_ZOOM) -> None:
         classe, combo = classifica(nome)
         p = _preco(pix)
         if classe not in ("aparelho", "combo") or str(lid) in ZOOM_FORA or not p or str(oid) in out:
             return
         n = int(par.get("amount_months") or 0)
-        out[str(oid)] = Item("zoom", "comparador", loja_canonica(loja), nome, PAG_ZOOM, str(oid), pix=p,
-                             cartao=_preco(total), parcelas=n or None, sem_juros=None, vendedor="", combo=combo)
+        out[str(oid)] = Item("zoom", "comparador", loja_canonica(loja), nome, link, str(oid), pix=p,
+                             cartao=_preco(total), parcelas=n or None, sem_juros=None, vendedor="", combo=combo,
+                             pix_escrito=bool(n or _preco(total)))
 
     for o in produto.get("hits") or []:
         if o.get("condition") in (None, "NEW"):
@@ -451,7 +465,9 @@ def itens_zoom(produto: dict, busca: dict) -> list[Item]:
         if h.get("type") == "offer":
             i = h.get("installments") or {}
             junta(h.get("sourceId"), h.get("name") or "", h.get("merchantName") or "?", h.get("merchantId"), h.get("price"),
-                  i, i.get("total_value"))
+                  i, i.get("total_value"),
+                  # a oferta que só vem da busca não aparece na página do produto: vale o endereço dela
+                  "https://www.zoom.com.br" + h["url"] if str(h.get("url") or "").startswith("/") else PAG_ZOOM)
     return list(out.values())
 
 
@@ -481,18 +497,36 @@ def itens_do_texto(texto: str, fonte: str, post_id: str, url: str, publicado: st
     if _USADO.search(_na(texto)):
         return []
     out = []
-    t = _na(texto)
-    mais = [c for c, rx in (("moedas", r"\bmoedas\b"), ("meli+", r"\bmeli ?(?:\+|mais\b)")) if re.search(rx, t)]
+    meli = ["meli+"] if re.search(r"\bmeli ?(?:\+|mais\b)", _na(texto)) else []
+    # "+ 757 moedas" é do preço; "Bot de Moedas Ali" é propaganda do canal
+    com_moedas = any(re.search(r"\bmoedas\b", l) and not re.search(r"\b(?:bot|grupos?|canal|canais)\b", l)
+                     for l in map(_na, texto.splitlines()))
     for n, o in enumerate(a57_posts.extrai_todas(texto)):
         if o["capacidade"] == 256 or not (o["pix"] or o["cartao"]):
             continue
-        lj = loja or loja_canonica(loja_no_texto(texto, links))
+        link = a57_posts.link_da_oferta(texto, links, o["pix"] or o["cartao"])
+        lj = loja or _loja_do_post(texto, links, link)
+        mais = meli + (["moedas"] if com_moedas and lj == "AliExpress" else [])
         out.append(Item(fonte, "post", lj, o["titulo"], url, post_id + (f"#{n}" if n else ""), pix=o["pix"],
                         cartao=o["cartao"], parcelas=o["parcelas"], sem_juros=o["sem_juros"],
                         pix_escrito=o["pix_escrito"], combo=list(o["combo"]), cupom=cupom or o["cupom"] or "",
                         publicado=publicado or "", capacidade_ok=o["capacidade"] == 128, condicao=list(o["condicao"]) + mais,
-                        link_loja=links[0] if links else ""))
+                        link_loja=link, parcelado=o["parcelado"], total_exato=o["total_exato"]))
     return out
+
+
+def _loja_do_post(texto: str, links: list[str], link: str) -> str:
+    """A loja da compra: a que a postagem anuncia ("Achado AliExpress", "oferta na Amazon"), a do link do produto ou a
+    primeira citada no texto."""
+    for m in re.finditer(r"^\W*achado\s+([\w .!&'-]{3,25})|\boferta\s+n[ao]\s+([\w .!&'-]{3,25})", texto, re.I | re.M):
+        nome = loja_no_texto((m.group(1) or m.group(2)).strip(), [])
+        if nome != "?":
+            return loja_canonica(nome)
+    if link and not re.search(r"^\s*📍", texto, re.M):
+        nome = loja_no_texto("", [link])
+        if nome != "?":
+            return loja_canonica(nome)
+    return loja_canonica(loja_no_texto(texto, links))
 
 
 def _ler_canal(sessao: requests.Session, canal: str) -> list[Item]:
@@ -544,6 +578,7 @@ def _de_site(fonte: str, pid: object, titulo: str, preco: object, loja: str, url
             m = re.search(r"\b(\d{1,2}) ?x\b", t)
             i.pix, i.cartao, i.parcelas = None, p, int(m.group(1)) if m else None
             i.sem_juros = True if "sem juros" in t else None
+            i.parcelado, i.total_exato = True, False
         if obs and not i.cupom:
             i.cupom = a57_posts.cupom(obs) or ""
     return itens
@@ -664,7 +699,8 @@ def metas(i: Item) -> list[str]:
     out = []
     if i.pix and i.pix <= ALVO_PIX:
         out.append("pix")
-    if i.cartao and i.cartao <= ALVO_PARCELADO and (i.parcelas or 0) > 1 and i.sem_juros is not False:
+    if i.cartao and i.cartao <= ALVO_PARCELADO and i.sem_juros is not False and (
+            (i.parcelas or 0) > 1 or (i.tipo == "post" and i.parcelado)):
         out.append("parcelado")
     return out
 
@@ -687,7 +723,8 @@ def duvidas(i: Item) -> list[str]:
             out.append("o preço usa moedas do aplicativo do AliExpress")
         elif c == "meli+":
             out.append("o cupom pode exigir a assinatura Meli+")
-    if metas(i) == ["parcelado"] and i.sem_juros is None:
+    # total de n x parcela já é o que se paga; e um total parcelado que cabe na meta do Pix está na meta de todo jeito
+    if metas(i) == ["parcelado"] and i.sem_juros is None and not i.total_exato and i.cartao > ALVO_PIX:
         out.append("não informa se o parcelado é sem juros")
     return out
 
@@ -698,9 +735,10 @@ def quase(i: Item) -> str:
         return ""
     if i.tipo == "post" and i.pix and not i.pix_escrito and not i.cartao and i.pix <= ALVO_PARCELADO:
         return "a postagem não diz se esse preço vale parcelado; se valer, está na meta"
+    if i.tipo == "comparador" and i.pix and not i.pix_escrito and i.pix <= ALVO_PARCELADO:
+        return "o comparador não diz se esse preço vale parcelado; se valer, está na meta"
     if i.desconto_cupom and i.cupom:
-        pix = (i.pix or 9e9) - _reais(i.desconto_cupom, i.pix or 0)
-        cartao = (i.cartao or 9e9) - _reais(i.desconto_cupom, i.cartao or 0)
+        pix, cartao = (v or 9e9 for v in _finais(i))
         if pix <= ALVO_PIX or (cartao <= ALVO_PARCELADO and i.sem_juros is not False):
             return (f"com o cupom {i.cupom} da página ficaria perto de {fmt_preco(pix)} no Pix ou {fmt_preco(cartao)} no "
                     "cartão, se ele valer para este anúncio")
@@ -717,7 +755,14 @@ def nivel(i: Item, referencia: Optional[float]) -> str:
     menor = min(v for v in (i.pix, i.cartao) if v)
     if i.tipo == "loja" and not confiavel(i) and referencia and menor < referencia * FRACAO_SUSPEITA:
         return "suspeita"
+    if i.tipo == "loja" and not confiavel(i) and not referencia:
+        return "possivel"             # sem nenhuma loja conhecida para comparar, não dá para dizer que é certa
     return "certa" if bate and not duvidas(i) else "possivel"
+
+
+def _finais(i: Item) -> tuple[Optional[float], Optional[float]]:
+    """(Pix, cartão) já com o cupom que a própria página da loja mostra."""
+    return tuple(round(v - _reais(i.desconto_cupom, v), 2) if v else None for v in (i.pix, i.cartao))
 
 
 def _grupo(i: Item) -> str:
@@ -726,28 +771,67 @@ def _grupo(i: Item) -> str:
     return "relogio" if set(i.combo) & RELOGIOS else "fone"
 
 
-def mesma_oferta(a: dict, i: Item) -> bool:
-    """O aviso `a` já cobriu esta oferta? Mesma loja (ou loja não identificada), mesmo combo e preço não menor (1%)."""
-    if not (a.get("loja") == i.loja or "?" in (a.get("loja"), i.loja)):
-        return False
-    pares = [(a.get("pix"), i.pix), (a.get("cartao"), i.cartao)]
-    comuns = [(x, y) for x, y in pares if x and y]
-    if a.get("grupo") != _grupo(i):
-        # há canal que posta o combo sem citar o acessório: com o mesmo preço (até R$ 2), é a mesma promoção
-        return any(abs(x - y) <= 2 for x, y in comuns)
-    if not comuns:       # um aviso só com o Pix e uma postagem só com o parcelado: a mesma loja já foi avisada
+GENERICOS = {"relogio", "fone", "Watch", "Buds"}       # a fonte não diz o modelo do acessório
+
+
+def _mesmo_combo(a: dict, i: Item, preco_igual: bool) -> bool:
+    antes, agora_ = set(a.get("combo") or []), set(i.combo)
+    if antes == agora_:
         return True
-    return all(y >= x * 0.99 for x, y in comuns)
+    if not agora_:           # há canal que posta o combo sem citar o acessório: com o mesmo preço, é a mesma promoção
+        return preco_igual
+    if a.get("grupo") == _grupo(i) and (antes <= GENERICOS or agora_ <= GENERICOS):
+        return preco_igual   # "relógio" num canal e "Watch9" no outro
+    return False             # acessório novo: o combo interessa mais que o aviso que já saiu
+
+
+def mesma_oferta(a: dict, i: Item) -> bool:
+    """O aviso `a` já cobriu esta oferta? Só se for a mesma promoção: mesma loja, mesmo combo, preço não menor (1%) e,
+    nas postagens, o mesmo cupom ou publicação até SILENCIO_H horas depois do aviso."""
+    tipo = a.get("tipo") or "post"
+    if tipo == "comparador" and i.tipo != "comparador":
+        return False         # preço não confirmado não cala a loja nem a postagem
+    antes, novos = a.get("final") or [a.get("pix"), a.get("cartao")], _finais(i)
+    comuns = [(x, y) for x, y in zip(antes, novos) if x and y]
+    igual = any(abs(x - y) <= 2 for x, y in comuns)
+    if comuns:
+        nao_menor = all(y >= x * 0.99 for x, y in comuns)
+    else:                    # um só com o Pix e o outro só com o parcelado
+        nao_menor = min(v for v in novos if v) >= min(v for v in antes if v) * 0.99
+    horas = _idade_h(a.get("quando")) - (_idade_h(i.publicado) if i.tipo == "post" else 0)     # do aviso até a oferta
+    if "?" in (a.get("loja"), i.loja):
+        # loja não identificada: só a mesma promoção repetida em outro canal (mesmo preço, no mesmo período)
+        return i.tipo == "post" and igual and horas <= SILENCIO_H and _mesmo_combo(a, i, igual)
+    if a.get("loja") != i.loja:
+        return False
+    if not nao_menor or not _mesmo_combo(a, i, igual):
+        return False
+    if i.tipo == "loja" and tipo == "post":
+        # a oferta lida na loja é confirmada: a postagem só a cala se for o mesmo preço e o aviso for recente
+        return igual and horas <= SILENCIO_H
+    if tipo == "loja" and not a.get("conf", True) and (i.tipo == "post" or confiavel(i)):
+        return i.tipo == "post" and igual       # o aviso era de um vendedor desconhecido
+    if i.tipo == "post" and tipo == "post":
+        return horas <= SILENCIO_H or bool(i.cupom and i.cupom == a.get("cupom"))
+    return True
 
 
 def _ja_avisado(estado: dict, i: Item, niv: str) -> bool:
     peso = {"suspeita": 0, "possivel": 1, "certa": 2}
     for a in estado.get("avisos") or []:
-        if _idade_h(a.get("visto")) <= SILENCIO_H and mesma_oferta(a, i) and peso.get(a.get("nivel"), 0) >= peso[niv]:
-            # continua no ar: renova o silêncio (de 2 em 2 horas, para o arquivo não mudar a cada leitura)
-            if _idade_h(a.get("visto")) >= 2:
-                a["visto"] = agora().isoformat(timespec="minutes")
-            return True
+        if peso.get(a.get("nivel"), 0) < peso[niv] or not mesma_oferta(a, i):
+            continue
+        mesmo_tipo = (a.get("tipo") or "post") == i.tipo
+        # postagem do mesmo período do aviso fica coberta para sempre; o resto, enquanto continuar aparecendo
+        if not (mesmo_tipo and i.tipo == "post") and _idade_h(a.get("visto")) > SILENCIO_H:
+            continue
+        if i.tipo == "post" and mesmo_tipo and _idade_h(a.get("quando")) - _idade_h(i.publicado) > SILENCIO_H \
+                and _idade_h(a.get("visto")) - _idade_h(i.publicado) > SILENCIO_H:
+            continue         # o mesmo cupom voltou depois de mais de 12 h sem aparecer
+        # continua no ar: renova o silêncio (de 2 em 2 horas, para o arquivo não mudar a cada leitura)
+        if mesmo_tipo and _idade_h(a.get("visto")) >= 2 and (i.tipo != "post" or _idade_h(i.publicado) < _idade_h(a["visto"])):
+            a["visto"] = agora().isoformat(timespec="minutes") if i.tipo != "post" else i.publicado
+        return True
     return False
 
 
@@ -771,12 +855,16 @@ def _nome_combo(i: Item) -> str:
 
 def _precos(i: Item) -> str:
     out = []
+    juros = " sem juros" if i.sem_juros else " (confira os juros)" if i.sem_juros is None else " com juros"
+    if i.pix and i.pix == i.cartao and (i.parcelas or 0) > 1 and not i.pix_escrito and "cupom no anuncio" not in i.condicao:
+        return f"<b>{fmt_preco(i.cartao)}</b> em até {i.parcelas}x{juros}"
     if i.pix:
         out.append(f"<b>{fmt_preco(i.pix)}</b>" + (" no Pix" if i.pix_escrito and i.pix != i.cartao else " à vista"
-                                                 if i.pix_escrito else ""))
+                                                 if i.pix_escrito else " com cupom" if "cupom no anuncio" in i.condicao else ""))
     if i.cartao and (i.parcelas or 0) > 1:
-        juros = " sem juros" if i.sem_juros else " (confira os juros)" if i.sem_juros is None else " com juros"
         out.append(f"<b>{fmt_preco(i.cartao)}</b> em {i.parcelas}x{juros}")
+    elif i.cartao and i.parcelado:
+        out.append(f"<b>{fmt_preco(i.cartao)}</b> parcelado{juros}")
     elif i.cartao and i.cartao != i.pix:
         out.append(f"{fmt_preco(i.cartao)} no cartão")
     return " · ".join(out)
@@ -819,6 +907,14 @@ def mensagem_alerta(i: Item, niv: str) -> str:
         L.append(f"🎟 Cupom: <code>{_e(i.cupom)}</code>")
     elif "cupom na página da postagem" in i.condicao:
         L.append("🎟 Precisa de cupom: o código está na postagem")
+    elif "cupom na pagina" in i.condicao:
+        L.append("🎟 Precisa resgatar ou aplicar um cupom na página antes de comprar")
+    if "cupom no anuncio" in i.condicao:
+        L.append("🎟 Precisa ativar o cupom na página do anúncio")
+    if "cupom pelo WhatsApp" in i.condicao:
+        L.append("💬 O cupom é pedido pelo WhatsApp do Magalu: veja como na postagem")
+    if "so no app" in i.condicao:
+        L.append("📲 Esse preço vale só no aplicativo da loja")
     if i.combo and niv != "suspeita":
         L.append(f"🎁 Já vem com {_e(_nome_combo(i))}")
     notas = duvidas(i) + ([quase(i)] if quase(i) else [])
@@ -836,7 +932,8 @@ def mensagem_alerta(i: Item, niv: str) -> str:
         L.append(" · ".join(([_link(i.link_loja, "🛒 abrir na loja")] if i.link_loja else []) +
                             [_link(i.url, "ver a postagem")]))
     else:
-        L.append(_link(i.url, "🛒 abrir na loja" if i.tipo == "loja" else "🔗 ver no comparador"))
+        L.append(_link(i.url, "🛒 abrir na loja" if i.tipo == "loja" else "🔗 abrir a oferta pelo Zoom" if "/lead?" in i.url
+                       else "🔗 ver no comparador"))
     return "\n".join(L)
 
 
@@ -857,21 +954,28 @@ def parcelado_ok(i: Item) -> bool:
     return bool(i.cartao and (i.parcelas or 0) > 1 and i.sem_juros)
 
 
-def mensagem_resumo(itens: list[Item], estado: dict, falhas: list[str]) -> str:
+def mensagem_resumo(itens: list[Item], estado: dict, falhas: list[str], antigas: bool = False) -> str:
+    """`antigas`: os preços de loja são da última leitura conhecida (nenhuma loja respondeu agora)."""
     lojas = [i for i in itens if i.tipo == "loja" and i.pix and not reprovado(i)]
-    ref = referencia(lojas)
+    ref = _referencia(lojas, estado)
     # vendedor desconhecido com preço muito baixo não vira "melhor preço"
     lojas = [i for i in lojas if confiavel(i) or not ref or i.pix >= ref * FRACAO_SUSPEITA]
     so_cel = [i for i in lojas if not i.combo]
     L = [f"📱 <b>Galaxy A57 128GB: resumo de {agora():%d/%m, %H:%M}</b>",
          f"🎯 Meta: até {_curto(ALVO_PIX)} no Pix ou até {_curto(ALVO_PARCELADO)} parcelado sem juros", ""]
-    na_meta = [i for i in lojas if metas(i)]
-    if na_meta:
+    posts = [i for i in itens if i.tipo == "post" and _idade_h(i.publicado) <= 24
+             and (_grupo(i) != "relogio" or (i.pix or i.cartao) <= TETO_COMBO)]
+    post_na_meta = [i for i in posts if nivel(i, ref) == "certa"]
+    if antigas:
+        L.append("⚠️ Nenhuma loja respondeu agora: os preços abaixo são da última leitura.")
+    if any(nivel(i, ref) == "certa" for i in lojas):
         L.append("✅ <b>Tem loja na meta agora</b> (veja abaixo)")
-    elif lojas:
+    elif post_na_meta:
+        L.append("✅ <b>Teve promoção na meta nas últimas 24 h</b> (veja em 📣, pode já ter acabado)")
+    if lojas and not any(metas(i) for i in lojas):
         p = min(lojas, key=lambda i: i.pix)
         parc = min((i for i in lojas if parcelado_ok(i)), key=lambda i: i.cartao, default=None)
-        falta = f"Ainda não bateu: faltam {_curto(p.pix - ALVO_PIX)} no Pix"
+        falta = f"{'Nas lojas ainda' if post_na_meta else 'Ainda'} não bateu: faltam {_curto(p.pix - ALVO_PIX)} no Pix"
         if parc:
             falta += f" ou {_curto(parc.cartao - ALVO_PARCELADO)} no parcelado"
         L.append(falta + ".")
@@ -895,8 +999,9 @@ def mensagem_resumo(itens: list[Item], estado: dict, falhas: list[str]) -> str:
                 L.append(f"    descontando o acessório ({_curto(i.valor_acessorio)} sozinho), o celular sai por "
                          f"{_curto(i.cartao - i.valor_acessorio)} no cartão")
         L.append("")
-    posts = [i for i in itens if i.tipo == "post" and _idade_h(i.publicado) <= 24 and _grupo(i) != "relogio"]
-    posts = _melhores(posts, lambda i: i.pix or i.cartao, lambda i: (i.loja, _grupo(i), round((i.pix or i.cartao) / 10)), 4)
+    # primeiro as que estão na meta, para não caírem fora do limite
+    posts = _melhores(posts, lambda i: (nivel(i, ref) != "certa", i.pix or i.cartao),
+                      lambda i: (i.loja, tuple(i.combo), round((i.pix or i.cartao) / 10)), 5)
     if posts:
         L.append("📣 <b>Promoções postadas nas últimas 24 h</b>")
         for i in posts:
@@ -949,6 +1054,21 @@ def _ler(arq: Path) -> dict:
         return {}
 
 
+def _ler_estado() -> dict:
+    """O estado publicado. Arquivo quebrado (marcas de conflito do git) volta ao último commit em vez de virar vazio:
+    sem o estado, todos os avisos e o resumo sairiam de novo."""
+    d = _ler(ARQ_ESTADO)
+    if d or not ARQ_ESTADO.exists():
+        return d
+    print("[a57] estado ilegível; recuperando o do último commit")
+    try:
+        r = subprocess.run(["git", "show", "HEAD:./" + ARQ_ESTADO.name], cwd=ARQ_ESTADO.parent, capture_output=True, timeout=30)
+        d = json.loads(r.stdout.decode("utf-8"))
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return {}
+
+
 def _gravar(arq: Path, dados: dict) -> None:
     arq.parent.mkdir(parents=True, exist_ok=True)
     novo = json.dumps(dados, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
@@ -989,6 +1109,21 @@ def referencia(itens: list[Item]) -> Optional[float]:
     return min((i.pix for i in itens if i.pix and not i.combo and confiavel(i)), default=None)
 
 
+def _referencia(itens: list[Item], estado: dict) -> Optional[float]:
+    """A menor entre a referência de agora e a guardada nas últimas 48 h (uma loja que falha não muda a régua)."""
+    g = estado.get("referencia") or {}
+    guardada = g.get("pix") if _idade_h(g.get("quando")) <= 48 else None
+    return min((v for v in (referencia(itens), guardada) if v), default=None)
+
+
+def guardar_referencia(itens: list[Item], estado: dict) -> None:
+    atual, g = referencia(itens), estado.get("referencia") or {}
+    h = _idade_h(g.get("quando"))
+    # regrava quando baixa, quando vence ou, se continua igual, de 12 em 12 horas
+    if atual and (h > 48 or atual < g["pix"] or (atual == g["pix"] and h > 12)):
+        estado["referencia"] = {"pix": atual, "quando": agora().isoformat(timespec="minutes")}
+
+
 def avisar(itens: list[Item], estado: dict, ref: Optional[float]) -> int:
     """Manda os avisos de meta que ainda não saíram. Devolve quantos saíram."""
     enviados = 0
@@ -1001,7 +1136,8 @@ def avisar(itens: list[Item], estado: dict, ref: Optional[float]) -> int:
             candidatos.append((i, niv))
     # primeiro as certas e as mais baratas: a repetição da mesma promoção em outro canal cai no silêncio
     ordem = {"certa": 0, "possivel": 1, "suspeita": 2}
-    candidatos.sort(key=lambda c: (ordem[c[1]], c[0].tipo != "loja", c[0].pix or c[0].cartao or 9e9))
+    # com preço igual (até R$ 2), o combo na frente do celular sozinho
+    candidatos.sort(key=lambda c: (ordem[c[1]], c[0].tipo != "loja", (c[0].pix or c[0].cartao or 9e9) - (2 if c[0].combo else 0)))
     for i, niv in candidatos:
         if _ja_avisado(estado, i, niv):
             continue
@@ -1012,8 +1148,9 @@ def avisar(itens: list[Item], estado: dict, ref: Optional[float]) -> int:
             enviados += 1
             agora_ = agora().isoformat(timespec="minutes")
             estado.setdefault("avisos", []).append({
-                "nivel": niv, "grupo": _grupo(i), "loja": i.loja, "pix": i.pix, "cartao": i.cartao, "url": i.url,
-                "quando": agora_, "visto": agora_})
+                "nivel": niv, "tipo": i.tipo, "grupo": _grupo(i), "combo": i.combo, "loja": i.loja, "pix": i.pix,
+                "cartao": i.cartao, "final": list(_finais(i)), "cupom": i.cupom, "conf": i.tipo != "loja" or confiavel(i),
+                "url": i.url, "quando": agora_, "visto": agora_})
             print(f"[a57] aviso {niv}: {i.loja} {fmt_preco(i.pix)} / {fmt_preco(i.cartao)} {i.combo} {i.url}")
     return enviados
 
@@ -1031,7 +1168,7 @@ def atualizar_minimos(itens: list[Item], estado: dict) -> list[str]:
             continue
         i = min(g, key=lambda x: x.pix)
         m = minimo.get(grupo)
-        if m and i.pix >= m["pix"]:
+        if m and (i.pix > m["pix"] or (i.pix == m["pix"] and i.pix > m["avisado"] * (1 - QUEDA_MINIMA))):
             continue
         avisado = m["avisado"] if m else i.pix
         # quem já bateu a meta sai no 🎯; aqui só a queda que ainda não chegou lá
@@ -1050,11 +1187,37 @@ def foto(itens: list[Item]) -> list[dict]:
     lojas = [i for i in itens if i.tipo == "loja" and i.pix and not reprovado(i)]
     sel = _melhores(lojas, lambda i: i.pix, lambda i: (i.loja, _grupo(i)), 40)
     return [{"loja": i.loja, "grupo": _grupo(i), "combo": i.combo, "pix": i.pix, "cartao": i.cartao,
-             "parcelas": i.parcelas, "sem_juros": i.sem_juros, "vendedor": i.vendedor, "url": i.url} for i in sel]
+             "parcelas": i.parcelas, "sem_juros": i.sem_juros, "vendedor": i.vendedor, "vendedor_id": i.vendedor_id,
+             "url": i.url} for i in sel]
+
+
+def _da_foto(estado: dict) -> list[Item]:
+    """As ofertas de loja da última leitura publicada, para o resumo quando nenhuma loja responde."""
+    return [Item("guardado", "loja", x["loja"], "", x["url"], x["url"], pix=x["pix"], cartao=x.get("cartao"),
+                 parcelas=x.get("parcelas"), sem_juros=x.get("sem_juros"), vendedor=x.get("vendedor") or "",
+                 vendedor_id=x.get("vendedor_id") or "", combo=x.get("combo") or []) for x in estado.get("ofertas") or []]
+
+
+def resumir(itens: list[Item], estado: dict, falhas: list[str], esperar: bool) -> bool:
+    """Manda o resumo. Sem nenhum preço de loja, espera (`esperar`) ou usa a última leitura publicada."""
+    antigas = not any(i.tipo == "loja" and i.pix for i in itens)
+    if antigas and esperar:
+        print("[a57] nenhuma loja respondeu: o resumo fica para a próxima leitura")
+        return False
+    if antigas:
+        itens = itens + _da_foto(estado)
+    return (notificar.enviar(mensagem_resumo(itens, estado, falhas, antigas), limite=LIMITE_BRUTO)
+            or not config.TELEGRAM_BOT_TOKEN)
+
+
+def so_resumo() -> int:
+    """Pedido avulso do resumo, com o monitor no ar: não avisa metas nem mexe no estado (o laço cuida disso)."""
+    itens, _, falhas = coletar({})
+    return 0 if resumir(itens, _ler_estado(), falhas, esperar=False) else 1
 
 
 def rodar(forcar: bool = False) -> int:
-    estado, tmp = _ler(ARQ_ESTADO), _ler(ARQ_TEMP)
+    estado, tmp = _ler_estado(), _ler(ARQ_TEMP)
     itens, lidas, falhas = coletar(tmp)
     if not lidas:
         tmp["sem_nada"] = tmp.get("sem_nada", 0) + 1
@@ -1069,20 +1232,23 @@ def rodar(forcar: bool = False) -> int:
 
     estado.setdefault("inicio", f"{agora():%d/%m}")
     estado["avisos"] = [a for a in estado.get("avisos") or [] if _idade_h(a.get("visto")) <= 72]
-    ref = referencia(itens)
-    avisar(itens, estado, ref)
+    guardar_referencia(itens, estado)
+    avisar(itens, estado, _referencia(itens, estado))
+    antes = {k: v["avisado"] for k, v in (estado.get("minimo") or {}).items()}
     linhas = atualizar_minimos(itens, estado)
-    if linhas:
-        notificar.enviar("📉 <b>Galaxy A57 128GB: o menor preço caiu</b>\n" + "\n".join(linhas), silencioso=True)
+    if linhas and not notificar.enviar("📉 <b>Galaxy A57 128GB: o menor preço caiu</b>\n" + "\n".join(linhas),
+                                       silencioso=True) and config.TELEGRAM_BOT_TOKEN:
+        for k, v in antes.items():       # não saiu: a próxima leitura tenta de novo
+            estado["minimo"][k]["avisado"] = v
 
     hoje = agora().date().isoformat()
     resumo = estado.get("resumo") or {}
     na_hora = HORA_RESUMO >= 0 and agora().hour >= HORA_RESUMO and resumo.get("dia") != hoje
     if forcar or not resumo or na_hora:
-        if notificar.enviar(mensagem_resumo(itens, estado, falhas), limite=LIMITE_BRUTO) or not config.TELEGRAM_BOT_TOKEN:
+        if resumir(itens, estado, falhas, esperar=not forcar and agora().hour <= HORA_RESUMO):
             estado["resumo"] = {"dia": hoje, "quando": agora().isoformat(timespec="minutes")}
             print("[a57] resumo enviado" + ("" if config.TELEGRAM_BOT_TOKEN else " (só no console)"))
-    estado["ofertas"] = foto(itens)
+    estado["ofertas"] = foto(itens) or estado.get("ofertas") or []
     _gravar(ARQ_ESTADO, estado)
     return 0
 
@@ -1090,10 +1256,11 @@ def rodar(forcar: bool = False) -> int:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--forcar", action="store_true", help="envia o resumo agora")
+    ap.add_argument("--so-resumo", action="store_true", help="só envia o resumo, sem avisos e sem gravar o estado")
     a = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    sys.exit(rodar(forcar=a.forcar))
+    sys.exit(so_resumo() if a.so_resumo else rodar(forcar=a.forcar))
 
 
 if __name__ == "__main__":
